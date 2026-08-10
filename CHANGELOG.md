@@ -4,6 +4,16 @@ Bu dosya AlarmApp sürüm notlarını **son kullanıcıya** yönelik, sade Türk
 
 ---
 
+## 1.0.1 — 10 Ağustos 2026
+
+Kullanıcıya görünen bir değişiklik yok. Uygulamanın iç yapısı düzenlendi.
+
+### Bu sürümde
+
+- Alarm verisini yöneten kod konusuna göre ayrıldı. Davranış aynı; amaç ileride hata yapma ihtimalini azaltmak.
+
+---
+
 ## 1.0.0 — 10 Ağustos 2026
 
 İlk kararlı sürüm. Alarm grupları, takvimden gün atlama ve Apple Watch desteği tamam.
