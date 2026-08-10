@@ -1,0 +1,11 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Soru / tartışma — Question or discussion
+    url: https://github.com/GktuOktay/AlarmApp/discussions
+    about: Hata veya özellik isteği değilse buradan sor. Not a bug or feature request? Ask here.
+  - name: Güvenlik açığı — Security vulnerability
+    url: https://github.com/GktuOktay/AlarmApp/security/advisories/new
+    about: Güvenlik açıklarını genel issue olarak açma, buradan özel bildir. Please report privately, not as a public issue.
+  - name: Kullanım kılavuzu — User guide
+    url: https://github.com/GktuOktay/AlarmApp/blob/main/KULLANIM.md
+    about: Uygulamanın nasıl kullanıldığını anlatır. How the app works.

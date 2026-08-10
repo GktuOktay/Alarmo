@@ -1,0 +1,59 @@
+name: CI
+
+on:
+  push:
+    branches: [main, develop]
+  pull_request:
+
+jobs:
+  core-tests:
+    name: AlarmAppCore tests
+    runs-on: macos-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Xcode sürümü
+        run: xcodebuild -version
+      - name: Testler
+        run: cd AlarmAppCore && swift test
+
+  lint:
+    name: SwiftLint
+    runs-on: macos-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: SwiftLint
+        run: |
+          if ! command -v swiftlint >/dev/null; then brew install swiftlint; fi
+          swiftlint lint --strict
+
+  app-tests:
+    # AlarmKit (iOS 26) kullanıyoruz; bu iş Xcode 26 içeren bir imaj gerektirir.
+    name: iOS + Watch derleme ve testler
+    runs-on: macos-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Xcode sürümü
+        run: xcodebuild -version
+      - name: XcodeGen
+        run: |
+          if ! command -v xcodegen >/dev/null; then brew install xcodegen; fi
+          xcodegen generate
+      - name: project.pbxproj güncel mi
+        # project.yml tek kaynak; üretilen pbxproj commit'lenenden farklıysa
+        # katkıcılar birbirinin proje dosyasını ezer.
+        run: |
+          if ! git diff --quiet -- AlarmApp.xcodeproj/project.pbxproj; then
+            echo "::error::project.pbxproj, project.yml ile uyumsuz. 'xcodegen generate' çalıştırıp sonucu commit'leyin."
+            git diff --stat -- AlarmApp.xcodeproj/project.pbxproj
+            exit 1
+          fi
+      - name: Derle ve test et (Watch gömülü)
+        run: |
+          DEVICE=$(xcrun simctl list devices available --json \
+            | python3 -c "import json,sys;d=json.load(sys.stdin)['devices'];print(next(x['name'] for r in d.values() for x in r if x['name'].startswith('iPhone')))")
+          echo "Simülatör: $DEVICE"
+          xcodebuild test \
+            -project AlarmApp.xcodeproj \
+            -scheme AlarmApp-iOS \
+            -destination "platform=iOS Simulator,name=$DEVICE" \
+            CODE_SIGNING_ALLOWED=NO

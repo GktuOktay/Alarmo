@@ -1,0 +1,72 @@
+included:
+  - AlarmAppCore/Sources
+  - AlarmAppCore/Tests
+  - AlarmApp-iOS
+  - AlarmApp-Watch
+  - AlarmApp-iOSTests
+
+excluded:
+  # SwiftPM üretilmiş kaynak koyar (ör. runner.swift); bizim yazdığımız kod değil.
+  - AlarmAppCore/.build
+  - .build
+  - DerivedData
+
+disabled_rules:
+  - trailing_whitespace
+  # Planlanmış işi belirten TODO'lar lint hatası olmamalı; takip yeri issue'lar.
+  - todo
+  # Çok satırlı `if` koşullarında açılış parantezini kendi satırına almak burada
+  # daha okunur; kural bunu ihlal sayıyor.
+  - opening_brace
+
+blanket_disable_command:
+  # Bu iki kural yalnızca SwiftDataAlarmRepository.swift'te, dosya başındaki
+  # gerekçesiyle birlikte dosya genelinde kapatılıyor.
+  always_blanket_disable:
+    - file_length
+    - type_body_length
+
+line_length:
+  warning: 120
+  error: 200
+
+identifier_name:
+  # `AppLanguageCode` üyeleri dil kodlarıdır (tr, en, fr…) ve iki harf olmak
+  # zorunda; testlerde de matematiksel kısa adlar (a, b) kullanılıyor.
+  min_length:
+    warning: 1
+    error: 1
+
+type_name:
+  # `AlarmApp_iOSApp` / `AlarmApp_WatchApp` — @main giriş tipleri, hedef adından
+  # türüyor ve yeniden adlandırılamıyor.
+  allowed_symbols: ["_"]
+
+function_parameter_count:
+  # Bildirim planlama arayüzü UNUserNotificationCenter'ın şeklini yansıtıyor
+  # (instanceId, alarmId, fireDate, title, body, soundId, soundVolume).
+  warning: 8
+  error: 10
+
+large_tuple:
+  # Domain'de kısa ömürlü kayıt tipleri yerine adlandırılmış tuple kullanılıyor.
+  warning: 6
+  error: 8
+
+# SwiftUI ekran dosyaları doğal olarak uzun. Sınırlar tamamen kaldırılmadı;
+# gerçek şişmeyi hâlâ yakalayacak seviyeye çekildi.
+file_length:
+  warning: 500
+  error: 700
+
+type_body_length:
+  warning: 420
+  error: 600
+
+function_body_length:
+  warning: 80
+  error: 120
+
+cyclomatic_complexity:
+  warning: 15
+  error: 20
