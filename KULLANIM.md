@@ -1,6 +1,6 @@
 # Kullanım Kılavuzu
 
-AlarmApp'i günlük hayatta nasıl kullanacağını anlatan kısa bir rehber. Geliştirici/mimari dokümanlar için [`docs/`](docs/) klasörüne bakabilirsin.
+Alarmo'yu günlük hayatta nasıl kullanacağını anlatan kısa bir rehber. Her ekranın görüntüsüyle anlatıldığı sürüm: [`docs/gorsel-kilavuz.md`](docs/gorsel-kilavuz.md). Geliştirici/mimari dokümanlar için [`docs/`](docs/) klasörüne bakabilirsin.
 
 ## İlk açılış
 
@@ -59,6 +59,16 @@ Bir grubun tamamını ileri tarihli günler için de atlayabilirsin: **Alarm Gru
 - Bir alarmı veya grubu ileri tarihli bir gün için **atla (bypass)** olarak işaretleyebilirsin — böylece o gün için hiç alarm çalmaz, her sabah elle kapatmana gerek kalmaz (örn. tatile çıkarken).
 - **Ayarlar → Takvimden atlama önerileri**'ni açarsan, uygulama sistem takvimindeki (izin/tatil gibi) günleri tespit edip sana atlama önerisi sunar. Bu özellik **opt-in**'dir ve veriler cihazdan dışarı çıkmaz.
 
+## Widget'lar
+
+Ana ekrana uzun basıp **+ → Alarmo** ile üç widget'tan birini ekleyebilirsin:
+
+- **Sonraki alarm** (küçük) — sıradaki alarmın saati, grubu ve o gün kalan alarm sayısı.
+- **Grup şeridi** (orta) — grubun sonraki alarmı, yanında günün kalan saatleri.
+- **Alarm listesi** (büyük) — bugün kalan tüm alarmlar, gruplarıyla.
+
+Widget'a dokunmak uygulamanın ilgili ekranını açar. Widget yalnızca cihazda tutulan günlük bir özeti okur; dışarıya hiçbir şey gitmez.
+
 ## Apple Watch
 
 - Watch uygulaması telefonla bağımsız çalışabilir (`WKRunsIndependentlyOfCompanionApp`).
@@ -77,4 +87,4 @@ Bir grubun tamamını ileri tarihli günler için de atlayabilirsin: **Alarm Gru
 
 ## Gizlilik
 
-AlarmApp **local-first**'tür: hiçbir veri bir sunucuya gönderilmez, hesap oluşturman gerekmez. HealthKit ve Takvim verileri yalnızca cihazda işlenir. Ayrıntı için [`SECURITY.md`](SECURITY.md#gizlilik-notu).
+Alarmo **local-first**'tür: hiçbir veri bir sunucuya gönderilmez, hesap oluşturman gerekmez. HealthKit ve Takvim verileri yalnızca cihazda işlenir. Ayrıntı için [`SECURITY.md`](SECURITY.md#gizlilik-notu).

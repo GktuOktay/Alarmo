@@ -18,6 +18,7 @@ enum AppModelStore {
 @main
 struct AlarmApp_iOSApp: App {
     @UIApplicationDelegateAdaptor(AppDelegate.self) private var appDelegate
+    @Environment(\.scenePhase) private var scenePhase
     @State private var preferences = AppPreferences()
     @StateObject private var ringing = RingingPresenter.shared
     private let container: ModelContainer
@@ -43,6 +44,10 @@ struct AlarmApp_iOSApp: App {
                 }
                 .task {
                     WatchSyncBootstrap.shared.start(container: container)
+                    // Before the permission prompts, not after. Everything below
+                    // can block on a system alert the user may never answer, and
+                    // the widget would then be left rendering yesterday.
+                    await WatchSyncBootstrap.shared.pushTodayContext()
 
                     let scheduler = HybridAlarmScheduler()
                     await scheduler.prepareCategories()
@@ -81,6 +86,12 @@ struct AlarmApp_iOSApp: App {
                 }
         }
         .modelContainer(container)
+        .onChange(of: scenePhase) { _, phase in
+            // Leaving the app is the moment its state is final for a while, and
+            // the moment the user is most likely to look at the home screen.
+            guard phase == .background else { return }
+            Task { await WatchSyncBootstrap.shared.pushTodayContext() }
+        }
     }
 }
 

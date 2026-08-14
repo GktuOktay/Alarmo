@@ -1,6 +1,25 @@
 # Sürüm Notları
 
-Bu dosya AlarmApp sürüm notlarını **son kullanıcıya** yönelik, sade Türkçe ile tutar.
+Bu dosya Alarmo sürüm notlarını **son kullanıcıya** yönelik, sade Türkçe ile tutar.
+
+---
+
+## Yayınlanmamış
+
+---
+
+## 1.0.2 — 14 Ağustos 2026
+
+### Bu sürümde
+
+- Uygulamanın adı **Alarmo** oldu. Alarmların, grupların ve ayarların hiçbiri değişmedi.
+- Yeni uygulama simgesi: küçük bir çalar saat çizimi yerine ekranı dolduran bir kadran. Açık ve koyu görünüme ayrı ayrı uyar.
+- Ana ekrana eklenebilen üç araç takımı geldi:
+  - **Sonraki alarm** (küçük): sonraki saat ve o gün kaç alarm kaldığı. Bir alarm çaldıktan sonra yerini "Uyandım" düğmesine bırakır.
+  - **Grup şeridi** (orta): grubun sonraki alarmı ve kalan saatleri yan yana.
+  - **Alarm listesi** (büyük): bugün kalan tüm alarmlar, hangi gruba ait olduklarıyla birlikte.
+- Araç takımındaki "Uyandım" düğmesi uygulamayı açar ve o grubun kalan alarmlarını susturur — çalan alarmı bilekten kapatmakla aynı sonuç.
+- Uygulamanın bütün ekranlarını görüntülerle anlatan bir kullanım kılavuzu eklendi: `docs/gorsel-kilavuz.md` (İngilizcesi `docs/visual-guide.en.md`).
 
 ---
 

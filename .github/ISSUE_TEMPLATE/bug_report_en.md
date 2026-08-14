@@ -27,7 +27,7 @@ A clear and concise description.
 
 - Device: (e.g. iPhone 15, Apple Watch Series 9)
 - iOS / watchOS version:
-- AlarmApp version (Settings → About):
+- Alarmo version (Settings → About):
 - Simulator or real device:
 - App language:
 

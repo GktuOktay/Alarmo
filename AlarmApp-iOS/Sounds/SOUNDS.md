@@ -1,4 +1,4 @@
-# AlarmApp sound pack
+# Alarmo sound pack
 
 License bar: CC0 / public domain only.
 

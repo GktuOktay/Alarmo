@@ -53,6 +53,9 @@ public enum CancelReason: String, Codable, Sendable {
     case snoozed
     case wakePrompt
     case nextHoursWindow
+    /// Confirmed from the home-screen widget. Distinct from `wakeWatch` so the
+    /// wake log can tell the two surfaces apart.
+    case wakeWidget
 }
 
 public enum ExceptionType: String, Codable, Sendable {

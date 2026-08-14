@@ -1,16 +1,16 @@
 <div align="center">
 
-# AlarmApp
+# Alarmo
 
 ### Group your alarms. Tap your wrist once when you wake, and the rest of the morning goes quiet.
 
 An alarm app for iPhone and Apple Watch that keeps your data on your device
 
-[![CI](https://github.com/GktuOktay/AlarmApp/actions/workflows/ci.yml/badge.svg)](https://github.com/GktuOktay/AlarmApp/actions/workflows/ci.yml)
+[![CI](https://github.com/GktuOktay/Alarmo/actions/workflows/ci.yml/badge.svg)](https://github.com/GktuOktay/Alarmo/actions/workflows/ci.yml)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
 ![Platform](https://img.shields.io/badge/platform-iOS%2017%2B%20%7C%20watchOS%2010%2B-lightgrey)
 ![Swift](https://img.shields.io/badge/Swift-5.9-orange)
-![Version](https://img.shields.io/badge/version-1.0.1-blue)
+![Version](https://img.shields.io/badge/version-1.0.2-blue)
 
 [Türkçe](README.md) · **English**
 
@@ -24,15 +24,55 @@ Hardly anyone sets a single alarm. Most of us set five: 06:40, 06:55, 07:10… s
 
 Then you actually wake up. And half asleep, you start switching them off one by one. Miss one and it goes off fifteen minutes later — in the shower, or on your way out.
 
-AlarmApp collects those alarms into a group. When you wake, you confirm once from your wrist and the rest of that morning goes quiet. You never have to pick up your phone.
+Alarmo collects those alarms into a group. When you wake, you confirm once from your wrist and the rest of that morning goes quiet. You never have to pick up your phone.
 
 > **A note on language:** the app ships in 7 languages, but the product docs under `docs/` and the changelog are written in Turkish. Issues and pull requests are welcome in **Turkish or English**.
 
 ## Screenshots
 
-| Calendar | Alarms | Group detail | Settings |
+**Everyday use**
+
+| Calendar | Alarms | Group list | Group detail |
 |---|---|---|---|
-| ![Calendar](docs/screenshots/01-takvim.png) | ![Alarms](docs/screenshots/02-alarmlar.png) | ![Group detail](docs/screenshots/03-gruplar.png) | ![Settings](docs/screenshots/04-ayarlar.png) |
+| ![Calendar](docs/screenshots/iphone/01-takvim.png) | ![Alarms](docs/screenshots/iphone/02-alarmlar.png) | ![Groups](docs/screenshots/iphone/08-gruplar.png) | ![Group detail](docs/screenshots/iphone/09-grup-detay.png) |
+
+**When an alarm rings**
+
+| Ringing | Bulk dismiss | Snooze duration | Alarm detail |
+|---|---|---|---|
+| ![Ringing](docs/screenshots/iphone/15-calma.png) | ![Group dismiss](docs/screenshots/iphone/16-grup-sustur.png) | ![Snooze](docs/screenshots/iphone/04-erteleme.png) | ![Alarm detail](docs/screenshots/iphone/03-alarm-detay.png) |
+
+**Setting an alarm**
+
+| New alarm | Repeat days | Sound picker | Weekly sleep schedule |
+|---|---|---|---|
+| ![New alarm](docs/screenshots/iphone/13-yeni-alarm.png) | ![Repeat](docs/screenshots/iphone/06-tekrar.png) | ![Sound](docs/screenshots/iphone/05b-ses-secimi.png) | ![Sleep schedule](docs/screenshots/iphone/07-uyku-programi.png) |
+
+**Widgets**
+
+| Next alarm | Group strip | Alarm list | On the home screen |
+|---|---|---|---|
+| ![Next alarm](docs/screenshots/iphone/17-widget-galeri.png) | ![Group strip](docs/screenshots/iphone/18-widget-2.png) | ![Alarm list](docs/screenshots/iphone/19-widget-3.png) | ![Home screen](docs/screenshots/iphone/20-widget-home.png) |
+
+**Dark appearance**
+
+| Alarms | Calendar | Group detail | Appearance setting |
+|---|---|---|---|
+| ![Dark alarms](docs/screenshots/iphone/27-koyu-alarmlar.png) | ![Dark calendar](docs/screenshots/iphone/28-koyu-takvim.png) | ![Dark group](docs/screenshots/iphone/29-koyu-grup-detay.png) | ![Appearance](docs/screenshots/iphone/26-gorunum.png) |
+
+**Settings, permissions, first launch**
+
+| Settings | Permissions | Release notes | Onboarding |
+|---|---|---|---|
+| ![Settings](docs/screenshots/iphone/10-ayarlar.png) | ![Permissions](docs/screenshots/iphone/11-izinler.png) | ![Release notes](docs/screenshots/iphone/25-surum-notlari.png) | ![Onboarding](docs/screenshots/iphone/22-onboarding-2.png) |
+
+**Apple Watch**
+
+| Ringing | Group dismiss | On the wrist |
+|---|---|---|
+| ![Watch ringing](docs/screenshots/watch/01-calma.png) | ![Watch group dismiss](docs/screenshots/watch/02-grup-sustur.png) | ![Watch wrist](docs/screenshots/watch/03-bilek.png) |
+
+**Every screen, explained: [`docs/visual-guide.en.md`](docs/visual-guide.en.md)**
 
 ## What it does
 
@@ -74,8 +114,8 @@ These are what we fall back on whenever a decision is contested.
 > The iOS 17 floor comes from SwiftData. iPhone 11 runs it; earlier versions are not supported.
 
 ```bash
-git clone https://github.com/GktuOktay/AlarmApp.git
-cd AlarmApp
+git clone https://github.com/GktuOktay/Alarmo.git
+cd Alarmo
 ./scripts/generate-xcode.sh
 open AlarmApp.xcodeproj
 ```

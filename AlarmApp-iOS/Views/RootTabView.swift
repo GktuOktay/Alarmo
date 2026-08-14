@@ -11,7 +11,9 @@ enum AppTab: Hashable {
 
 struct RootTabView: View {
     @Bindable var preferences: AppPreferences
+    @Environment(\.modelContext) private var modelContext
     @State private var selectedTab: AppTab = .calendar
+    @State private var widgetToast: String?
 
     var body: some View {
         TabView(selection: $selectedTab) {
@@ -43,6 +45,34 @@ struct RootTabView: View {
             OnboardingContainerView(onFinished: {
                 preferences.hasCompletedOnboarding = true
             })
+        }
+        .toast($widgetToast, duration: 3)
+        .onOpenURL { url in
+            handle(url)
+        }
+    }
+
+    private func handle(_ url: URL) {
+        guard let link = WidgetDeepLink(url: url) else { return }
+        switch link {
+        case .openAlarms:
+            selectedTab = .alarms
+        case .confirmWake(let groupId):
+            Task { await confirmWake(groupId: groupId) }
+        }
+    }
+
+    /// The widget can't do this itself — cancelling means touching SwiftData and
+    /// withdrawing the app's pending notification requests, neither of which is
+    /// reachable from an extension process. The widget states the intent, the
+    /// app carries it out.
+    private func confirmWake(groupId: UUID) async {
+        do {
+            try await AlarmActions(container: modelContext.container)
+                .cancel(scope: .groupToday(groupId), reason: .wakeWidget)
+            widgetToast = String(localized: "widget.confirmed_toast")
+        } catch {
+            widgetToast = String(localized: "error.stop_today")
         }
     }
 }

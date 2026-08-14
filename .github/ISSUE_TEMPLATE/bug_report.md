@@ -27,7 +27,7 @@ Kısa ve net açıkla.
 
 - Cihaz: (ör. iPhone 15, Apple Watch Series 9)
 - iOS / watchOS sürümü:
-- AlarmApp sürümü (Ayarlar → Hakkında):
+- Alarmo sürümü (Ayarlar → Hakkında):
 - Simülatör mü gerçek cihaz mı:
 - Uygulama dili:
 

@@ -9,6 +9,11 @@ options:
 settings:
   SWIFT_VERSION: "5.9"
   DEVELOPMENT_LANGUAGE: tr
+  # App Store'a arşiv almak için gerekli. Burada durmasının sebebi: proje
+  # xcodegen ile üretildiği için Xcode'da elle yapılan imza ayarı bir sonraki
+  # generate'te silinir.
+  DEVELOPMENT_TEAM: M5D5C7FR76
+  CODE_SIGN_STYLE: Automatic
 packages:
   AlarmAppCore:
     path: AlarmAppCore
@@ -29,22 +34,28 @@ targets:
         buildPhase: resources
       - path: KULLANIM.md
         buildPhase: resources
+      - path: PrivacyInfo.xcprivacy
+        buildPhase: resources
     settings:
       PRODUCT_BUNDLE_IDENTIFIER: com.gktuoktay.AlarmApp
       GENERATE_INFOPLIST_FILE: NO
       INFOPLIST_KEY_UILaunchScreen_Generation: YES
       ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
       ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME: AccentColor
-      MARKETING_VERSION: "1.0.1"
+      MARKETING_VERSION: "1.0.2"
       CURRENT_PROJECT_VERSION: "1"
-      TARGETED_DEVICE_FAMILY: "1,2"
+      # Yalnızca iPhone. iPad'de düzen şu an iPhone düzeninin genişletilmiş
+      # hali olduğu ve ekranın altında büyük bir ölü alan bıraktığı için iPad
+      # desteği ilk sürümün kapsamı dışında tutuldu.
+      TARGETED_DEVICE_FAMILY: "1"
       SUPPORTS_XR_DESIGNED_FOR_IPHONE_IPAD: NO
       SWIFT_EMIT_LOC_STRINGS: YES
     info:
       path: AlarmApp-iOS/Info.plist
       properties:
         CFBundleDevelopmentRegion: tr
-        CFBundleDisplayName: AlarmApp
+        CFBundleName: Alarmo
+        CFBundleDisplayName: Alarmo
         CFBundleShortVersionString: "$(MARKETING_VERSION)"
         CFBundleVersion: "$(CURRENT_PROJECT_VERSION)"
         CFBundleLocalizations:
@@ -56,8 +67,11 @@ targets:
           - zh-Hans
           - ar
         LSRequiresIPhoneOS: true
+        # Uygulama yalnızca sistemin standart şifrelemesini kullanır; bu anahtar
+        # olmadan App Store Connect her yüklemede ihracat uyumluluğu sorar.
+        ITSAppUsesNonExemptEncryption: false
         NSHealthShareUsageDescription: Erken uyanma sorusu için uyku analizine ihtiyaç duyulur. Veri cihazda kalır.
-        NSHealthUpdateUsageDescription: AlarmApp sağlık verisi yazmaz; sistem formu için açıklama gereklidir.
+        NSHealthUpdateUsageDescription: Alarmo sağlık verisi yazmaz; sistem formu için açıklama gereklidir.
         NSCalendarsFullAccessUsageDescription: Takviminizdeki tatil/izin günlerini tespit ederek alarm atlama önerisi sunmak için kullanılır.
         NSAlarmKitUsageDescription: Alarmlarınızın kilit ekranında tam ekran çalması ve odak modlarını geçebilmesi için kullanılır.
         UILaunchScreen: {}
@@ -65,6 +79,12 @@ targets:
           - UIInterfaceOrientationPortrait
           - UIInterfaceOrientationLandscapeLeft
           - UIInterfaceOrientationLandscapeRight
+        # Widget'tan gelen derin bağlantılar için. Dışarıya açık bir API değil;
+        # yalnızca kendi uzantımız kullanır.
+        CFBundleURLTypes:
+          - CFBundleURLName: com.gktuoktay.AlarmApp.deeplink
+            CFBundleURLSchemes:
+              - alarmo
     scheme:
       testTargets:
         - AlarmApp-iOSTests
@@ -72,10 +92,16 @@ targets:
       - package: AlarmAppCore
       - target: AlarmApp-Watch
         embed: true
+      - target: AlarmoWidgets
+        embed: true
     entitlements:
       path: AlarmApp-iOS/AlarmApp-iOS.entitlements
       properties:
         com.apple.developer.healthkit: true
+        # Widget uzantısı SwiftData deposunu açamaz; telefon günün anlık
+        # görüntüsünü bu gruba yazar, widget oradan okur.
+        com.apple.security.application-groups:
+          - group.com.gktuoktay.AlarmApp
   AlarmApp-iOSTests:
     type: bundle.unit-test
     platform: iOS
@@ -88,21 +114,21 @@ targets:
       PRODUCT_BUNDLE_IDENTIFIER: com.gktuoktay.AlarmApp.tests
       GENERATE_INFOPLIST_FILE: YES
 
-  AlarmApp-Watch:
-    type: application
-    platform: watchOS
+  AlarmoWidgets:
+    type: app-extension
+    platform: iOS
     sources:
-      - path: AlarmApp-Watch
+      - path: AlarmoWidgets
         excludes:
           - Info.plist
       - path: AlarmApp-iOS/Localizable.xcstrings
         buildPhase: resources
-        optional: true
     info:
-      path: AlarmApp-Watch/Info.plist
+      path: AlarmoWidgets/Info.plist
       properties:
         CFBundleDevelopmentRegion: tr
-        CFBundleDisplayName: AlarmApp
+        CFBundleName: Alarmo
+        CFBundleDisplayName: Alarmo
         CFBundleShortVersionString: "$(MARKETING_VERSION)"
         CFBundleVersion: "$(CURRENT_PROJECT_VERSION)"
         CFBundleLocalizations:
@@ -113,18 +139,65 @@ targets:
           - ru
           - zh-Hans
           - ar
+        NSExtension:
+          NSExtensionPointIdentifier: com.apple.widgetkit-extension
+    settings:
+      PRODUCT_BUNDLE_IDENTIFIER: com.gktuoktay.AlarmApp.widgets
+      GENERATE_INFOPLIST_FILE: NO
+      MARKETING_VERSION: "1.0.2"
+      CURRENT_PROJECT_VERSION: "1"
+      TARGETED_DEVICE_FAMILY: "1"
+      SKIP_INSTALL: NO
+      SWIFT_EMIT_LOC_STRINGS: YES
+    dependencies:
+      - package: AlarmAppCore
+    entitlements:
+      path: AlarmoWidgets/AlarmoWidgets.entitlements
+      properties:
+        com.apple.security.application-groups:
+          - group.com.gktuoktay.AlarmApp
+
+  AlarmApp-Watch:
+    type: application
+    platform: watchOS
+    sources:
+      - path: AlarmApp-Watch
+        excludes:
+          - Info.plist
+      - path: AlarmApp-iOS/Localizable.xcstrings
+        buildPhase: resources
+        optional: true
+      - path: PrivacyInfo.xcprivacy
+        buildPhase: resources
+    info:
+      path: AlarmApp-Watch/Info.plist
+      properties:
+        CFBundleDevelopmentRegion: tr
+        CFBundleName: Alarmo
+        CFBundleDisplayName: Alarmo
+        CFBundleShortVersionString: "$(MARKETING_VERSION)"
+        CFBundleVersion: "$(CURRENT_PROJECT_VERSION)"
+        CFBundleLocalizations:
+          - tr
+          - en
+          - fr
+          - es
+          - ru
+          - zh-Hans
+          - ar
+        ITSAppUsesNonExemptEncryption: false
         WKApplication: true
         WKCompanionAppBundleIdentifier: com.gktuoktay.AlarmApp
         WKRunsIndependentlyOfCompanionApp: true
         NSHealthShareUsageDescription: Erken uyanma sorusu için uyku analizine ihtiyaç duyulur. Veri cihazda kalır.
-        NSHealthUpdateUsageDescription: AlarmApp sağlık verisi yazmaz; sistem formu için açıklama gereklidir.
+        NSHealthUpdateUsageDescription: Alarmo sağlık verisi yazmaz; sistem formu için açıklama gereklidir.
     dependencies:
       - package: AlarmAppCore
     settings:
       PRODUCT_BUNDLE_IDENTIFIER: com.gktuoktay.AlarmApp.watchkitapp
       GENERATE_INFOPLIST_FILE: NO
       ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
-      MARKETING_VERSION: "1.0.1"
+      MARKETING_VERSION: "1.0.2"
       CURRENT_PROJECT_VERSION: "1"
       INFOPLIST_KEY_WKCompanionAppBundleIdentifier: com.gktuoktay.AlarmApp
       INFOPLIST_KEY_WKApplication: YES

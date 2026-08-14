@@ -1,12 +1,12 @@
 # Referans Kaynaklar
 
-Bu dosya **link kataloğudur**. Üçüncü taraf uygulamaları klonlama / submodule ekleme. Pattern’leri oku, AlarmApp dokümanlarına (`docs/00`–`07`) göre yeniden uygula; lisans uyumsuz kodu körü körüne kopyalama.
+Bu dosya **link kataloğudur**. Üçüncü taraf uygulamaları klonlama / submodule ekleme. Pattern’leri oku, Alarmo dokümanlarına (`docs/00`–`07`) göre yeniden uygula; lisans uyumsuz kodu körü körüne kopyalama.
 
 ---
 
 ## Kod / mimari ilham
 
-| Kaynak | URL | Ne zaman bak | AlarmApp eşlemesi |
+| Kaynak | URL | Ne zaman bak | Alarmo eşlemesi |
 |---|---|---|---|
 | awesome-swiftui | https://github.com/onmyway133/awesome-swiftui | SwiftUI örnek uygulama ararken | Genel keşif listesi |
 | Clendar | https://github.com/vinhnx/Clendar | Takvim UI / ay görünümü | **S4** yıllık/aylık planlama |
@@ -20,7 +20,7 @@ Bu dosya **link kataloğudur**. Üçüncü taraf uygulamaları klonlama / submod
 
 ## Apple resmi
 
-| Kaynak | URL | Ne zaman bak | AlarmApp eşlemesi |
+| Kaynak | URL | Ne zaman bak | Alarmo eşlemesi |
 |---|---|---|---|
 | HIG — Notifications | https://developer.apple.com/design/human-interface-guidelines/notifications | Bildirim zamanlama, actionable, Time Sensitive | Alarm tetikleme, S6, Critical Alert konumlandırması |
 | HIG — Complications | https://developer.apple.com/design/human-interface-guidelines/complications | Kadran komplikasyonu | **W3** |
@@ -30,7 +30,7 @@ Bu dosya **link kataloğudur**. Üçüncü taraf uygulamaları klonlama / submod
 
 ## Görsel ilham (kod değil)
 
-| Kaynak | URL | Ne zaman bak | AlarmApp eşlemesi |
+| Kaynak | URL | Ne zaman bak | Alarmo eşlemesi |
 |---|---|---|---|
 | Mobbin | https://mobbin.com | Onboarding / alarm / takvim ekran görüntüsü tarama | **S8** onboarding, bildirim ve takvim akışları için görsel referans |
 

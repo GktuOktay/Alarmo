@@ -30,6 +30,28 @@ struct AlarmApp_WatchApp: App {
             .environmentObject(ringing)
             .environmentObject(wakeDetection)
             .task {
+                #if DEBUG
+                // App Store ekran görüntüsü çekimi için: Watch tek başına
+                // çalışırken telefondan senkron gelmediğinden çalar ekranı hiç
+                // görünmez. Yalnızca şununla açıldığında devreye girer ve
+                // Release derlemesinde hiç derlenmez:
+                //
+                //   xcrun simctl launch <udid> \
+                //       com.gktuoktay.AlarmApp.watchkitapp -AlarmAppDemoRinging YES
+                if UserDefaults.standard.bool(forKey: "AlarmAppDemoRinging") {
+                    ringing.present(
+                        WatchRingingSession(
+                            alarmId: UUID(),
+                            instanceId: UUID(),
+                            groupId: UUID(),
+                            title: "Kalk",
+                            timeText: "06:40",
+                            snoozeEnabled: true
+                        )
+                    )
+                }
+                #endif
+
                 WatchSyncBootstrap.shared.start(container: container)
                 let enabled = UserDefaults.standard.object(forKey: "app.autoWakePromptEnabled") as? Bool ?? true
                 wakeDetection.start(container: container, isEnabled: enabled)
@@ -76,7 +98,7 @@ final class WatchRingingPresenter: ObservableObject {
 struct WatchHomeView: View {
     var body: some View {
         VStack(spacing: 10) {
-            Text("AlarmApp")
+            Text("Alarmo")
                 .font(.headline)
             Text("watch.groups_hint")
                 .font(.caption2)

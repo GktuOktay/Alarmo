@@ -2,14 +2,14 @@
 
 *[English version below](#contributing-guide)*
 
-AlarmApp'e katkı için teşekkürler. **Türkçe veya İngilizce** yazabilirsin — issue ve PR'larda ikisi de kabul edilir.
+Alarmo'ya katkı için teşekkürler. **Türkçe veya İngilizce** yazabilirsin — issue ve PR'larda ikisi de kabul edilir.
 
 ## Hızlı başlangıç
 
 ```bash
 brew install xcodegen swiftlint
-git clone https://github.com/GktuOktay/AlarmApp.git
-cd AlarmApp
+git clone https://github.com/GktuOktay/Alarmo.git
+cd Alarmo
 ./scripts/generate-xcode.sh
 open AlarmApp.xcodeproj
 ```
@@ -81,14 +81,14 @@ Bu projeye katılarak [`CODE_OF_CONDUCT.md`](CODE_OF_CONDUCT.md) belgesini kabul
 
 # Contributing Guide
 
-Thanks for your interest in AlarmApp. You can write in **Turkish or English** — both are welcome in issues and pull requests.
+Thanks for your interest in Alarmo. You can write in **Turkish or English** — both are welcome in issues and pull requests.
 
 ## Quick start
 
 ```bash
 brew install xcodegen swiftlint
-git clone https://github.com/GktuOktay/AlarmApp.git
-cd AlarmApp
+git clone https://github.com/GktuOktay/Alarmo.git
+cd Alarmo
 ./scripts/generate-xcode.sh
 open AlarmApp.xcodeproj
 ```

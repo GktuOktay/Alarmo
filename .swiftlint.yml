@@ -19,13 +19,6 @@ disabled_rules:
   # daha okunur; kural bunu ihlal sayıyor.
   - opening_brace
 
-blanket_disable_command:
-  # Bu iki kural yalnızca SwiftDataAlarmRepository.swift'te, dosya başındaki
-  # gerekçesiyle birlikte dosya genelinde kapatılıyor.
-  always_blanket_disable:
-    - file_length
-    - type_body_length
-
 line_length:
   warning: 120
   error: 200

@@ -1,5 +1,6 @@
 import Foundation
 import SwiftData
+import WidgetKit
 import AlarmAppCore
 
 /// Boots WatchConnectivity, applies incoming sync, and pushes today context (iPhone).
@@ -38,8 +39,10 @@ final class WatchSyncBootstrap {
         }
         context.autoWakeDetectionEnabled = Self.autoWakeDetectionEnabledFromDefaults()
         SharedTodayContextStore.write(context, appGroupId: AppGroup.identifier)
-        // TODO: once a WidgetKit extension target exists (Phase 6b), call
-        // WidgetCenter.shared.reloadAllTimelines() here to refresh its timeline.
+        // Snapshot first, reload second — the widget reads the App Group the
+        // moment it is asked to refresh, so a reload before the write would
+        // render the previous day's state.
+        WidgetCenter.shared.reloadAllTimelines()
         do {
             try await WCSessionWatchConnectivityService.shared.send(.todayContextUpdate(context))
         } catch WatchConnectivityError.unsupported {

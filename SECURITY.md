@@ -18,8 +18,8 @@ Proje `0.x` geliştirme aşamasındadır; düzeltmeler yalnızca en güncel sür
 İki yol var:
 
 1. **Tercih edilen:** GitHub üzerinden özel bildirim —
-   [Security ▸ Report a vulnerability](https://github.com/GktuOktay/AlarmApp/security/advisories/new)
-2. E-posta: **ggoktugoktay@gmail.com** (konu satırına `AlarmApp güvenlik` yaz)
+   [Security ▸ Report a vulnerability](https://github.com/GktuOktay/Alarmo/security/advisories/new)
+2. E-posta: **ggoktugoktay@gmail.com** (konu satırına `Alarmo güvenlik` yaz)
 
 Lütfen şunları ekle:
 
@@ -52,7 +52,7 @@ Apple'ın işletim sistemi veya çerçevelerindeki açıklar kapsam dışıdır;
 
 ## Gizlilik notu
 
-AlarmApp local-first tasarlanmıştır: varsayılan olarak kullanıcı verisi dış
+Alarmo local-first tasarlanmıştır: varsayılan olarak kullanıcı verisi dış
 sunucuya gönderilmez, analitik SDK'sı kullanılmaz. HealthKit ve Takvim verisi
 cihaz dışına çıkmaz.
 
@@ -76,8 +76,8 @@ This is a `0.x` project under active development; fixes are applied to the lates
 Two options:
 
 1. **Preferred:** private report through GitHub —
-   [Security ▸ Report a vulnerability](https://github.com/GktuOktay/AlarmApp/security/advisories/new)
-2. Email: **ggoktugoktay@gmail.com** (please put `AlarmApp security` in the subject)
+   [Security ▸ Report a vulnerability](https://github.com/GktuOktay/Alarmo/security/advisories/new)
+2. Email: **ggoktugoktay@gmail.com** (please put `Alarmo security` in the subject)
 
 Please include:
 
@@ -111,6 +111,6 @@ please report those to [Apple Security Research](https://security.apple.com/).
 
 ## Privacy note
 
-AlarmApp is local-first by design: no user data is sent to a remote server by
+Alarmo is local-first by design: no user data is sent to a remote server by
 default and no analytics SDK is used. HealthKit and Calendar data never leave
 the device.

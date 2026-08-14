@@ -29,13 +29,26 @@ public enum ModelContainerFactory {
         }
     }
 
+    /// Where the store has always lived: `Application Support/default.store` in
+    /// the app's own container.
+    ///
+    /// This has to be spelled out. A bare `ModelConfiguration()` resolves to the
+    /// App Group container as soon as the target declares an app-group
+    /// entitlement — which the widget work added — and every existing user's
+    /// alarms would silently disappear behind a fresh, empty store on upgrade.
+    /// The app group carries the widget snapshot; it must not carry the store.
+    public static func defaultStoreURL() throws -> URL {
+        let directory = try FileManager.default.url(
+            for: .applicationSupportDirectory,
+            in: .userDomainMask,
+            appropriateFor: nil,
+            create: true
+        )
+        return directory.appendingPathComponent("default.store")
+    }
+
     public static func makeOnDisk(url: URL? = nil) throws -> ModelContainer {
-        let configuration: ModelConfiguration
-        if let url {
-            configuration = ModelConfiguration(url: url)
-        } else {
-            configuration = ModelConfiguration()
-        }
+        let configuration = ModelConfiguration(url: try url ?? defaultStoreURL())
         do {
             return try ModelContainer(for: schema(), configurations: [configuration])
         } catch {

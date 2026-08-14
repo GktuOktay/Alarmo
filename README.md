@@ -1,16 +1,16 @@
 <div align="center">
 
-# AlarmApp
+# Alarmo
 
 ### Alarmlarını grupla. Uyandığında bileğine bir kez dokun, sabahın geri kalanı sussun.
 
 iPhone ve Apple Watch için, verini cihazdan çıkarmayan bir alarm uygulaması
 
-[![CI](https://github.com/GktuOktay/AlarmApp/actions/workflows/ci.yml/badge.svg)](https://github.com/GktuOktay/AlarmApp/actions/workflows/ci.yml)
+[![CI](https://github.com/GktuOktay/Alarmo-dev/actions/workflows/ci.yml/badge.svg)](https://github.com/GktuOktay/Alarmo-dev/actions/workflows/ci.yml)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
 ![Platform](https://img.shields.io/badge/platform-iOS%2017%2B%20%7C%20watchOS%2010%2B-lightgrey)
 ![Swift](https://img.shields.io/badge/Swift-5.9-orange)
-![Sürüm](https://img.shields.io/badge/s%C3%BCr%C3%BCm-1.0.1-blue)
+![Sürüm](https://img.shields.io/badge/s%C3%BCr%C3%BCm-1.0.2-blue)
 
 **Türkçe** · [English](README.en.md)
 
@@ -24,13 +24,53 @@ Sabaha tek alarm kuran pek yok. Çoğumuz beş tane kuruyoruz: 06:40, 06:55, 07:
 
 Sonra gerçekten uyanıyorsun. Ve yarı uykuyla, teker teker hepsini kapatmaya çalışıyorsun. Birini atlarsan on beş dakika sonra yeniden çalıyor — bu sefer duşta ya da yolda.
 
-AlarmApp bu alarmları tek bir grupta toplar. Uyandığında bileğinden bir kez onaylarsın, o sabahın kalan alarmları kendiliğinden susar. Telefonu eline almana bile gerek yok.
+Alarmo bu alarmları tek bir grupta toplar. Uyandığında bileğinden bir kez onaylarsın, o sabahın kalan alarmları kendiliğinden susar. Telefonu eline almana bile gerek yok.
 
 ## Ekran görüntüleri
 
-| Takvim | Alarmlar | Grup detayı | Ayarlar |
+**Günlük kullanım**
+
+| Takvim | Alarmlar | Grup listesi | Grup detayı |
 |---|---|---|---|
-| ![Takvim](docs/screenshots/01-takvim.png) | ![Alarmlar](docs/screenshots/02-alarmlar.png) | ![Grup detayı](docs/screenshots/03-gruplar.png) | ![Ayarlar](docs/screenshots/04-ayarlar.png) |
+| ![Takvim](docs/screenshots/iphone/01-takvim.png) | ![Alarmlar](docs/screenshots/iphone/02-alarmlar.png) | ![Gruplar](docs/screenshots/iphone/08-gruplar.png) | ![Grup detayı](docs/screenshots/iphone/09-grup-detay.png) |
+
+**Alarm çaldığında**
+
+| Çalma ekranı | Toplu iptal | Erteleme süresi | Alarm detayı |
+|---|---|---|---|
+| ![Çalma](docs/screenshots/iphone/15-calma.png) | ![Grup sustur](docs/screenshots/iphone/16-grup-sustur.png) | ![Erteleme](docs/screenshots/iphone/04-erteleme.png) | ![Alarm detayı](docs/screenshots/iphone/03-alarm-detay.png) |
+
+**Alarm kurma**
+
+| Yeni alarm | Tekrar günleri | Ses seçimi | Haftalık uyku programı |
+|---|---|---|---|
+| ![Yeni alarm](docs/screenshots/iphone/13-yeni-alarm.png) | ![Tekrar](docs/screenshots/iphone/06-tekrar.png) | ![Ses](docs/screenshots/iphone/05b-ses-secimi.png) | ![Uyku programı](docs/screenshots/iphone/07-uyku-programi.png) |
+
+**Widget'lar**
+
+| Sonraki alarm | Grup şeridi | Alarm listesi | Ana ekranda |
+|---|---|---|---|
+| ![Sonraki alarm](docs/screenshots/iphone/17-widget-galeri.png) | ![Grup şeridi](docs/screenshots/iphone/18-widget-2.png) | ![Alarm listesi](docs/screenshots/iphone/19-widget-3.png) | ![Ana ekran](docs/screenshots/iphone/20-widget-home.png) |
+
+**Koyu görünüm**
+
+| Alarmlar | Takvim | Grup detayı | Görünüm ayarı |
+|---|---|---|---|
+| ![Koyu alarmlar](docs/screenshots/iphone/27-koyu-alarmlar.png) | ![Koyu takvim](docs/screenshots/iphone/28-koyu-takvim.png) | ![Koyu grup](docs/screenshots/iphone/29-koyu-grup-detay.png) | ![Görünüm](docs/screenshots/iphone/26-gorunum.png) |
+
+**Ayarlar, izinler, ilk açılış**
+
+| Ayarlar | İzinler | Sürüm notları | Tanıtım |
+|---|---|---|---|
+| ![Ayarlar](docs/screenshots/iphone/10-ayarlar.png) | ![İzinler](docs/screenshots/iphone/11-izinler.png) | ![Sürüm notları](docs/screenshots/iphone/25-surum-notlari.png) | ![Tanıtım](docs/screenshots/iphone/22-onboarding-2.png) |
+
+**Apple Watch**
+
+| Çalma | Grup sustur | Bilekte |
+|---|---|---|
+| ![Watch çalma](docs/screenshots/watch/01-calma.png) | ![Watch grup sustur](docs/screenshots/watch/02-grup-sustur.png) | ![Watch bilek](docs/screenshots/watch/03-bilek.png) |
+
+**Bütün ekranlar, açıklamalarıyla: [`docs/gorsel-kilavuz.md`](docs/gorsel-kilavuz.md)**
 
 ## Neler yapıyor?
 
@@ -74,8 +114,8 @@ Bu üç madde, tartışmalı bir karar çıktığında neye göre karar verdiği
 > Minimum iOS 17 sınırı SwiftData'dan geliyor. iPhone 11 bu sürümü çalıştırıyor; daha eskiler desteklenmiyor.
 
 ```bash
-git clone https://github.com/GktuOktay/AlarmApp.git
-cd AlarmApp
+git clone https://github.com/GktuOktay/Alarmo-dev.git
+cd Alarmo-dev
 ./scripts/generate-xcode.sh
 open AlarmApp.xcodeproj
 ```
