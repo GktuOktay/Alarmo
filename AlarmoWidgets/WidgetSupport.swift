@@ -1,6 +1,6 @@
 import SwiftUI
 import WidgetKit
-import AlarmAppCore
+import AlarmoCore
 
 /// Shared plumbing for every Alarmo widget family.
 enum WidgetSupport {

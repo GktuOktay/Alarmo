@@ -15,4 +15,4 @@ if ! xcode-select -p 2>/dev/null | grep -q "Xcode.app"; then
 fi
 
 xcodegen generate
-echo "Oluştu: AlarmApp.xcodeproj — açmak için: open AlarmApp.xcodeproj"
+echo "Oluştu: Alarmo.xcodeproj — açmak için: open Alarmo.xcodeproj"

@@ -196,11 +196,48 @@ Beklenen sonuç: **4+**
 | Alan | Değer |
 |---|---|
 | Fiyat | Ücretsiz (Free), uygulama içi satın alma yok |
-| Gizlilik politikası bağlantısı | `store/gizlilik-politikasi.md` ve `store/privacy-policy.md` içeriğinin yayımlandığı genel URL |
+| Gizlilik politikası bağlantısı | `https://gktuoktay.github.io/AlarmApp/privacy/` (Türkçesi `/gizlilik/`). Kaynak: `store/privacy-policy.md`, sayfalar `scripts/build-privacy-pages.py` ile üretilir |
 | App Privacy (Veri Toplama) | **Data Not Collected** — ayrıntı için `store/inceleme-notlari.md` |
 | İzleme (Tracking) | Yok; App Tracking Transparency istemi gösterilmez |
 | İhracat uyumluluğu / şifreleme | `ITSAppUsesNonExemptEncryption = false` (Info.plist'te tanımlı) |
 | Desteklenen diller | tr, en, fr, es, ru, zh-Hans, ar |
 | Minimum sürüm | iOS 17.0 / watchOS 10.0 |
 | Telif hakkı | 2026 Göktuğ Oktay |
-| Destek/iletişim e-postası | `<E-POSTA>` |
+| Destek/iletişim e-postası | `ggoktugoktay@gmail.com` |
+
+---
+
+## 9. Yenilikler (What's New) — 1.0.2, sınır 4000 karakter
+
+Sürüm notlarının kaynağı `CHANGELOG.md`. App Store Connect'teki "Bu Sürümdeki
+Yenilikler" alanına doğrudan kopyalanabilir.
+
+**Türkçe (623/4000)**
+
+```
+Uygulamanın adı Alarmo oldu. Alarmların, gruplarının ve ayarlarının hiçbiri değişmedi.
+
+Yeni uygulama simgesi: ekranı dolduran bir kadran. Açık ve koyu görünüme ayrı ayrı uyar.
+
+Ana ekrana eklenebilen üç araç takımı geldi:
+• Sonraki alarm (küçük): sonraki saat ve o gün kaç alarm kaldığı. Bir alarm çaldıktan sonra yerini "Uyandım" düğmesine bırakır.
+• Grup şeridi (orta): grubun sonraki alarmı ve kalan saatler yan yana.
+• Alarm listesi (büyük): bugün kalan tüm alarmlar, hangi gruba ait olduklarıyla birlikte.
+
+Araç takımındaki "Uyandım" düğmesi uygulamayı açar ve o grubun kalan alarmlarını susturur — çalan alarmı bilekten kapatmakla aynı sonuç.
+```
+
+**English (604/4000)**
+
+```
+The app is now called Alarmo. Your alarms, groups and settings are unchanged.
+
+New app icon: a clock face that fills the screen, with separate light and dark versions.
+
+Three new Home Screen widgets:
+• Next alarm (small): the next time and how many alarms are left today. After an alarm rings it turns into an "I'm awake" button.
+• Group strip (medium): a group's next alarm and its remaining times side by side.
+• Alarm list (large): every alarm left today, with the group each one belongs to.
+
+The widget's "I'm awake" button opens the app and silences the rest of that group — the same result as dismissing the alarm from your wrist.
+```

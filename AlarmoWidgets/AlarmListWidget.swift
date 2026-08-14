@@ -1,6 +1,6 @@
 import SwiftUI
 import WidgetKit
-import AlarmAppCore
+import AlarmoCore
 
 /// Large widget — the day's remaining alarms as a list, across every group.
 ///

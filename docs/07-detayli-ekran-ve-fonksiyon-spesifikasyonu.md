@@ -368,7 +368,7 @@ WidgetKit Complication (watchOS)
 
 ## Ek: Fonksiyon → Use Case Çapraz Referans Tablosu
 
-Bu tablo, hangi ekran fonksiyonlarının hangi ortak `AlarmAppCore` use case'ini tetiklediğini tek bakışta gösterir (bkz. `02-teknik-mimari.md` Bölüm 2, `03-veri-modeli-ve-arayuzler.md` Bölüm 3).
+Bu tablo, hangi ekran fonksiyonlarının hangi ortak `AlarmoCore` use case'ini tetiklediğini tek bakışta gösterir (bkz. `02-teknik-mimari.md` Bölüm 2, `03-veri-modeli-ve-arayuzler.md` Bölüm 3).
 
 | Use Case | Kullanıldığı Ekranlar |
 |---|---|

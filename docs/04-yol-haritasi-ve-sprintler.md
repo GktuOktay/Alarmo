@@ -23,7 +23,7 @@
 
 | Görev | SP | Çıktı |
 |---|---|---|
-| Xcode workspace: iOS target + watchOS target + `AlarmAppCore` Swift Package | 5 | Çalışan iskelet, her iki target da paketi import ediyor |
+| Xcode workspace: iOS target + watchOS target + `AlarmoCore` Swift Package | 5 | Çalışan iskelet, her iki target da paketi import ediyor |
 | SwiftData `ModelContainer` kurulumu + ilk şema | 3 | Boş şema, migration altyapısı |
 | CI pipeline (GitHub Actions: `xcodebuild test`, SwiftLint) | 5 | `.github/workflows/ci.yml` |
 | Lisans, README, CONTRIBUTING iskeleti | 2 | Açık kaynak temel dosyalar |
@@ -77,7 +77,7 @@
 | Görev | SP |
 |---|---|
 | SwiftUI W1 ana ekran | 5 |
-| `WatchConnectivityService` implementasyonu (her iki taraf, ortak protokol `AlarmAppCore`'da) | 8 |
+| `WatchConnectivityService` implementasyonu (her iki taraf, ortak protokol `AlarmoCore`'da) | 8 |
 | `updateApplicationContext` ile "bugünkü grup" senkronu | 5 |
 | `wakeConfirmed` uçtan uca akış — **köprü katmanı olmadığı için tek sprintte tamamlanabiliyor** (önceki revizyonda bu 2 ayrı sprint gerektiriyordu: Sprint 5 + Sprint 6) | 8 |
 

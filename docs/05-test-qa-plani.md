@@ -13,15 +13,15 @@
         ├─────────────────┤
         │  Entegrasyon     │  (SwiftData, WatchConnectivity, notif.) ~25%
         ├─────────────────┤
-        │  Birim Testleri  │  (AlarmAppCore: domain/use case)        ~65%
+        │  Birim Testleri  │  (AlarmoCore: domain/use case)        ~65%
         └─────────────────┘
 ```
 
-**Önemli avantaj:** `AlarmAppCore` paketi UI'dan tamamen bağımsız olduğu için, domain katmanı **hem iOS hem watchOS hedefine karşı aynı test paketiyle** doğrulanabilir (`swift test` komutu, simülatöre bile gerek kalmadan paket seviyesinde çalışır) — bu, hibrit mimaride mümkün olmayan bir hız avantajıdır.
+**Önemli avantaj:** `AlarmoCore` paketi UI'dan tamamen bağımsız olduğu için, domain katmanı **hem iOS hem watchOS hedefine karşı aynı test paketiyle** doğrulanabilir (`swift test` komutu, simülatöre bile gerek kalmadan paket seviyesinde çalışır) — bu, hibrit mimaride mümkün olmayan bir hız avantajıdır.
 
 ---
 
-## 2. Birim Testleri (`AlarmAppCore` — `XCTest`, saf Swift, UI bağımsız)
+## 2. Birim Testleri (`AlarmoCore` — `XCTest`, saf Swift, UI bağımsız)
 
 ### Alarm Örneği Üretimi
 | Test Case | Beklenen |
@@ -109,5 +109,5 @@ Flutter widget testlerinin yerini `XCUITest` (Xcode UI Testing) alıyor:
 - [ ] Watch bağlı değilken uygulama hiçbir crash/deadlock vermiyor
 - [ ] Bildirim izinleri reddedildiğinde anlamlı uyarı gösteriliyor
 - [ ] SwiftData migration'lar veri kaybı yaratmıyor
-- [ ] `AlarmAppCore` paket testleri (`swift test`) CI'da yeşil
+- [ ] `AlarmoCore` paket testleri (`swift test`) CI'da yeşil
 - [ ] Açık kaynak lisans/telif başlıkları tüm yeni dosyalarda mevcut

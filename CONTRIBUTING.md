@@ -11,12 +11,12 @@ brew install xcodegen swiftlint
 git clone https://github.com/GktuOktay/Alarmo.git
 cd Alarmo
 ./scripts/generate-xcode.sh
-open AlarmApp.xcodeproj
+open Alarmo.xcodeproj
 ```
 
 **Xcode 26 veya üzeri** gerekir (AlarmKit iOS 26 SDK'sı ile geliyor).
 
-`AlarmApp.xcodeproj` `project.yml`'den üretilir. Hedef, kaynak klasörü veya
+`Alarmo.xcodeproj` `project.yml`'den üretilir. Hedef, kaynak klasörü veya
 derleme ayarı ekliyorsan **`project.yml`'i düzenle**, sonra `xcodegen generate`
 çalıştırıp üretilen `project.pbxproj`'u da commit'le. CI ikisinin uyumlu
 olduğunu doğrular.
@@ -26,8 +26,8 @@ olduğunu doğrular.
 Aşağıdakiler PR açmadan önce geçmeli — CI de aynılarını çalıştırır:
 
 ```bash
-cd AlarmAppCore && swift test && cd ..              # çekirdek: 83 test
-xcodebuild test -project AlarmApp.xcodeproj -scheme AlarmApp-iOS \
+cd AlarmoCore && swift test && cd ..              # çekirdek: 83 test
+xcodebuild test -project Alarmo.xcodeproj -scheme Alarmo-iOS \
   -destination 'platform=iOS Simulator,name=iPhone 17 Pro'   # uygulama: 9 test
 swiftlint lint --strict
 ```
@@ -36,15 +36,15 @@ swiftlint lint --strict
 
 | Değişiklik | Yeri |
 |---|---|
-| İş kuralı (erteleme, tekrar, toplu iptal, uyanma tespiti) | `AlarmAppCore/Sources/AlarmAppCore/Domain/` |
-| Kalıcılık, bildirim planlama | `AlarmAppCore/…/Data/` |
-| Watch ↔ telefon mesajları | `AlarmAppCore/…/Connectivity/` |
-| Kapat / ertele / toplu iptal akışı | `AlarmApp-iOS/AlarmActions.swift`, `AlarmApp-Watch/WatchAlarmActions.swift` |
-| Ekranlar | `AlarmApp-iOS/Views/`, `AlarmApp-Watch/Views/` |
+| İş kuralı (erteleme, tekrar, toplu iptal, uyanma tespiti) | `AlarmoCore/Sources/AlarmoCore/Domain/` |
+| Kalıcılık, bildirim planlama | `AlarmoCore/…/Data/` |
+| Watch ↔ telefon mesajları | `AlarmoCore/…/Connectivity/` |
+| Kapat / ertele / toplu iptal akışı | `Alarmo-iOS/AlarmActions.swift`, `Alarmo-Watch/WatchAlarmActions.swift` |
+| Ekranlar | `Alarmo-iOS/Views/`, `Alarmo-Watch/Views/` |
 
 ## Kod kuralları
 
-- **`AlarmAppCore` içinde `import SwiftUI` yok.** Domain simülatörsüz test edilebilir kalmalı.
+- **`AlarmoCore` içinde `import SwiftUI` yok.** Domain simülatörsüz test edilebilir kalmalı.
 - **Depo sınırından `@Model` geçmez** — yalnızca `Sendable` değer tipleri geçer.
 - **Ekranlarda iş mantığı olmaz.** Kapat/ertele/iptal akışları `AlarmActions` üzerinden çağrılır; oraya yeni bir adım eklersen her iki platformda da ekle.
 - **Fail-safe:** bir alarm asla sessizce iptal edilmemeli. Hata durumunda alarm çalmaya devam etmeli; sessizce yutma.
@@ -90,12 +90,12 @@ brew install xcodegen swiftlint
 git clone https://github.com/GktuOktay/Alarmo.git
 cd Alarmo
 ./scripts/generate-xcode.sh
-open AlarmApp.xcodeproj
+open Alarmo.xcodeproj
 ```
 
 **Xcode 26 or newer** is required (AlarmKit ships with the iOS 26 SDK).
 
-`AlarmApp.xcodeproj` is generated from `project.yml`. If you add a target,
+`Alarmo.xcodeproj` is generated from `project.yml`. If you add a target,
 source folder, or build setting, **edit `project.yml`**, then run
 `xcodegen generate` and commit the regenerated `project.pbxproj`. CI verifies the two stay in sync.
 
@@ -104,8 +104,8 @@ source folder, or build setting, **edit `project.yml`**, then run
 These must pass before you open a pull request — CI runs the same:
 
 ```bash
-cd AlarmAppCore && swift test && cd ..              # core: 83 tests
-xcodebuild test -project AlarmApp.xcodeproj -scheme AlarmApp-iOS \
+cd AlarmoCore && swift test && cd ..              # core: 83 tests
+xcodebuild test -project Alarmo.xcodeproj -scheme Alarmo-iOS \
   -destination 'platform=iOS Simulator,name=iPhone 17 Pro'   # app: 9 tests
 swiftlint lint --strict
 ```
@@ -114,15 +114,15 @@ swiftlint lint --strict
 
 | Change | Location |
 |---|---|
-| Business rules (snooze, recurrence, bulk cancel, wake detection) | `AlarmAppCore/Sources/AlarmAppCore/Domain/` |
-| Persistence, notification scheduling | `AlarmAppCore/…/Data/` |
-| Watch ↔ phone messages | `AlarmAppCore/…/Connectivity/` |
-| Dismiss / snooze / bulk-cancel flow | `AlarmApp-iOS/AlarmActions.swift`, `AlarmApp-Watch/WatchAlarmActions.swift` |
-| Screens | `AlarmApp-iOS/Views/`, `AlarmApp-Watch/Views/` |
+| Business rules (snooze, recurrence, bulk cancel, wake detection) | `AlarmoCore/Sources/AlarmoCore/Domain/` |
+| Persistence, notification scheduling | `AlarmoCore/…/Data/` |
+| Watch ↔ phone messages | `AlarmoCore/…/Connectivity/` |
+| Dismiss / snooze / bulk-cancel flow | `Alarmo-iOS/AlarmActions.swift`, `Alarmo-Watch/WatchAlarmActions.swift` |
+| Screens | `Alarmo-iOS/Views/`, `Alarmo-Watch/Views/` |
 
 ## Code conventions
 
-- **No `import SwiftUI` inside `AlarmAppCore`.** The domain must stay testable without a simulator.
+- **No `import SwiftUI` inside `AlarmoCore`.** The domain must stay testable without a simulator.
 - **No `@Model` crosses the repository boundary** — only `Sendable` value types do.
 - **No business logic in views.** Dismiss/snooze/cancel go through `AlarmActions`; if you add a step there, add it on both platforms.
 - **Fail-safe:** an alarm must never be silently cancelled. On error the alarm keeps ringing — don't swallow failures.

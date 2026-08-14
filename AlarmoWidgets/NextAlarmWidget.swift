@@ -1,6 +1,6 @@
 import SwiftUI
 import WidgetKit
-import AlarmAppCore
+import AlarmoCore
 
 /// Small widget — the one most people will actually keep on a home screen.
 ///

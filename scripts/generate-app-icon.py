@@ -31,8 +31,8 @@ OUT = 1024
 S = OUT * SUPERSAMPLE
 
 ROOT = Path(__file__).resolve().parent.parent
-IOS = ROOT / "AlarmApp-iOS/Assets.xcassets/AppIcon.appiconset"
-WATCH = ROOT / "AlarmApp-Watch/Assets.xcassets/AppIcon.appiconset"
+IOS = ROOT / "Alarmo-iOS/Assets.xcassets/AppIcon.appiconset"
+WATCH = ROOT / "Alarmo-Watch/Assets.xcassets/AppIcon.appiconset"
 
 # Her tema: (üst arka plan, alt arka plan, işaret, vurgu, halka)
 THEMES = {

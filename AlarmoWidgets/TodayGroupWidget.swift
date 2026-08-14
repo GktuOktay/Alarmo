@@ -1,6 +1,6 @@
 import SwiftUI
 import WidgetKit
-import AlarmAppCore
+import AlarmoCore
 
 /// Medium widget — the group strip. Left half answers "when", right half
 /// answers "how many more", which is the question the system Clock widget

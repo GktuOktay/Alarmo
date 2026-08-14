@@ -1,13 +1,13 @@
 included:
-  - AlarmAppCore/Sources
-  - AlarmAppCore/Tests
-  - AlarmApp-iOS
-  - AlarmApp-Watch
-  - AlarmApp-iOSTests
+  - AlarmoCore/Sources
+  - AlarmoCore/Tests
+  - Alarmo-iOS
+  - Alarmo-Watch
+  - Alarmo-iOSTests
 
 excluded:
   # SwiftPM üretilmiş kaynak koyar (ör. runner.swift); bizim yazdığımız kod değil.
-  - AlarmAppCore/.build
+  - AlarmoCore/.build
   - .build
   - DerivedData
 
@@ -31,7 +31,7 @@ identifier_name:
     error: 1
 
 type_name:
-  # `AlarmApp_iOSApp` / `AlarmApp_WatchApp` — @main giriş tipleri, hedef adından
+  # `Alarmo_iOSApp` / `Alarmo_WatchApp` — @main giriş tipleri, hedef adından
   # türüyor ve yeniden adlandırılamıyor.
   allowed_symbols: ["_"]
 

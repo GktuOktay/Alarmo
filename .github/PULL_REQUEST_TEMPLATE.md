@@ -8,8 +8,8 @@
 
 ## Test — Verification
 
-- [ ] `cd AlarmAppCore && swift test` geçti
-- [ ] `xcodebuild test -scheme AlarmApp-iOS -destination 'platform=iOS Simulator,name=iPhone 17 Pro'` geçti
+- [ ] `cd AlarmoCore && swift test` geçti
+- [ ] `xcodebuild test -scheme Alarmo-iOS -destination 'platform=iOS Simulator,name=iPhone 17 Pro'` geçti
 - [ ] `swiftlint lint --strict` temiz
 - [ ] Davranış değişikliği için test eklendi ya da güncellendi
 - [ ] WatchConnectivity / HealthKit içeriyorsa gerçek cihaz notu eklendi (varsa)
@@ -22,7 +22,7 @@
 ## Kontrol listesi — Checklist
 
 - [ ] Commit mesajları `CONTRIBUTING.md`'deki formata uygun
-- [ ] `AlarmAppCore` içinde `import SwiftUI` eklenmedi
+- [ ] `AlarmoCore` içinde `import SwiftUI` eklenmedi
 - [ ] Depo sınırından `@Model` geçirilmedi (yalnızca `Sendable` değer tipleri)
 - [ ] Ekranlara iş mantığı eklenmedi; akışlar `AlarmActions` üzerinden
 - [ ] Yeni kullanıcı metni varsa 7 dilin tamamına eklendi

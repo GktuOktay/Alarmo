@@ -2,7 +2,7 @@
 <!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
 <plist version="1.0">
 <dict>
-	<!-- AlarmApp hiçbir veriyi cihazdan dışarı çıkarmaz: izleme yok, toplanan
+	<!-- Alarmo hiçbir veriyi cihazdan dışarı çıkarmaz: izleme yok, toplanan
 	     veri yok. Aşağıdaki tek girdi, ayarların cihazda saklanması için
 	     kullanılan UserDefaults erişiminin Apple'a bildirilmesidir. -->
 	<key>NSPrivacyTracking</key>

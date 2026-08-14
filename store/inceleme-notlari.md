@@ -104,4 +104,4 @@ CA92.1 — app-own settings only).
 
 ## Contact
 
-`<E-POSTA>`
+`ggoktugoktay@gmail.com`

@@ -2,7 +2,7 @@
 
 **Effective date:** 10 August 2026
 **Applies to:** the Alarmo iPhone app and the Alarmo Apple Watch app
-**Contact:** `<E-POSTA>`
+**Contact:** `ggoktugoktay@gmail.com`
 
 ## Summary
 
@@ -117,4 +117,4 @@ if that ever changed, it would be stated plainly in the release notes.
 
 ## 9. Contact
 
-Questions: `<E-POSTA>`
+Questions: `ggoktugoktay@gmail.com`

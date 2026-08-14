@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Alarmo Gizlilik Politikası</title>
+<meta name="color-scheme" content="light dark">
+<style>
+:root {
+  --zemin: #ffffff;
+  --metin: #1c1c1e;
+  --soluk: #6b6b70;
+  --cizgi: #e3e3e6;
+  --vurgu: #0b5fd0;
+  --kod-zemin: #f2f2f5;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --zemin: #131316;
+    --metin: #ececf0;
+    --soluk: #9b9ba3;
+    --cizgi: #2c2c31;
+    --vurgu: #6ea8ff;
+    --kod-zemin: #1e1e23;
+  }
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  padding: 3rem 1.25rem 5rem;
+  background: var(--zemin);
+  color: var(--metin);
+  font: 17px/1.65 -apple-system, BlinkMacSystemFont, "Segoe UI", system-ui, sans-serif;
+  -webkit-text-size-adjust: 100%;
+}
+main { max-width: 44rem; margin: 0 auto; }
+h1 { font-size: 1.9rem; line-height: 1.2; margin: 0 0 1.5rem; letter-spacing: -0.02em; }
+h2 { font-size: 1.3rem; margin: 2.75rem 0 0.75rem; letter-spacing: -0.01em; }
+h3 { font-size: 1.05rem; margin: 2rem 0 0.5rem; }
+p, li { margin: 0 0 0.9rem; }
+ul { padding-left: 1.25rem; }
+a { color: var(--vurgu); }
+code {
+  background: var(--kod-zemin);
+  padding: 0.15em 0.4em;
+  border-radius: 4px;
+  font-size: 0.9em;
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  word-break: break-word;
+}
+.ust {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 1rem;
+  flex-wrap: wrap;
+  padding-bottom: 1.25rem;
+  margin-bottom: 2rem;
+  border-bottom: 1px solid var(--cizgi);
+  font-size: 0.9rem;
+  color: var(--soluk);
+}
+.ust strong { color: var(--metin); font-weight: 600; }
+.kunye p { margin: 0.2rem 0; color: var(--soluk); font-size: 0.95rem; }
+.kunye { margin-bottom: 2rem; }
+footer {
+  margin-top: 3.5rem;
+  padding-top: 1.25rem;
+  border-top: 1px solid var(--cizgi);
+  color: var(--soluk);
+  font-size: 0.875rem;
+}
+</style>
+</head>
+<body>
+<main>
+<div class="ust"><strong>Alarmo</strong><a href="../privacy/">English</a></div>
+<h1>Alarmo Gizlilik Politikası</h1>
+<div class="kunye"><p><strong>Yürürlük tarihi:</strong> 10 Ağustos 2026</p><p><strong>Geçerli olduğu ürünler:</strong> Alarmo iPhone uygulaması ve Alarmo Apple Watch uygulaması</p><p><strong>İletişim:</strong> <code>ggoktugoktay@gmail.com</code></p></div>
+<h2>Özet</h2>
+<p>Alarmo hiçbir kişisel veri toplamaz. Sunucumuz yok, hesap sistemi yok, analitik yok, reklam yok, üçüncü taraf yazılım geliştirme kiti (SDK) yok. Uygulamanın oluşturduğu ve eriştiği bütün veriler cihazınızda kalır. Bu belge, bu iddianın somut karşılığını anlatır: hangi izin ne için isteniyor, veri nerede duruyor ve nasıl siliniyor.</p>
+<p>Uygulama açık kaynaktır ve MIT lisansıyla yayımlanır. Bu politikadaki her ifade kaynak kod üzerinden doğrulanabilir.</p>
+<h2>1. Toplamadığımız veriler</h2>
+<p>Aşağıdakilerin hiçbiri toplanmaz, tarafımıza iletilmez veya üçüncü taraflarla paylaşılmaz:</p>
+<ul><li>İsim, e-posta, telefon numarası veya başka bir kimlik bilgisi</li><li>Kullanım/analitik olayları, çökme raporları, cihaz tanımlayıcıları, reklam tanımlayıcıları</li><li>Konum bilgisi</li><li>Sağlık verisi</li><li>Takvim etkinlikleri</li><li>Alarmlarınız, alarm gruplarınız ve uygulama ayarlarınız</li></ul>
+<p>Uygulama izleme (tracking) yapmaz ve İzleme Şeffaflığı (App Tracking Transparency) izni istemez. Uygulama içi satın alma yoktur; ödeme bilgisi hiçbir aşamada işlenmez.</p>
+<h2>2. Verileriniz nerede duruyor</h2>
+<p>Alarmlarınız, grup tanımlarınız, atlanacak günler ve tercihleriniz cihazınızın kendi depolamasında (Apple&#x27;ın SwiftData deposu ve uygulamanın kendi ayar alanı) tutulur. Bu alan, işletim sistemi tarafından uygulamaya ayrılmış korumalı alandır.</p>
+<p>iPhone ile Apple Watch arasında alarm ve grup bilgisi, Apple&#x27;ın cihazdan cihaza çalışan WatchConnectivity arayüzüyle doğrudan aktarılır. Bu aktarım iki cihazınız arasında kalır; bizim ya da başka bir tarafın sunucusundan geçmez. Uygulamanın çalışması için internet bağlantısı gerekmez.</p>
+<p>Cihazınızın iCloud yedeklemesi açıksa, uygulama verisi iOS&#x27;un genel yedekleme davranışına dahil olabilir. Bu, Apple&#x27;ın sunduğu bir işletim sistemi özelliğidir; Alarmo&#x27;nun kendi bulut senkronizasyonu yoktur.</p>
+<h2>3. İzinler</h2>
+<p>Aşağıdaki izinlerin tamamı isteğe bağlıdır. Hiçbirini vermeseniz de alarm kurabilir, gruplayabilir ve kullanabilirsiniz.</p>
+<h3>3.1 Bildirimler</h3>
+<p>Alarmın çalabilmesi için kullanılır. iOS 17-25 sürümlerinde alarmlar yerel bildirim olarak planlanır. Bildirimler cihazda oluşturulur ve cihazda kalır; uzaktan gönderilen (push) bildirim kullanılmaz, dolayısıyla cihaz belirteci (device token) üretilmez ve iletilmez.</p>
+<h3>3.2 Sağlık (HealthKit) — isteğe bağlı, yalnızca okuma</h3>
+<p>Yalnızca <strong>uyku analizi</strong> verisi ve yalnızca <strong>okuma</strong> amaçlı istenir. Amaç tek: Apple Watch&#x27;ta, uyanma penceresi içindeyken &quot;uyandın mı?&quot; sorusunun gösterilip gösterilmeyeceğine karar vermek. Cevabı siz verirsiniz; hiçbir alarm sizin onayınız olmadan kapanmaz.</p>
+<ul><li>Alarmo Sağlık uygulamasına <strong>veri yazmaz</strong>.</li><li>Okunan sağlık verisi cihaz dışına <strong>çıkarılmaz</strong>, kaydedilmez, reklam veya pazarlama amacıyla <strong>kullanılmaz</strong>, kimseyle <strong>paylaşılmaz</strong>.</li><li>Okunan veri yalnızca o anki karar için bellekte değerlendirilir.</li><li>İzni vermezseniz veya sonradan geri alırsanız, yalnızca otomatik uyanma sorusu devre dışı kalır. Alarmlar ve grup iptali normal çalışmaya devam eder.</li></ul>
+<p>Not: Info.plist dosyasında bir &quot;sağlık verisi güncelleme&quot; açıklaması bulunur. Bu, sistemin izin formunun gerektirdiği bir metindir; uygulama fiilen sağlık verisi yazmaz.</p>
+<h3>3.3 Takvim — isteğe bağlı, varsayılan kapalı</h3>
+<p>Bu özellik kurulumdan sonra <strong>kapalı</strong> gelir; Ayarlar&#x27;dan &quot;Takvimden atlama önerileri&quot;ni açmadıkça takvim izni istenmez ve takviminize erişilmez. Açtığınızda uygulama, sistem takviminizdeki izin/tatil türü günleri tespit edip &quot;bu gün için alarmı atlayalım mı?&quot; diye önerir. Etkinlik bilgileri yalnızca cihazda değerlendirilir; saklanmaz ve gönderilmez. Özelliği kapattığınızda erişim sona erer.</p>
+<h3>3.4 AlarmKit (iOS 26 ve üzeri)</h3>
+<p>iOS 26&#x27;da alarmın kilit ekranında tam ekran çalabilmesi ve odak modlarını geçebilmesi için sistemin AlarmKit çerçevesi kullanılır. Bu izin yalnızca alarmın çalmasını sağlar; herhangi bir veri okumaz veya iletmez.</p>
+<h2>4. Çocuklar</h2>
+<p>Alarmo çocuklara yönelik değildir ve hiç kimseden, yaşı ne olursa olsun, kişisel veri toplamaz.</p>
+<h2>5. Verilerinizin silinmesi</h2>
+<p>Uygulama içinde bir alarmı, grubu veya atlanan günü sildiğinizde kayıt cihazınızdan silinir. Uygulamayı iPhone&#x27;unuzdan ve Apple Watch&#x27;unuzdan kaldırdığınızda, uygulamanın oluşturduğu tüm veriler işletim sistemi tarafından silinir. Bizde sizin hiçbir veriniz bulunmadığı için bize yapılacak bir silme talebi gerekmez.</p>
+<p>Sağlık ve takvim izinlerini istediğiniz zaman iOS Ayarlar üzerinden geri alabilirsiniz (Ayarlar → Gizlilik ve Güvenlik → Sağlık / Takvimler).</p>
+<h2>6. Haklarınız</h2>
+<p>KVKK ve GDPR gibi düzenlemeler; verilere erişme, düzeltme, silme ve taşıma haklarını tanır. Alarmo sizin adınıza hiçbir veri işlemediği ve saklamadığı için bu hakların konusu olabilecek bir kayıt tarafımızda mevcut değildir. Verilerinizin tamamı sizin kontrolünüzdeki cihazdadır.</p>
+<h2>7. Üçüncü taraflar</h2>
+<p>Uygulamada üçüncü taraf analitik, reklam, çökme raporlama veya izleme bileşeni yoktur. Kullanılan tüm çerçeveler Apple&#x27;ın işletim sistemiyle gelen sistem çerçeveleridir.</p>
+<h2>8. Bu politikadaki değişiklikler</h2>
+<p>Politika değişirse bu belgenin yürürlük tarihi güncellenir ve değişiklik uygulama deposunda yayımlanır. Veri toplamaya başlamamızı gerektirecek bir değişiklik planlanmıyor; böyle bir durum olursa sürüm notlarında açıkça belirtilir.</p>
+<h2>9. İletişim</h2>
+<p>Sorularınız için: <code>ggoktugoktay@gmail.com</code></p>
+<footer>Alarmo açık kaynaktır. Kaynak kod: <a href="https://github.com/GktuOktay/AlarmApp">github.com/GktuOktay/AlarmApp</a></footer>
+</main>
+</body>
+</html>

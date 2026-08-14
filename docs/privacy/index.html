@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Alarmo Privacy Policy</title>
+<meta name="color-scheme" content="light dark">
+<style>
+:root {
+  --zemin: #ffffff;
+  --metin: #1c1c1e;
+  --soluk: #6b6b70;
+  --cizgi: #e3e3e6;
+  --vurgu: #0b5fd0;
+  --kod-zemin: #f2f2f5;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --zemin: #131316;
+    --metin: #ececf0;
+    --soluk: #9b9ba3;
+    --cizgi: #2c2c31;
+    --vurgu: #6ea8ff;
+    --kod-zemin: #1e1e23;
+  }
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  padding: 3rem 1.25rem 5rem;
+  background: var(--zemin);
+  color: var(--metin);
+  font: 17px/1.65 -apple-system, BlinkMacSystemFont, "Segoe UI", system-ui, sans-serif;
+  -webkit-text-size-adjust: 100%;
+}
+main { max-width: 44rem; margin: 0 auto; }
+h1 { font-size: 1.9rem; line-height: 1.2; margin: 0 0 1.5rem; letter-spacing: -0.02em; }
+h2 { font-size: 1.3rem; margin: 2.75rem 0 0.75rem; letter-spacing: -0.01em; }
+h3 { font-size: 1.05rem; margin: 2rem 0 0.5rem; }
+p, li { margin: 0 0 0.9rem; }
+ul { padding-left: 1.25rem; }
+a { color: var(--vurgu); }
+code {
+  background: var(--kod-zemin);
+  padding: 0.15em 0.4em;
+  border-radius: 4px;
+  font-size: 0.9em;
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  word-break: break-word;
+}
+.ust {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 1rem;
+  flex-wrap: wrap;
+  padding-bottom: 1.25rem;
+  margin-bottom: 2rem;
+  border-bottom: 1px solid var(--cizgi);
+  font-size: 0.9rem;
+  color: var(--soluk);
+}
+.ust strong { color: var(--metin); font-weight: 600; }
+.kunye p { margin: 0.2rem 0; color: var(--soluk); font-size: 0.95rem; }
+.kunye { margin-bottom: 2rem; }
+footer {
+  margin-top: 3.5rem;
+  padding-top: 1.25rem;
+  border-top: 1px solid var(--cizgi);
+  color: var(--soluk);
+  font-size: 0.875rem;
+}
+</style>
+</head>
+<body>
+<main>
+<div class="ust"><strong>Alarmo</strong><a href="../gizlilik/">Türkçe</a></div>
+<h1>Alarmo Privacy Policy</h1>
+<div class="kunye"><p><strong>Effective date:</strong> 10 August 2026</p><p><strong>Applies to:</strong> the Alarmo iPhone app and the Alarmo Apple Watch app</p><p><strong>Contact:</strong> <code>ggoktugoktay@gmail.com</code></p></div>
+<h2>Summary</h2>
+<p>Alarmo collects no personal data. There is no server, no account system, no analytics, no advertising and no third-party SDK. Everything the app creates or reads stays on your device. This document explains what that means concretely: which permission is used for what, where data is stored and how it is deleted.</p>
+<p>The app is open source under the MIT license, so every statement here can be verified against the source code.</p>
+<h2>1. Data we do not collect</h2>
+<p>None of the following is collected, transmitted to us, or shared with third parties:</p>
+<ul><li>Name, email address, phone number or any other identifier</li><li>Usage or analytics events, crash reports, device identifiers, advertising identifiers</li><li>Location data</li><li>Health data</li><li>Calendar events</li><li>Your alarms, alarm groups and app settings</li></ul>
+<p>The app does not track you and does not ask for App Tracking Transparency permission. There are no in-app purchases, so no payment information is ever processed.</p>
+<h2>2. Where your data lives</h2>
+<p>Your alarms, groups, skipped days and preferences are stored in your device&#x27;s own storage (Apple&#x27;s SwiftData store and the app&#x27;s own settings area), inside the protected container the operating system assigns to the app.</p>
+<p>Alarm and group information is transferred between iPhone and Apple Watch through Apple&#x27;s device-to-device WatchConnectivity interface. That transfer stays between your two devices and does not pass through any server of ours or anyone else&#x27;s. The app does not require an internet connection to work.</p>
+<p>If iCloud Backup is enabled on your device, app data may be included in iOS&#x27;s general backup behaviour. That is an operating system feature provided by Apple; Alarmo has no cloud sync of its own.</p>
+<h2>3. Permissions</h2>
+<p>All permissions below are optional. You can create, group and use alarms without granting any of them.</p>
+<h3>3.1 Notifications</h3>
+<p>Used so alarms can ring. On iOS 17-25 alarms are scheduled as local notifications. They are created on the device and stay on the device; no remote (push) notifications are used, so no device token is generated or transmitted.</p>
+<h3>3.2 Health (HealthKit) — optional, read-only</h3>
+<p>Requested only for <strong>sleep analysis</strong> data and only for <strong>reading</strong>. The single purpose is to decide whether the Apple Watch should ask &quot;are you awake?&quot; when you are inside the wake-up window. You give the answer; no alarm is ever dismissed without your confirmation.</p>
+<ul><li>Alarmo <strong>does not write</strong> any data to the Health app.</li><li>Health data read by the app is <strong>never</strong> sent off the device, stored, used for advertising or marketing, or shared with anyone.</li><li>It is evaluated in memory for that single decision only.</li><li>If you decline the permission, or revoke it later, only the automatic wake-up question is disabled. Alarms and group cancellation continue to work normally.</li></ul>
+<p>Note: the app&#x27;s Info.plist contains a &quot;health data update&quot; usage string. That text is required by the system permission form; the app does not in fact write health data.</p>
+<h3>3.3 Calendar — optional, off by default</h3>
+<p>This feature is <strong>off</strong> after installation. Calendar permission is not requested and your calendar is not accessed unless you turn on &quot;Calendar-based skip suggestions&quot; in Settings. When enabled, the app looks for holiday or time-off style days in your system calendar and suggests skipping alarms on those days. Event information is evaluated on device only; it is not stored and not transmitted. Turning the feature off ends the access.</p>
+<h3>3.4 AlarmKit (iOS 26 and later)</h3>
+<p>On iOS 26 the system&#x27;s AlarmKit framework is used so the alarm can ring full screen on the Lock Screen and break through Focus modes. This permission only enables the alarm to ring; it reads and transmits no data.</p>
+<h2>4. Children</h2>
+<p>Alarmo is not directed at children and collects no personal data from anyone, of any age.</p>
+<h2>5. Deleting your data</h2>
+<p>Deleting an alarm, group or skipped day inside the app removes that record from your device. Removing the app from your iPhone and Apple Watch causes the operating system to delete all data the app created. Because we hold no data about you, there is no deletion request to send us.</p>
+<p>You can revoke Health and Calendar permissions at any time in iOS Settings (Settings → Privacy &amp; Security → Health / Calendars).</p>
+<h2>6. Your rights</h2>
+<p>Regulations such as the GDPR and Türkiye&#x27;s KVKK grant rights to access, correct, delete and port your data. Because Alarmo processes and stores no data on your behalf, we hold no record that these rights could apply to. All of your data is on the device you control.</p>
+<h2>7. Third parties</h2>
+<p>The app contains no third-party analytics, advertising, crash reporting or tracking components. Every framework it uses ships with Apple&#x27;s operating systems.</p>
+<h2>8. Changes to this policy</h2>
+<p>If the policy changes, the effective date above is updated and the change is published in the app&#x27;s repository. No change that would require us to start collecting data is planned; if that ever changed, it would be stated plainly in the release notes.</p>
+<h2>9. Contact</h2>
+<p>Questions: <code>ggoktugoktay@gmail.com</code></p>
+<footer>Alarmo is open source. Source code: <a href="https://github.com/GktuOktay/AlarmApp">github.com/GktuOktay/AlarmApp</a></footer>
+</main>
+</body>
+</html>

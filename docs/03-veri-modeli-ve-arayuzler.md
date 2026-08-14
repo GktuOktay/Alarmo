@@ -7,7 +7,7 @@
 
 ---
 
-## 1. Veri Şeması (SwiftData — `AlarmAppCore`)
+## 1. Veri Şeması (SwiftData — `AlarmoCore`)
 
 ```swift
 @Model

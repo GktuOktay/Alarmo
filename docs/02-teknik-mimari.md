@@ -39,7 +39,7 @@
 
 ```
 ┌─────────────────────────────────────────────────────────────────┐
-│                     AlarmAppCore (Swift Package)                 │
+│                     AlarmoCore (Swift Package)                 │
 │                  — iOS ve watchOS target'ları tarafından          │
 │                    ortak kullanılır —                             │
 │                                                                     │
@@ -57,7 +57,7 @@
 │      target'ta da kullanılan ortak protokol + platform-specific    │
 │      küçük implementasyon farkları #if os(watchOS) ile ayrılır)    │
 └─────────────────────────────────────────────────────────────────┘
-              │ import AlarmAppCore                │ import AlarmAppCore
+              │ import AlarmoCore                │ import AlarmoCore
               ▼                                      ▼
 ┌───────────────────────────┐          ┌───────────────────────────┐
 │   iOS App Target (SwiftUI) │          │  watchOS App Target        │
@@ -70,7 +70,7 @@
 └───────────────────────────┘          └───────────────────────────┘
 ```
 
-**Katman kuralı:** `AlarmAppCore` paketi hiçbir şekilde `SwiftUI` veya platforma özel UI kod içermez (sadece `Foundation`, `SwiftData`, `WatchConnectivity`, `HealthKit`, `CoreMotion` gibi framework'lere bağımlıdır) — böylece ileride bu paket teorik olarak bir Android/diğer platform portu için de referans domain mantığı olarak kalabilir (kod paylaşımı olmasa da mantık paylaşımı).
+**Katman kuralı:** `AlarmoCore` paketi hiçbir şekilde `SwiftUI` veya platforma özel UI kod içermez (sadece `Foundation`, `SwiftData`, `WatchConnectivity`, `HealthKit`, `CoreMotion` gibi framework'lere bağımlıdır) — böylece ileride bu paket teorik olarak bir Android/diğer platform portu için de referans domain mantığı olarak kalabilir (kod paylaşımı olmasa da mantık paylaşımı).
 
 ---
 
@@ -78,7 +78,7 @@
 
 ```
 1. [Watch] Kullanıcı W1'de "Uyandım" butonuna basar
-2. [Watch] WakeConfirmationViewModel (@Observable), AlarmAppCore'daki
+2. [Watch] WakeConfirmationViewModel (@Observable), AlarmoCore'daki
    HandleWakeEvent use case'ini DOĞRUDAN çağırır (aynı süreç içinde,
    ara katman/köprü yok)
 3. [Watch] Watch'ın kendi local SwiftData store'undaki (hafif önbellek)
@@ -88,7 +88,7 @@
    - WCSession.sendMessage (reachable ise) veya
    - WCSession.transferUserInfo (kuyruklu, garanti teslim)
 5. [iPhone] WatchConnectivityService, WCSessionDelegate callback'inde
-   mesajı alır → AynıAlarmAppCore paketindeki HandleWakeEvent use case'ini
+   mesajı alır → AynıAlarmoCore paketindeki HandleWakeEvent use case'ini
    çağırır (iPhone tarafında da AYNI use case kodu, farklı repository
    implementasyonu üzerinden çalışır — kod tekrarı yok)
 6. [iPhone] SwiftData üzerinden ana veritabanı güncellenir, pending
@@ -124,11 +124,11 @@
 
 ```
 iOS Views/ViewModels  ─┐
-                        ├─→  AlarmAppCore (Domain + Data + Connectivity)  ─→  SwiftData / WCSession / HealthKit
+                        ├─→  AlarmoCore (Domain + Data + Connectivity)  ─→  SwiftData / WCSession / HealthKit
 watchOS Views/ViewModels─┘
 ```
 
-Tek yönlü bağımlılık: UI katmanları (`iOS`, `watchOS`) her zaman `AlarmAppCore`'a bağımlıdır, asla tersi değil. Bu, veri katmanının (`ADR-4`) SwiftData'dan GRDB'ye veya başka bir çözüme geçirilmesi gerekirse **sadece `AlarmAppCore` içindeki Data Layer'ın değişmesini, UI katmanlarının hiç etkilenmemesini** garanti eder.
+Tek yönlü bağımlılık: UI katmanları (`iOS`, `watchOS`) her zaman `AlarmoCore`'a bağımlıdır, asla tersi değil. Bu, veri katmanının (`ADR-4`) SwiftData'dan GRDB'ye veya başka bir çözüme geçirilmesi gerekirse **sadece `AlarmoCore` içindeki Data Layer'ın değişmesini, UI katmanlarının hiç etkilenmemesini** garanti eder.
 
 ---
 

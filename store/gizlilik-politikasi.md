@@ -2,7 +2,7 @@
 
 **Yürürlük tarihi:** 10 Ağustos 2026
 **Geçerli olduğu ürünler:** Alarmo iPhone uygulaması ve Alarmo Apple Watch uygulaması
-**İletişim:** `<E-POSTA>`
+**İletişim:** `ggoktugoktay@gmail.com`
 
 ## Özet
 
@@ -119,4 +119,4 @@ durum olursa sürüm notlarında açıkça belirtilir.
 
 ## 9. İletişim
 
-Sorularınız için: `<E-POSTA>`
+Sorularınız için: `ggoktugoktay@gmail.com`

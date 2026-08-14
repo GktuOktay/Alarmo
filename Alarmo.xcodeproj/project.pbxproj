@@ -1,0 +1,1125 @@
+// !$*UTF8*$!
+{
+	archiveVersion = 1;
+	classes = {
+	};
+	objectVersion = 77;
+	objects = {
+
+/* Begin PBXBuildFile section */
+		0125A17D2E116B075DBBFEC5 /* WatchAlarmActions.swift in Sources */ = {isa = PBXBuildFile; fileRef = D9A33FB872CCA6EC129AEBA8 /* WatchAlarmActions.swift */; };
+		02CE91EA6BDEB3A68404F7CB /* triple_pulse.caf in Resources */ = {isa = PBXBuildFile; fileRef = 981F1ECE6C58C2D464F6DBD8 /* triple_pulse.caf */; };
+		030CD5C6B07F2BEA23853136 /* PrivacyInfo.xcprivacy in Resources */ = {isa = PBXBuildFile; fileRef = 4ABBC5AE3C3BF5392CC69FF4 /* PrivacyInfo.xcprivacy */; };
+		0332947067980CB4F8F5A53E /* RingingPresenter.swift in Sources */ = {isa = PBXBuildFile; fileRef = 692CA65814EFAE8F71E8ABF4 /* RingingPresenter.swift */; };
+		07D46794546AE38AEB21A552 /* ContinuousRingingPlayer.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1823882124A45D9A7D2173A7 /* ContinuousRingingPlayer.swift */; };
+		09A689040D6A1F51A8907A98 /* beep_slow_low.caf in Resources */ = {isa = PBXBuildFile; fileRef = 90F06464711DD0DD7D56BC4A /* beep_slow_low.caf */; };
+		0D07F7BDC7F98D5D4596EBA4 /* OnboardingContainerView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6C781B39ED47AB2E1A3E55E1 /* OnboardingContainerView.swift */; };
+		1492DB4E807163A9E3D44D65 /* soft_chime.caf in Resources */ = {isa = PBXBuildFile; fileRef = 38634878C7EA9540C7CFBCF8 /* soft_chime.caf */; };
+		16BF605B1B5C20D553BA292B /* WakeSchedulePickerView.swift in Sources */ = {isa = PBXBuildFile; fileRef = F1D12A2906B98931BBD0401C /* WakeSchedulePickerView.swift */; };
+		1E0BE6BAF6F3C89955D1B21D /* AppPreferences.swift in Sources */ = {isa = PBXBuildFile; fileRef = 503A61952CD4E7B053FE9F69 /* AppPreferences.swift */; };
+		20FC4594A072434507CE5432 /* WidgetDeepLink.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4C1A89C22C4F4BB939F48B6E /* WidgetDeepLink.swift */; };
+		2100D285784DE74DC0DEDB71 /* PrivacyInfo.xcprivacy in Resources */ = {isa = PBXBuildFile; fileRef = 4ABBC5AE3C3BF5392CC69FF4 /* PrivacyInfo.xcprivacy */; };
+		2574F022466EB3AA320730F2 /* mechanical_ring.caf in Resources */ = {isa = PBXBuildFile; fileRef = F4C3E5D4E674179B595E45BD /* mechanical_ring.caf */; };
+		25A84E46E602A39B1CB78563 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = F4B923DC0892C94458346469 /* Assets.xcassets */; };
+		2626213CEE505822F9EA5593 /* UserGuideView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 48145E98415FCB1CA8222DAD /* UserGuideView.swift */; };
+		27C560D4036878C2C131848A /* Alarmo-Watch.app in Embed Watch Content */ = {isa = PBXBuildFile; fileRef = 658986E60E6D47D33948ECDC /* Alarmo-Watch.app */; settings = {ATTRIBUTES = (RemoveHeadersOnCopy, ); }; };
+		30C6FB753F4FD9BDD386AFDA /* AlarmRingingView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2359BDAA598BEB38CD43F0BC /* AlarmRingingView.swift */; };
+		33A1938C0C3DFE031C2D5FD8 /* beep_fast_high.caf in Resources */ = {isa = PBXBuildFile; fileRef = FDB79B08CE02C6B55DA6D910 /* beep_fast_high.caf */; };
+		396368ADC0A12885A93A30DC /* soft_piano_like.caf in Resources */ = {isa = PBXBuildFile; fileRef = 42DA9BB6B6DC48D098C8FB8D /* soft_piano_like.caf */; };
+		3A8A6890B7985CFC895EA550 /* radar_pulse.caf in Resources */ = {isa = PBXBuildFile; fileRef = 93059BFB3E39CA2A74994892 /* radar_pulse.caf */; };
+		40CEEC9EE683D3D9A9F4913A /* AlarmDetailView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 713BC5845971A726C2214211 /* AlarmDetailView.swift */; };
+		411BB485F7C3CF5C7131AB49 /* CreateAlarmView.swift in Sources */ = {isa = PBXBuildFile; fileRef = A24703A5C2BB4EDFBB0F992A /* CreateAlarmView.swift */; };
+		4802D2649EBBCB8F28B6A748 /* chime_bells.caf in Resources */ = {isa = PBXBuildFile; fileRef = 635FC9D95352B7F0C16862E2 /* chime_bells.caf */; };
+		485BC92112FA566443C5CBF1 /* WakePromptView.swift in Sources */ = {isa = PBXBuildFile; fileRef = EA855D65485D28618FF8EF50 /* WakePromptView.swift */; };
+		4CFB5807878009D5F3A5D3BE /* AlarmoCore in Frameworks */ = {isa = PBXBuildFile; productRef = 5EF88AA1855AA3D0ABA966C9 /* AlarmoCore */; };
+		51BEA802FA14237543072F1A /* AlarmSoundPreview.swift in Sources */ = {isa = PBXBuildFile; fileRef = 74B28E25F62915B9F7D1B4CD /* AlarmSoundPreview.swift */; };
+		52929BA3D5DBFD95255D1A56 /* WakeDetectionCoordinator.swift in Sources */ = {isa = PBXBuildFile; fileRef = A7509DAE121AE2F2321A5CB9 /* WakeDetectionCoordinator.swift */; };
+		58D7016B558CEE932F11B8C3 /* RepeatsPickerView.swift in Sources */ = {isa = PBXBuildFile; fileRef = B830246396C69E75D018C9E4 /* RepeatsPickerView.swift */; };
+		59B3BBBA2372B5DE6379F513 /* Alarmo_iOSApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = E96FA389CC5E6C15F9126CAB /* Alarmo_iOSApp.swift */; };
+		5BBC090FAC0E7C61152187AD /* EndDatePickerView.swift in Sources */ = {isa = PBXBuildFile; fileRef = CFB03499323FBEB95D7B6978 /* EndDatePickerView.swift */; };
+		5C3DF867BE16E4F3CC4504F1 /* CHANGELOG.md in Resources */ = {isa = PBXBuildFile; fileRef = DE87FD343DDE959C1A2CF7AD /* CHANGELOG.md */; };
+		5E7FC7F17B957EFFBACDD2FD /* CalendarBypassSuggestionService.swift in Sources */ = {isa = PBXBuildFile; fileRef = 39AA0E41F7166FC0F066448B /* CalendarBypassSuggestionService.swift */; };
+		5FBD2DD875BCBED7976C262D /* AlarmActions.swift in Sources */ = {isa = PBXBuildFile; fileRef = B42CE61246B1E06C342FA12A /* AlarmActions.swift */; };
+		62A4CF74CF50F2AD4EC8CBA6 /* alarm_classic_urgent.caf in Resources */ = {isa = PBXBuildFile; fileRef = 4B30DED6FC2FAA94A7BBBDBD /* alarm_classic_urgent.caf */; };
+		6E583C03FDCAFFD1442356B5 /* gentle_wake.caf in Resources */ = {isa = PBXBuildFile; fileRef = 6C2F327C74697219851239BE /* gentle_wake.caf */; };
+		7683C3B7A5FA67F0AC025B90 /* AlarmKitScheduler.swift in Sources */ = {isa = PBXBuildFile; fileRef = E84B48AD252B1EA436E0CD47 /* AlarmKitScheduler.swift */; };
+		7774BE8C2235E822CB893AF7 /* CalendarView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 11B7F8B7E21DBAB985B5AEF1 /* CalendarView.swift */; };
+		7DB128B8FCFE5E6E1F6F5647 /* AlarmoWidgets.appex in Embed Foundation Extensions */ = {isa = PBXBuildFile; fileRef = 145BC2005B240BD5B1D1FFA1 /* AlarmoWidgets.appex */; settings = {ATTRIBUTES = (RemoveHeadersOnCopy, ); }; };
+		8437FF25F8D9C95F5A3CA013 /* buzzer_long.caf in Resources */ = {isa = PBXBuildFile; fileRef = F5BD174B3101B5B16650BFA7 /* buzzer_long.caf */; };
+		84D1D1F29E022AF38C5ADD04 /* siren_sweep.caf in Resources */ = {isa = PBXBuildFile; fileRef = 8D54C38518E6DA73BB7D70A7 /* siren_sweep.caf */; };
+		86801CA81A95796358CD0B13 /* space_alert.caf in Resources */ = {isa = PBXBuildFile; fileRef = 5B4898262970D8A71FAADE59 /* space_alert.caf */; };
+		8771CFFABD3D014BA21349D3 /* SettingsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = C453491E1063A87AA3EF87BB /* SettingsView.swift */; };
+		8CEA2B22C4267C88C55318EC /* digital_beep.caf in Resources */ = {isa = PBXBuildFile; fileRef = ADF7AD3CAF5B1DE63DC05F54 /* digital_beep.caf */; };
+		8F36A69320E5448E9D4DC3F8 /* buzzer_short.caf in Resources */ = {isa = PBXBuildFile; fileRef = 36DB3AF824B357AB58D286F2 /* buzzer_short.caf */; };
+		922A157C564F4E771F8522FE /* SoundPickerView.swift in Sources */ = {isa = PBXBuildFile; fileRef = DE501EC8B863A83B51D343CA /* SoundPickerView.swift */; };
+		93F1B9EE0DE9C7B1A67345F1 /* Localizable.xcstrings in Resources */ = {isa = PBXBuildFile; fileRef = 1EC160D475976A15A495178E /* Localizable.xcstrings */; };
+		945B155B53BE24E9FAA2234C /* AlarmoCore in Frameworks */ = {isa = PBXBuildFile; productRef = 86ECA0952F46352690DB3ED1 /* AlarmoCore */; };
+		95AAF98EDC0EDF66AC46A6BF /* WatchSyncBootstrap.swift in Sources */ = {isa = PBXBuildFile; fileRef = 391399B74DB95DE7DAB8E926 /* WatchSyncBootstrap.swift */; };
+		A02EACAF5088CFB79D8A8BBC /* morse_like.caf in Resources */ = {isa = PBXBuildFile; fileRef = ED70EC3FC677D957CDB5CD48 /* morse_like.caf */; };
+		AB7386487301C050DFAFC94E /* double_beep.caf in Resources */ = {isa = PBXBuildFile; fileRef = 754C0BF9930A4AFBB699C3F7 /* double_beep.caf */; };
+		AB81DBE1C4E6290964082A54 /* Localizable.xcstrings in Resources */ = {isa = PBXBuildFile; fileRef = 1EC160D475976A15A495178E /* Localizable.xcstrings */; };
+		AB8B1C68FD2F53F893B8F2E4 /* old_clock.caf in Resources */ = {isa = PBXBuildFile; fileRef = FDC2EB1132848BDB72292E87 /* old_clock.caf */; };
+		ACA94EF03435596A63FB536C /* HybridAlarmScheduler.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0675B2E1D14163986392A6AE /* HybridAlarmScheduler.swift */; };
+		ACC4ECFFFC472AB3E90D1CDF /* GroupListView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 50BBB302AD3C82270F737B02 /* GroupListView.swift */; };
+		AD1795619F317E32DB3600BD /* MarkdownDocumentView.swift in Sources */ = {isa = PBXBuildFile; fileRef = B60B6478CA203EEC93EB5711 /* MarkdownDocumentView.swift */; };
+		AEA0D44FAB9F80F413E31D4E /* PermissionsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6E15CB43A3BCE0587D996B49 /* PermissionsView.swift */; };
+		AFE0007779E8EA9A946E7121 /* ReleaseNotesView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 837D073E2CA4D296BFF2D7AC /* ReleaseNotesView.swift */; };
+		B43006D6E71B3CC62A9411D9 /* TodayGroupWidget.swift in Sources */ = {isa = PBXBuildFile; fileRef = 941E185C9E3CB5500027DF65 /* TodayGroupWidget.swift */; };
+		B63933A0A1913032CD6A4EEB /* AlarmListView.swift in Sources */ = {isa = PBXBuildFile; fileRef = BE526639F378089D9D743D6B /* AlarmListView.swift */; };
+		B95D9175871D01266634F739 /* AlarmoWidgetsBundle.swift in Sources */ = {isa = PBXBuildFile; fileRef = 012073D3F2C12E4F489D91CE /* AlarmoWidgetsBundle.swift */; };
+		BBAA75B68D4D0CAEB7F3EF38 /* WatchSyncBootstrap.swift in Sources */ = {isa = PBXBuildFile; fileRef = E594FC89994683ACA1889E2C /* WatchSyncBootstrap.swift */; };
+		BD84C67711DDA8EC2D368812 /* Localizable.xcstrings in Resources */ = {isa = PBXBuildFile; fileRef = 1EC160D475976A15A495178E /* Localizable.xcstrings */; };
+		BE8FD11FECD2D69E0C5471BF /* AlarmListWidget.swift in Sources */ = {isa = PBXBuildFile; fileRef = 252AAD1D7AC533FA99B05C29 /* AlarmListWidget.swift */; };
+		C1290A288D0BCB287AAFA1D3 /* AlarmActionsTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 43793F4A75AAA179DE2D62EB /* AlarmActionsTests.swift */; };
+		CD8A3D3A91E179F339537B8D /* SnoozePickerView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 620C30783F6E228869677A62 /* SnoozePickerView.swift */; };
+		D01DEDBB72FD672BBCD37C6E /* WakeSensorAdapter.swift in Sources */ = {isa = PBXBuildFile; fileRef = 66C19B0777D5D3839352055C /* WakeSensorAdapter.swift */; };
+		D1A1E0B7AA62C034DBF0B347 /* police_siren.caf in Resources */ = {isa = PBXBuildFile; fileRef = D601EEEED5621A8BF9BDCDF6 /* police_siren.caf */; };
+		D2C78789CCBCE0D6CC3D0459 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 5D1C6064FE0174A077DCDB4D /* Assets.xcassets */; };
+		D39557C79AF79233AE602C76 /* WidgetSupport.swift in Sources */ = {isa = PBXBuildFile; fileRef = B335BFC6FE2191D1C53D7F49 /* WidgetSupport.swift */; };
+		D4402B39B3AE2BBEA040E539 /* GroupPickerView.swift in Sources */ = {isa = PBXBuildFile; fileRef = EBAB33D2128EF64022ACE986 /* GroupPickerView.swift */; };
+		D5D33B9EFBF50E89FD352A6D /* AlarmoCore in Frameworks */ = {isa = PBXBuildFile; productRef = 6ADBB1B97F4CCBB56F46464C /* AlarmoCore */; };
+		D7F9B6FC6F6D4582205EE65C /* Weekday+Labels.swift in Sources */ = {isa = PBXBuildFile; fileRef = 137BF2581E51678903AA54A0 /* Weekday+Labels.swift */; };
+		D7FCDD050EE6F733DF70C706 /* RootTabView.swift in Sources */ = {isa = PBXBuildFile; fileRef = E50F859ADA606C60114F1803 /* RootTabView.swift */; };
+		D91F6F9EC93217B685F8CA15 /* WidgetDeepLinkTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5317CA62F54EB6194CF72C34 /* WidgetDeepLinkTests.swift */; };
+		DE9F82D98724CB697C91E5BA /* OnboardingPageView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 87883A67F5C3E5A5CF9CD973 /* OnboardingPageView.swift */; };
+		E4C9861FBF55A71044382B55 /* AlarmoCore in Frameworks */ = {isa = PBXBuildFile; productRef = 83EA7B8EE815C3E51F5438CA /* AlarmoCore */; };
+		E52BD0B28DBA0E8C2E987D87 /* rising_tone.caf in Resources */ = {isa = PBXBuildFile; fileRef = C880347823D150DF3E8753D8 /* rising_tone.caf */; };
+		E698E2563D2F3ACCFAFF7950 /* digital_alarm.caf in Resources */ = {isa = PBXBuildFile; fileRef = 07CC0057C480449187B10CEE /* digital_alarm.caf */; };
+		EC34902BC4E78D0C5E25ABA0 /* KULLANIM.md in Resources */ = {isa = PBXBuildFile; fileRef = 5E84C18C22917F3878D29DE3 /* KULLANIM.md */; };
+		EF02AFC452B918ADC57F225D /* electronic_buzz.caf in Resources */ = {isa = PBXBuildFile; fileRef = 2B5A9BBF3EF07FC0DA646131 /* electronic_buzz.caf */; };
+		F279DC04CD988200D285826F /* NextAlarmWidget.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0AA645AB0827EB9F6F06B6CC /* NextAlarmWidget.swift */; };
+		F51824352E12C5C2DAAD0E5C /* ambulance_siren.caf in Resources */ = {isa = PBXBuildFile; fileRef = C8FEFCE073A8923FFD367E8B /* ambulance_siren.caf */; };
+		F614919BCDDC7610FE5218E4 /* Doubles.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3722314C6AAA6BB574D0EF88 /* Doubles.swift */; };
+		F712F8FDED7945EE1CB7DDFB /* AlarmRingingView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0811C982E48E18AA21E79AC3 /* AlarmRingingView.swift */; };
+		F80D7B104EE7902CF6C10271 /* WeeklySleepScheduleView.swift in Sources */ = {isa = PBXBuildFile; fileRef = C84DBB13EF836F8E761E14C4 /* WeeklySleepScheduleView.swift */; };
+		F87B9FE8EBEE9BCB56C79A83 /* Alarmo_WatchApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3A4220053A5B511026BBEB46 /* Alarmo_WatchApp.swift */; };
+		FEBF34F10730AFD6A1C564F7 /* classic_bell.caf in Resources */ = {isa = PBXBuildFile; fileRef = CC0BE4CA45CB0391A71B2596 /* classic_bell.caf */; };
+/* End PBXBuildFile section */
+
+/* Begin PBXContainerItemProxy section */
+		42D2794EBDDD9D1737F3EFF8 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = 85BEFB49759DBD6B75BF07C2 /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = 68A7B8EC6D3A5425709ED833;
+			remoteInfo = AlarmoWidgets;
+		};
+		99C6B11A001272233B00D823 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = 85BEFB49759DBD6B75BF07C2 /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = A0B5955E74A5237EFFA979CF;
+			remoteInfo = "Alarmo-iOS";
+		};
+		C0736EC77A94B5C7D6475D5A /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = 85BEFB49759DBD6B75BF07C2 /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = E261A095C5874D1CB5D34BF1;
+			remoteInfo = "Alarmo-Watch";
+		};
+/* End PBXContainerItemProxy section */
+
+/* Begin PBXCopyFilesBuildPhase section */
+		0E351472BF7F474407770496 /* Embed Watch Content */ = {
+			isa = PBXCopyFilesBuildPhase;
+			buildActionMask = 2147483647;
+			dstPath = "$(CONTENTS_FOLDER_PATH)/Watch";
+			dstSubfolderSpec = 16;
+			files = (
+				27C560D4036878C2C131848A /* Alarmo-Watch.app in Embed Watch Content */,
+			);
+			name = "Embed Watch Content";
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		109A7047303EC1AAA539CB71 /* Embed Foundation Extensions */ = {
+			isa = PBXCopyFilesBuildPhase;
+			buildActionMask = 2147483647;
+			dstPath = "";
+			dstSubfolderSpec = 13;
+			files = (
+				7DB128B8FCFE5E6E1F6F5647 /* AlarmoWidgets.appex in Embed Foundation Extensions */,
+			);
+			name = "Embed Foundation Extensions";
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXCopyFilesBuildPhase section */
+
+/* Begin PBXFileReference section */
+		012073D3F2C12E4F489D91CE /* AlarmoWidgetsBundle.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AlarmoWidgetsBundle.swift; sourceTree = "<group>"; };
+		0675B2E1D14163986392A6AE /* HybridAlarmScheduler.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HybridAlarmScheduler.swift; sourceTree = "<group>"; };
+		07CC0057C480449187B10CEE /* digital_alarm.caf */ = {isa = PBXFileReference; path = digital_alarm.caf; sourceTree = "<group>"; };
+		0811C982E48E18AA21E79AC3 /* AlarmRingingView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AlarmRingingView.swift; sourceTree = "<group>"; };
+		0AA645AB0827EB9F6F06B6CC /* NextAlarmWidget.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NextAlarmWidget.swift; sourceTree = "<group>"; };
+		11B7F8B7E21DBAB985B5AEF1 /* CalendarView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CalendarView.swift; sourceTree = "<group>"; };
+		137BF2581E51678903AA54A0 /* Weekday+Labels.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "Weekday+Labels.swift"; sourceTree = "<group>"; };
+		145BC2005B240BD5B1D1FFA1 /* AlarmoWidgets.appex */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = "wrapper.app-extension"; path = AlarmoWidgets.appex; sourceTree = BUILT_PRODUCTS_DIR; };
+		1823882124A45D9A7D2173A7 /* ContinuousRingingPlayer.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ContinuousRingingPlayer.swift; sourceTree = "<group>"; };
+		1EC160D475976A15A495178E /* Localizable.xcstrings */ = {isa = PBXFileReference; lastKnownFileType = text.json.xcstrings; path = Localizable.xcstrings; sourceTree = "<group>"; };
+		2359BDAA598BEB38CD43F0BC /* AlarmRingingView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AlarmRingingView.swift; sourceTree = "<group>"; };
+		252AAD1D7AC533FA99B05C29 /* AlarmListWidget.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AlarmListWidget.swift; sourceTree = "<group>"; };
+		2B5A9BBF3EF07FC0DA646131 /* electronic_buzz.caf */ = {isa = PBXFileReference; path = electronic_buzz.caf; sourceTree = "<group>"; };
+		35B31F355901BAF7065BA035 /* Alarmo-iOS.app */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.application; path = "Alarmo-iOS.app"; sourceTree = BUILT_PRODUCTS_DIR; };
+		36DB3AF824B357AB58D286F2 /* buzzer_short.caf */ = {isa = PBXFileReference; path = buzzer_short.caf; sourceTree = "<group>"; };
+		3722314C6AAA6BB574D0EF88 /* Doubles.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Doubles.swift; sourceTree = "<group>"; };
+		38634878C7EA9540C7CFBCF8 /* soft_chime.caf */ = {isa = PBXFileReference; path = soft_chime.caf; sourceTree = "<group>"; };
+		391399B74DB95DE7DAB8E926 /* WatchSyncBootstrap.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WatchSyncBootstrap.swift; sourceTree = "<group>"; };
+		39AA0E41F7166FC0F066448B /* CalendarBypassSuggestionService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CalendarBypassSuggestionService.swift; sourceTree = "<group>"; };
+		3A4220053A5B511026BBEB46 /* Alarmo_WatchApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Alarmo_WatchApp.swift; sourceTree = "<group>"; };
+		42DA9BB6B6DC48D098C8FB8D /* soft_piano_like.caf */ = {isa = PBXFileReference; path = soft_piano_like.caf; sourceTree = "<group>"; };
+		43793F4A75AAA179DE2D62EB /* AlarmActionsTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AlarmActionsTests.swift; sourceTree = "<group>"; };
+		445502B287C6B6FD2A24E7CC /* Alarmo-iOS.entitlements */ = {isa = PBXFileReference; lastKnownFileType = text.plist.entitlements; path = "Alarmo-iOS.entitlements"; sourceTree = "<group>"; };
+		48145E98415FCB1CA8222DAD /* UserGuideView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = UserGuideView.swift; sourceTree = "<group>"; };
+		4ABBC5AE3C3BF5392CC69FF4 /* PrivacyInfo.xcprivacy */ = {isa = PBXFileReference; path = PrivacyInfo.xcprivacy; sourceTree = "<group>"; };
+		4B30DED6FC2FAA94A7BBBDBD /* alarm_classic_urgent.caf */ = {isa = PBXFileReference; path = alarm_classic_urgent.caf; sourceTree = "<group>"; };
+		4C1A89C22C4F4BB939F48B6E /* WidgetDeepLink.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WidgetDeepLink.swift; sourceTree = "<group>"; };
+		503A61952CD4E7B053FE9F69 /* AppPreferences.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppPreferences.swift; sourceTree = "<group>"; };
+		50BBB302AD3C82270F737B02 /* GroupListView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GroupListView.swift; sourceTree = "<group>"; };
+		5317CA62F54EB6194CF72C34 /* WidgetDeepLinkTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WidgetDeepLinkTests.swift; sourceTree = "<group>"; };
+		5B4898262970D8A71FAADE59 /* space_alert.caf */ = {isa = PBXFileReference; path = space_alert.caf; sourceTree = "<group>"; };
+		5D1C6064FE0174A077DCDB4D /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
+		5E84C18C22917F3878D29DE3 /* KULLANIM.md */ = {isa = PBXFileReference; lastKnownFileType = net.daringfireball.markdown; path = KULLANIM.md; sourceTree = "<group>"; };
+		620C30783F6E228869677A62 /* SnoozePickerView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SnoozePickerView.swift; sourceTree = "<group>"; };
+		635FC9D95352B7F0C16862E2 /* chime_bells.caf */ = {isa = PBXFileReference; path = chime_bells.caf; sourceTree = "<group>"; };
+		658986E60E6D47D33948ECDC /* Alarmo-Watch.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = "Alarmo-Watch.app"; sourceTree = BUILT_PRODUCTS_DIR; };
+		66C19B0777D5D3839352055C /* WakeSensorAdapter.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WakeSensorAdapter.swift; sourceTree = "<group>"; };
+		692CA65814EFAE8F71E8ABF4 /* RingingPresenter.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RingingPresenter.swift; sourceTree = "<group>"; };
+		6C2F327C74697219851239BE /* gentle_wake.caf */ = {isa = PBXFileReference; path = gentle_wake.caf; sourceTree = "<group>"; };
+		6C781B39ED47AB2E1A3E55E1 /* OnboardingContainerView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = OnboardingContainerView.swift; sourceTree = "<group>"; };
+		6E15CB43A3BCE0587D996B49 /* PermissionsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PermissionsView.swift; sourceTree = "<group>"; };
+		713BC5845971A726C2214211 /* AlarmDetailView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AlarmDetailView.swift; sourceTree = "<group>"; };
+		74B28E25F62915B9F7D1B4CD /* AlarmSoundPreview.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AlarmSoundPreview.swift; sourceTree = "<group>"; };
+		754C0BF9930A4AFBB699C3F7 /* double_beep.caf */ = {isa = PBXFileReference; path = double_beep.caf; sourceTree = "<group>"; };
+		778598F2CDF125F628D3B9D0 /* AlarmoCore */ = {isa = PBXFileReference; lastKnownFileType = folder; name = AlarmoCore; path = AlarmoCore; sourceTree = SOURCE_ROOT; };
+		837D073E2CA4D296BFF2D7AC /* ReleaseNotesView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ReleaseNotesView.swift; sourceTree = "<group>"; };
+		87883A67F5C3E5A5CF9CD973 /* OnboardingPageView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = OnboardingPageView.swift; sourceTree = "<group>"; };
+		8D54C38518E6DA73BB7D70A7 /* siren_sweep.caf */ = {isa = PBXFileReference; path = siren_sweep.caf; sourceTree = "<group>"; };
+		90F06464711DD0DD7D56BC4A /* beep_slow_low.caf */ = {isa = PBXFileReference; path = beep_slow_low.caf; sourceTree = "<group>"; };
+		91B1B38D083A0D96AF5077AF /* Alarmo-iOSTests.xctest */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.cfbundle; path = "Alarmo-iOSTests.xctest"; sourceTree = BUILT_PRODUCTS_DIR; };
+		93059BFB3E39CA2A74994892 /* radar_pulse.caf */ = {isa = PBXFileReference; path = radar_pulse.caf; sourceTree = "<group>"; };
+		941E185C9E3CB5500027DF65 /* TodayGroupWidget.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TodayGroupWidget.swift; sourceTree = "<group>"; };
+		981F1ECE6C58C2D464F6DBD8 /* triple_pulse.caf */ = {isa = PBXFileReference; path = triple_pulse.caf; sourceTree = "<group>"; };
+		A24703A5C2BB4EDFBB0F992A /* CreateAlarmView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CreateAlarmView.swift; sourceTree = "<group>"; };
+		A7509DAE121AE2F2321A5CB9 /* WakeDetectionCoordinator.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WakeDetectionCoordinator.swift; sourceTree = "<group>"; };
+		ADF7AD3CAF5B1DE63DC05F54 /* digital_beep.caf */ = {isa = PBXFileReference; path = digital_beep.caf; sourceTree = "<group>"; };
+		B335BFC6FE2191D1C53D7F49 /* WidgetSupport.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WidgetSupport.swift; sourceTree = "<group>"; };
+		B42CE61246B1E06C342FA12A /* AlarmActions.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AlarmActions.swift; sourceTree = "<group>"; };
+		B60B6478CA203EEC93EB5711 /* MarkdownDocumentView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MarkdownDocumentView.swift; sourceTree = "<group>"; };
+		B830246396C69E75D018C9E4 /* RepeatsPickerView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RepeatsPickerView.swift; sourceTree = "<group>"; };
+		BE526639F378089D9D743D6B /* AlarmListView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AlarmListView.swift; sourceTree = "<group>"; };
+		C453491E1063A87AA3EF87BB /* SettingsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SettingsView.swift; sourceTree = "<group>"; };
+		C84DBB13EF836F8E761E14C4 /* WeeklySleepScheduleView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WeeklySleepScheduleView.swift; sourceTree = "<group>"; };
+		C880347823D150DF3E8753D8 /* rising_tone.caf */ = {isa = PBXFileReference; path = rising_tone.caf; sourceTree = "<group>"; };
+		C8FEFCE073A8923FFD367E8B /* ambulance_siren.caf */ = {isa = PBXFileReference; path = ambulance_siren.caf; sourceTree = "<group>"; };
+		CC0BE4CA45CB0391A71B2596 /* classic_bell.caf */ = {isa = PBXFileReference; path = classic_bell.caf; sourceTree = "<group>"; };
+		CFB03499323FBEB95D7B6978 /* EndDatePickerView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = EndDatePickerView.swift; sourceTree = "<group>"; };
+		D601EEEED5621A8BF9BDCDF6 /* police_siren.caf */ = {isa = PBXFileReference; path = police_siren.caf; sourceTree = "<group>"; };
+		D72F89D511586F478B86FF83 /* Alarmo-Watch.entitlements */ = {isa = PBXFileReference; lastKnownFileType = text.plist.entitlements; path = "Alarmo-Watch.entitlements"; sourceTree = "<group>"; };
+		D9A33FB872CCA6EC129AEBA8 /* WatchAlarmActions.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WatchAlarmActions.swift; sourceTree = "<group>"; };
+		DE501EC8B863A83B51D343CA /* SoundPickerView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SoundPickerView.swift; sourceTree = "<group>"; };
+		DE87FD343DDE959C1A2CF7AD /* CHANGELOG.md */ = {isa = PBXFileReference; lastKnownFileType = net.daringfireball.markdown; path = CHANGELOG.md; sourceTree = "<group>"; };
+		DFA5A4E7E3CCB865457F21E6 /* AlarmoWidgets.entitlements */ = {isa = PBXFileReference; lastKnownFileType = text.plist.entitlements; path = AlarmoWidgets.entitlements; sourceTree = "<group>"; };
+		E50F859ADA606C60114F1803 /* RootTabView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RootTabView.swift; sourceTree = "<group>"; };
+		E594FC89994683ACA1889E2C /* WatchSyncBootstrap.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WatchSyncBootstrap.swift; sourceTree = "<group>"; };
+		E84B48AD252B1EA436E0CD47 /* AlarmKitScheduler.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AlarmKitScheduler.swift; sourceTree = "<group>"; };
+		E96FA389CC5E6C15F9126CAB /* Alarmo_iOSApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Alarmo_iOSApp.swift; sourceTree = "<group>"; };
+		EA855D65485D28618FF8EF50 /* WakePromptView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WakePromptView.swift; sourceTree = "<group>"; };
+		EBAB33D2128EF64022ACE986 /* GroupPickerView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GroupPickerView.swift; sourceTree = "<group>"; };
+		ED70EC3FC677D957CDB5CD48 /* morse_like.caf */ = {isa = PBXFileReference; path = morse_like.caf; sourceTree = "<group>"; };
+		F1D12A2906B98931BBD0401C /* WakeSchedulePickerView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WakeSchedulePickerView.swift; sourceTree = "<group>"; };
+		F4B923DC0892C94458346469 /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
+		F4C3E5D4E674179B595E45BD /* mechanical_ring.caf */ = {isa = PBXFileReference; path = mechanical_ring.caf; sourceTree = "<group>"; };
+		F5BD174B3101B5B16650BFA7 /* buzzer_long.caf */ = {isa = PBXFileReference; path = buzzer_long.caf; sourceTree = "<group>"; };
+		FDB79B08CE02C6B55DA6D910 /* beep_fast_high.caf */ = {isa = PBXFileReference; path = beep_fast_high.caf; sourceTree = "<group>"; };
+		FDC2EB1132848BDB72292E87 /* old_clock.caf */ = {isa = PBXFileReference; path = old_clock.caf; sourceTree = "<group>"; };
+/* End PBXFileReference section */
+
+/* Begin PBXFrameworksBuildPhase section */
+		0B9A012035DB550699D7E595 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				945B155B53BE24E9FAA2234C /* AlarmoCore in Frameworks */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		205F1F51CC2124EC6D747E62 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				D5D33B9EFBF50E89FD352A6D /* AlarmoCore in Frameworks */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		796105D4743C8F32ED4CFAD0 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				E4C9861FBF55A71044382B55 /* AlarmoCore in Frameworks */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		9A686627CB7E1F90BB260170 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				4CFB5807878009D5F3A5D3BE /* AlarmoCore in Frameworks */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXFrameworksBuildPhase section */
+
+/* Begin PBXGroup section */
+		10F7E0F73480692DD9FFA5C0 = {
+			isa = PBXGroup;
+			children = (
+				DE87FD343DDE959C1A2CF7AD /* CHANGELOG.md */,
+				5E84C18C22917F3878D29DE3 /* KULLANIM.md */,
+				4ABBC5AE3C3BF5392CC69FF4 /* PrivacyInfo.xcprivacy */,
+				4531B785063398236A7345F4 /* Alarmo-iOS */,
+				94A8BC1248D1494C58067FD2 /* Alarmo-iOSTests */,
+				1397037BDB1EF1B7ED447AF2 /* Alarmo-Watch */,
+				F94515EA62B7B050127E2484 /* AlarmoWidgets */,
+				BAEE04A56C4D4670FB354920 /* Packages */,
+				AF7BCF1F3C083121E3C2E075 /* Products */,
+			);
+			sourceTree = "<group>";
+		};
+		1397037BDB1EF1B7ED447AF2 /* Alarmo-Watch */ = {
+			isa = PBXGroup;
+			children = (
+				3A4220053A5B511026BBEB46 /* Alarmo_WatchApp.swift */,
+				D72F89D511586F478B86FF83 /* Alarmo-Watch.entitlements */,
+				5D1C6064FE0174A077DCDB4D /* Assets.xcassets */,
+				A7509DAE121AE2F2321A5CB9 /* WakeDetectionCoordinator.swift */,
+				66C19B0777D5D3839352055C /* WakeSensorAdapter.swift */,
+				D9A33FB872CCA6EC129AEBA8 /* WatchAlarmActions.swift */,
+				391399B74DB95DE7DAB8E926 /* WatchSyncBootstrap.swift */,
+				37F59D4E44997330CA896D2D /* Views */,
+			);
+			path = "Alarmo-Watch";
+			sourceTree = "<group>";
+		};
+		37F59D4E44997330CA896D2D /* Views */ = {
+			isa = PBXGroup;
+			children = (
+				0811C982E48E18AA21E79AC3 /* AlarmRingingView.swift */,
+				EA855D65485D28618FF8EF50 /* WakePromptView.swift */,
+			);
+			path = Views;
+			sourceTree = "<group>";
+		};
+		3C6AE91BD0DB3B2452C9D2D3 /* Sounds */ = {
+			isa = PBXGroup;
+			children = (
+				4B30DED6FC2FAA94A7BBBDBD /* alarm_classic_urgent.caf */,
+				C8FEFCE073A8923FFD367E8B /* ambulance_siren.caf */,
+				FDB79B08CE02C6B55DA6D910 /* beep_fast_high.caf */,
+				90F06464711DD0DD7D56BC4A /* beep_slow_low.caf */,
+				F5BD174B3101B5B16650BFA7 /* buzzer_long.caf */,
+				36DB3AF824B357AB58D286F2 /* buzzer_short.caf */,
+				635FC9D95352B7F0C16862E2 /* chime_bells.caf */,
+				CC0BE4CA45CB0391A71B2596 /* classic_bell.caf */,
+				07CC0057C480449187B10CEE /* digital_alarm.caf */,
+				ADF7AD3CAF5B1DE63DC05F54 /* digital_beep.caf */,
+				754C0BF9930A4AFBB699C3F7 /* double_beep.caf */,
+				2B5A9BBF3EF07FC0DA646131 /* electronic_buzz.caf */,
+				6C2F327C74697219851239BE /* gentle_wake.caf */,
+				F4C3E5D4E674179B595E45BD /* mechanical_ring.caf */,
+				ED70EC3FC677D957CDB5CD48 /* morse_like.caf */,
+				FDC2EB1132848BDB72292E87 /* old_clock.caf */,
+				D601EEEED5621A8BF9BDCDF6 /* police_siren.caf */,
+				93059BFB3E39CA2A74994892 /* radar_pulse.caf */,
+				C880347823D150DF3E8753D8 /* rising_tone.caf */,
+				8D54C38518E6DA73BB7D70A7 /* siren_sweep.caf */,
+				38634878C7EA9540C7CFBCF8 /* soft_chime.caf */,
+				42DA9BB6B6DC48D098C8FB8D /* soft_piano_like.caf */,
+				5B4898262970D8A71FAADE59 /* space_alert.caf */,
+				981F1ECE6C58C2D464F6DBD8 /* triple_pulse.caf */,
+			);
+			path = Sounds;
+			sourceTree = "<group>";
+		};
+		4531B785063398236A7345F4 /* Alarmo-iOS */ = {
+			isa = PBXGroup;
+			children = (
+				B42CE61246B1E06C342FA12A /* AlarmActions.swift */,
+				E96FA389CC5E6C15F9126CAB /* Alarmo_iOSApp.swift */,
+				445502B287C6B6FD2A24E7CC /* Alarmo-iOS.entitlements */,
+				503A61952CD4E7B053FE9F69 /* AppPreferences.swift */,
+				F4B923DC0892C94458346469 /* Assets.xcassets */,
+				39AA0E41F7166FC0F066448B /* CalendarBypassSuggestionService.swift */,
+				1EC160D475976A15A495178E /* Localizable.xcstrings */,
+				692CA65814EFAE8F71E8ABF4 /* RingingPresenter.swift */,
+				E594FC89994683ACA1889E2C /* WatchSyncBootstrap.swift */,
+				4C1A89C22C4F4BB939F48B6E /* WidgetDeepLink.swift */,
+				E500E7F8F75268D9B275C830 /* Sound */,
+				3C6AE91BD0DB3B2452C9D2D3 /* Sounds */,
+				58364F4957E3F32EEA4B76E7 /* Views */,
+			);
+			path = "Alarmo-iOS";
+			sourceTree = "<group>";
+		};
+		58364F4957E3F32EEA4B76E7 /* Views */ = {
+			isa = PBXGroup;
+			children = (
+				713BC5845971A726C2214211 /* AlarmDetailView.swift */,
+				BE526639F378089D9D743D6B /* AlarmListView.swift */,
+				2359BDAA598BEB38CD43F0BC /* AlarmRingingView.swift */,
+				11B7F8B7E21DBAB985B5AEF1 /* CalendarView.swift */,
+				A24703A5C2BB4EDFBB0F992A /* CreateAlarmView.swift */,
+				50BBB302AD3C82270F737B02 /* GroupListView.swift */,
+				B60B6478CA203EEC93EB5711 /* MarkdownDocumentView.swift */,
+				6E15CB43A3BCE0587D996B49 /* PermissionsView.swift */,
+				837D073E2CA4D296BFF2D7AC /* ReleaseNotesView.swift */,
+				E50F859ADA606C60114F1803 /* RootTabView.swift */,
+				C453491E1063A87AA3EF87BB /* SettingsView.swift */,
+				48145E98415FCB1CA8222DAD /* UserGuideView.swift */,
+				137BF2581E51678903AA54A0 /* Weekday+Labels.swift */,
+				C84DBB13EF836F8E761E14C4 /* WeeklySleepScheduleView.swift */,
+				8DCB63DF2506837A592DFC81 /* CreateAlarm */,
+				A1B84F14B14CCAAB35996B7B /* Onboarding */,
+			);
+			path = Views;
+			sourceTree = "<group>";
+		};
+		8DCB63DF2506837A592DFC81 /* CreateAlarm */ = {
+			isa = PBXGroup;
+			children = (
+				CFB03499323FBEB95D7B6978 /* EndDatePickerView.swift */,
+				EBAB33D2128EF64022ACE986 /* GroupPickerView.swift */,
+				B830246396C69E75D018C9E4 /* RepeatsPickerView.swift */,
+				620C30783F6E228869677A62 /* SnoozePickerView.swift */,
+				DE501EC8B863A83B51D343CA /* SoundPickerView.swift */,
+				F1D12A2906B98931BBD0401C /* WakeSchedulePickerView.swift */,
+			);
+			path = CreateAlarm;
+			sourceTree = "<group>";
+		};
+		94A8BC1248D1494C58067FD2 /* Alarmo-iOSTests */ = {
+			isa = PBXGroup;
+			children = (
+				43793F4A75AAA179DE2D62EB /* AlarmActionsTests.swift */,
+				3722314C6AAA6BB574D0EF88 /* Doubles.swift */,
+				5317CA62F54EB6194CF72C34 /* WidgetDeepLinkTests.swift */,
+			);
+			path = "Alarmo-iOSTests";
+			sourceTree = "<group>";
+		};
+		A1B84F14B14CCAAB35996B7B /* Onboarding */ = {
+			isa = PBXGroup;
+			children = (
+				6C781B39ED47AB2E1A3E55E1 /* OnboardingContainerView.swift */,
+				87883A67F5C3E5A5CF9CD973 /* OnboardingPageView.swift */,
+			);
+			path = Onboarding;
+			sourceTree = "<group>";
+		};
+		AF7BCF1F3C083121E3C2E075 /* Products */ = {
+			isa = PBXGroup;
+			children = (
+				35B31F355901BAF7065BA035 /* Alarmo-iOS.app */,
+				91B1B38D083A0D96AF5077AF /* Alarmo-iOSTests.xctest */,
+				658986E60E6D47D33948ECDC /* Alarmo-Watch.app */,
+				145BC2005B240BD5B1D1FFA1 /* AlarmoWidgets.appex */,
+			);
+			name = Products;
+			sourceTree = "<group>";
+		};
+		BAEE04A56C4D4670FB354920 /* Packages */ = {
+			isa = PBXGroup;
+			children = (
+				778598F2CDF125F628D3B9D0 /* AlarmoCore */,
+			);
+			name = Packages;
+			sourceTree = "<group>";
+		};
+		E500E7F8F75268D9B275C830 /* Sound */ = {
+			isa = PBXGroup;
+			children = (
+				E84B48AD252B1EA436E0CD47 /* AlarmKitScheduler.swift */,
+				74B28E25F62915B9F7D1B4CD /* AlarmSoundPreview.swift */,
+				1823882124A45D9A7D2173A7 /* ContinuousRingingPlayer.swift */,
+				0675B2E1D14163986392A6AE /* HybridAlarmScheduler.swift */,
+			);
+			path = Sound;
+			sourceTree = "<group>";
+		};
+		F94515EA62B7B050127E2484 /* AlarmoWidgets */ = {
+			isa = PBXGroup;
+			children = (
+				252AAD1D7AC533FA99B05C29 /* AlarmListWidget.swift */,
+				DFA5A4E7E3CCB865457F21E6 /* AlarmoWidgets.entitlements */,
+				012073D3F2C12E4F489D91CE /* AlarmoWidgetsBundle.swift */,
+				0AA645AB0827EB9F6F06B6CC /* NextAlarmWidget.swift */,
+				941E185C9E3CB5500027DF65 /* TodayGroupWidget.swift */,
+				B335BFC6FE2191D1C53D7F49 /* WidgetSupport.swift */,
+			);
+			path = AlarmoWidgets;
+			sourceTree = "<group>";
+		};
+/* End PBXGroup section */
+
+/* Begin PBXNativeTarget section */
+		68A7B8EC6D3A5425709ED833 /* AlarmoWidgets */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = CAE3BDD32496BF8CDC35DB6C /* Build configuration list for PBXNativeTarget "AlarmoWidgets" */;
+			buildPhases = (
+				79567C09308A36759B2C8CF2 /* Sources */,
+				9F88725CFB7B89462F291F1A /* Resources */,
+				205F1F51CC2124EC6D747E62 /* Frameworks */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = AlarmoWidgets;
+			packageProductDependencies = (
+				6ADBB1B97F4CCBB56F46464C /* AlarmoCore */,
+			);
+			productName = AlarmoWidgets;
+			productReference = 145BC2005B240BD5B1D1FFA1 /* AlarmoWidgets.appex */;
+			productType = "com.apple.product-type.app-extension";
+		};
+		A0B5955E74A5237EFFA979CF /* Alarmo-iOS */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = E46093129DF078334DDE42EC /* Build configuration list for PBXNativeTarget "Alarmo-iOS" */;
+			buildPhases = (
+				E6D693BFD2B2409C6AD0C4F7 /* Sources */,
+				1CD17C2375BD3DD766AAAFE8 /* Resources */,
+				9A686627CB7E1F90BB260170 /* Frameworks */,
+				109A7047303EC1AAA539CB71 /* Embed Foundation Extensions */,
+				0E351472BF7F474407770496 /* Embed Watch Content */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				826C5FAE690692170C1107B7 /* PBXTargetDependency */,
+				FC0A0F61429367113E0A4E02 /* PBXTargetDependency */,
+			);
+			name = "Alarmo-iOS";
+			packageProductDependencies = (
+				5EF88AA1855AA3D0ABA966C9 /* AlarmoCore */,
+			);
+			productName = "Alarmo-iOS";
+			productReference = 35B31F355901BAF7065BA035 /* Alarmo-iOS.app */;
+			productType = "com.apple.product-type.application";
+		};
+		C2D53F6CDB515876D4865FE7 /* Alarmo-iOSTests */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = D1F5A263982D1B3913AE3B7C /* Build configuration list for PBXNativeTarget "Alarmo-iOSTests" */;
+			buildPhases = (
+				34A8ADF784412F1277192A55 /* Sources */,
+				0B9A012035DB550699D7E595 /* Frameworks */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				6AA1BA193434B694A5331FF1 /* PBXTargetDependency */,
+			);
+			name = "Alarmo-iOSTests";
+			packageProductDependencies = (
+				86ECA0952F46352690DB3ED1 /* AlarmoCore */,
+			);
+			productName = "Alarmo-iOSTests";
+			productReference = 91B1B38D083A0D96AF5077AF /* Alarmo-iOSTests.xctest */;
+			productType = "com.apple.product-type.bundle.unit-test";
+		};
+		E261A095C5874D1CB5D34BF1 /* Alarmo-Watch */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = D43D902AF64CCA2A9F618733 /* Build configuration list for PBXNativeTarget "Alarmo-Watch" */;
+			buildPhases = (
+				48591A7B8D1262A6D1D0A4D6 /* Sources */,
+				8ED62EBEC549A760591328D3 /* Resources */,
+				796105D4743C8F32ED4CFAD0 /* Frameworks */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = "Alarmo-Watch";
+			packageProductDependencies = (
+				83EA7B8EE815C3E51F5438CA /* AlarmoCore */,
+			);
+			productName = "Alarmo-Watch";
+			productReference = 658986E60E6D47D33948ECDC /* Alarmo-Watch.app */;
+			productType = "com.apple.product-type.application";
+		};
+/* End PBXNativeTarget section */
+
+/* Begin PBXProject section */
+		85BEFB49759DBD6B75BF07C2 /* Project object */ = {
+			isa = PBXProject;
+			attributes = {
+				BuildIndependentTargetsInParallel = YES;
+				LastUpgradeCheck = 1430;
+				TargetAttributes = {
+					68A7B8EC6D3A5425709ED833 = {
+						DevelopmentTeam = M5D5C7FR76;
+						ProvisioningStyle = Automatic;
+					};
+					A0B5955E74A5237EFFA979CF = {
+						DevelopmentTeam = M5D5C7FR76;
+						ProvisioningStyle = Automatic;
+					};
+					C2D53F6CDB515876D4865FE7 = {
+						DevelopmentTeam = M5D5C7FR76;
+						ProvisioningStyle = Automatic;
+					};
+					E261A095C5874D1CB5D34BF1 = {
+						DevelopmentTeam = M5D5C7FR76;
+						ProvisioningStyle = Automatic;
+					};
+				};
+			};
+			buildConfigurationList = C506DA6789ED47C42CB9130F /* Build configuration list for PBXProject "Alarmo" */;
+			developmentRegion = tr;
+			hasScannedForEncodings = 0;
+			knownRegions = (
+				Base,
+				ar,
+				en,
+				es,
+				fr,
+				ru,
+				tr,
+				"zh-Hans",
+			);
+			mainGroup = 10F7E0F73480692DD9FFA5C0;
+			minimizedProjectReferenceProxies = 1;
+			packageReferences = (
+				80A37F39BB72052BFC445485 /* XCLocalSwiftPackageReference "AlarmoCore" */,
+			);
+			preferredProjectObjectVersion = 77;
+			productRefGroup = AF7BCF1F3C083121E3C2E075 /* Products */;
+			projectDirPath = "";
+			projectRoot = "";
+			targets = (
+				A0B5955E74A5237EFFA979CF /* Alarmo-iOS */,
+				C2D53F6CDB515876D4865FE7 /* Alarmo-iOSTests */,
+				68A7B8EC6D3A5425709ED833 /* AlarmoWidgets */,
+				E261A095C5874D1CB5D34BF1 /* Alarmo-Watch */,
+			);
+		};
+/* End PBXProject section */
+
+/* Begin PBXResourcesBuildPhase section */
+		1CD17C2375BD3DD766AAAFE8 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				25A84E46E602A39B1CB78563 /* Assets.xcassets in Resources */,
+				5C3DF867BE16E4F3CC4504F1 /* CHANGELOG.md in Resources */,
+				EC34902BC4E78D0C5E25ABA0 /* KULLANIM.md in Resources */,
+				93F1B9EE0DE9C7B1A67345F1 /* Localizable.xcstrings in Resources */,
+				030CD5C6B07F2BEA23853136 /* PrivacyInfo.xcprivacy in Resources */,
+				62A4CF74CF50F2AD4EC8CBA6 /* alarm_classic_urgent.caf in Resources */,
+				F51824352E12C5C2DAAD0E5C /* ambulance_siren.caf in Resources */,
+				33A1938C0C3DFE031C2D5FD8 /* beep_fast_high.caf in Resources */,
+				09A689040D6A1F51A8907A98 /* beep_slow_low.caf in Resources */,
+				8437FF25F8D9C95F5A3CA013 /* buzzer_long.caf in Resources */,
+				8F36A69320E5448E9D4DC3F8 /* buzzer_short.caf in Resources */,
+				4802D2649EBBCB8F28B6A748 /* chime_bells.caf in Resources */,
+				FEBF34F10730AFD6A1C564F7 /* classic_bell.caf in Resources */,
+				E698E2563D2F3ACCFAFF7950 /* digital_alarm.caf in Resources */,
+				8CEA2B22C4267C88C55318EC /* digital_beep.caf in Resources */,
+				AB7386487301C050DFAFC94E /* double_beep.caf in Resources */,
+				EF02AFC452B918ADC57F225D /* electronic_buzz.caf in Resources */,
+				6E583C03FDCAFFD1442356B5 /* gentle_wake.caf in Resources */,
+				2574F022466EB3AA320730F2 /* mechanical_ring.caf in Resources */,
+				A02EACAF5088CFB79D8A8BBC /* morse_like.caf in Resources */,
+				AB8B1C68FD2F53F893B8F2E4 /* old_clock.caf in Resources */,
+				D1A1E0B7AA62C034DBF0B347 /* police_siren.caf in Resources */,
+				3A8A6890B7985CFC895EA550 /* radar_pulse.caf in Resources */,
+				E52BD0B28DBA0E8C2E987D87 /* rising_tone.caf in Resources */,
+				84D1D1F29E022AF38C5ADD04 /* siren_sweep.caf in Resources */,
+				1492DB4E807163A9E3D44D65 /* soft_chime.caf in Resources */,
+				396368ADC0A12885A93A30DC /* soft_piano_like.caf in Resources */,
+				86801CA81A95796358CD0B13 /* space_alert.caf in Resources */,
+				02CE91EA6BDEB3A68404F7CB /* triple_pulse.caf in Resources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		8ED62EBEC549A760591328D3 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				D2C78789CCBCE0D6CC3D0459 /* Assets.xcassets in Resources */,
+				AB81DBE1C4E6290964082A54 /* Localizable.xcstrings in Resources */,
+				2100D285784DE74DC0DEDB71 /* PrivacyInfo.xcprivacy in Resources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		9F88725CFB7B89462F291F1A /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				BD84C67711DDA8EC2D368812 /* Localizable.xcstrings in Resources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXResourcesBuildPhase section */
+
+/* Begin PBXSourcesBuildPhase section */
+		34A8ADF784412F1277192A55 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				C1290A288D0BCB287AAFA1D3 /* AlarmActionsTests.swift in Sources */,
+				F614919BCDDC7610FE5218E4 /* Doubles.swift in Sources */,
+				D91F6F9EC93217B685F8CA15 /* WidgetDeepLinkTests.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		48591A7B8D1262A6D1D0A4D6 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				F712F8FDED7945EE1CB7DDFB /* AlarmRingingView.swift in Sources */,
+				F87B9FE8EBEE9BCB56C79A83 /* Alarmo_WatchApp.swift in Sources */,
+				52929BA3D5DBFD95255D1A56 /* WakeDetectionCoordinator.swift in Sources */,
+				485BC92112FA566443C5CBF1 /* WakePromptView.swift in Sources */,
+				D01DEDBB72FD672BBCD37C6E /* WakeSensorAdapter.swift in Sources */,
+				0125A17D2E116B075DBBFEC5 /* WatchAlarmActions.swift in Sources */,
+				95AAF98EDC0EDF66AC46A6BF /* WatchSyncBootstrap.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		79567C09308A36759B2C8CF2 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				BE8FD11FECD2D69E0C5471BF /* AlarmListWidget.swift in Sources */,
+				B95D9175871D01266634F739 /* AlarmoWidgetsBundle.swift in Sources */,
+				F279DC04CD988200D285826F /* NextAlarmWidget.swift in Sources */,
+				B43006D6E71B3CC62A9411D9 /* TodayGroupWidget.swift in Sources */,
+				D39557C79AF79233AE602C76 /* WidgetSupport.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		E6D693BFD2B2409C6AD0C4F7 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				5FBD2DD875BCBED7976C262D /* AlarmActions.swift in Sources */,
+				40CEEC9EE683D3D9A9F4913A /* AlarmDetailView.swift in Sources */,
+				7683C3B7A5FA67F0AC025B90 /* AlarmKitScheduler.swift in Sources */,
+				B63933A0A1913032CD6A4EEB /* AlarmListView.swift in Sources */,
+				30C6FB753F4FD9BDD386AFDA /* AlarmRingingView.swift in Sources */,
+				51BEA802FA14237543072F1A /* AlarmSoundPreview.swift in Sources */,
+				59B3BBBA2372B5DE6379F513 /* Alarmo_iOSApp.swift in Sources */,
+				1E0BE6BAF6F3C89955D1B21D /* AppPreferences.swift in Sources */,
+				5E7FC7F17B957EFFBACDD2FD /* CalendarBypassSuggestionService.swift in Sources */,
+				7774BE8C2235E822CB893AF7 /* CalendarView.swift in Sources */,
+				07D46794546AE38AEB21A552 /* ContinuousRingingPlayer.swift in Sources */,
+				411BB485F7C3CF5C7131AB49 /* CreateAlarmView.swift in Sources */,
+				5BBC090FAC0E7C61152187AD /* EndDatePickerView.swift in Sources */,
+				ACC4ECFFFC472AB3E90D1CDF /* GroupListView.swift in Sources */,
+				D4402B39B3AE2BBEA040E539 /* GroupPickerView.swift in Sources */,
+				ACA94EF03435596A63FB536C /* HybridAlarmScheduler.swift in Sources */,
+				AD1795619F317E32DB3600BD /* MarkdownDocumentView.swift in Sources */,
+				0D07F7BDC7F98D5D4596EBA4 /* OnboardingContainerView.swift in Sources */,
+				DE9F82D98724CB697C91E5BA /* OnboardingPageView.swift in Sources */,
+				AEA0D44FAB9F80F413E31D4E /* PermissionsView.swift in Sources */,
+				AFE0007779E8EA9A946E7121 /* ReleaseNotesView.swift in Sources */,
+				58D7016B558CEE932F11B8C3 /* RepeatsPickerView.swift in Sources */,
+				0332947067980CB4F8F5A53E /* RingingPresenter.swift in Sources */,
+				D7FCDD050EE6F733DF70C706 /* RootTabView.swift in Sources */,
+				8771CFFABD3D014BA21349D3 /* SettingsView.swift in Sources */,
+				CD8A3D3A91E179F339537B8D /* SnoozePickerView.swift in Sources */,
+				922A157C564F4E771F8522FE /* SoundPickerView.swift in Sources */,
+				2626213CEE505822F9EA5593 /* UserGuideView.swift in Sources */,
+				16BF605B1B5C20D553BA292B /* WakeSchedulePickerView.swift in Sources */,
+				BBAA75B68D4D0CAEB7F3EF38 /* WatchSyncBootstrap.swift in Sources */,
+				D7F9B6FC6F6D4582205EE65C /* Weekday+Labels.swift in Sources */,
+				F80D7B104EE7902CF6C10271 /* WeeklySleepScheduleView.swift in Sources */,
+				20FC4594A072434507CE5432 /* WidgetDeepLink.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXSourcesBuildPhase section */
+
+/* Begin PBXTargetDependency section */
+		6AA1BA193434B694A5331FF1 /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = A0B5955E74A5237EFFA979CF /* Alarmo-iOS */;
+			targetProxy = 99C6B11A001272233B00D823 /* PBXContainerItemProxy */;
+		};
+		826C5FAE690692170C1107B7 /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = E261A095C5874D1CB5D34BF1 /* Alarmo-Watch */;
+			targetProxy = C0736EC77A94B5C7D6475D5A /* PBXContainerItemProxy */;
+		};
+		FC0A0F61429367113E0A4E02 /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = 68A7B8EC6D3A5425709ED833 /* AlarmoWidgets */;
+			targetProxy = 42D2794EBDDD9D1737F3EFF8 /* PBXContainerItemProxy */;
+		};
+/* End PBXTargetDependency section */
+
+/* Begin XCBuildConfiguration section */
+		1C78A2851EB74B779A011AC5 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CODE_SIGN_ENTITLEMENTS = AlarmoWidgets/AlarmoWidgets.entitlements;
+				CURRENT_PROJECT_VERSION = 1;
+				GENERATE_INFOPLIST_FILE = NO;
+				INFOPLIST_FILE = AlarmoWidgets/Info.plist;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@executable_path/../../Frameworks",
+				);
+				MARKETING_VERSION = 1.0.2;
+				PRODUCT_BUNDLE_IDENTIFIER = com.gktuoktay.AlarmApp.widgets;
+				SDKROOT = iphoneos;
+				SKIP_INSTALL = YES;
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				TARGETED_DEVICE_FAMILY = 1;
+			};
+			name = Release;
+		};
+		25E62B336FEB66E8EB6867AE /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CODE_SIGN_ENTITLEMENTS = AlarmoWidgets/AlarmoWidgets.entitlements;
+				CURRENT_PROJECT_VERSION = 1;
+				GENERATE_INFOPLIST_FILE = NO;
+				INFOPLIST_FILE = AlarmoWidgets/Info.plist;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@executable_path/../../Frameworks",
+				);
+				MARKETING_VERSION = 1.0.2;
+				PRODUCT_BUNDLE_IDENTIFIER = com.gktuoktay.AlarmApp.widgets;
+				SDKROOT = iphoneos;
+				SKIP_INSTALL = YES;
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				TARGETED_DEVICE_FAMILY = 1;
+			};
+			name = Debug;
+		};
+		2645D87D2E6034BD9A0417A8 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				GENERATE_INFOPLIST_FILE = YES;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@loader_path/Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = com.gktuoktay.AlarmApp.tests;
+				SDKROOT = iphoneos;
+				TARGETED_DEVICE_FAMILY = "1,2";
+				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/Alarmo-iOS.app/Alarmo-iOS";
+			};
+			name = Release;
+		};
+		34E0913AA993EAD386372D96 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++14";
+				CLANG_CXX_LIBRARY = "libc++";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				CODE_SIGN_STYLE = Automatic;
+				COPY_PHASE_STRIP = NO;
+				DEBUG_INFORMATION_FORMAT = dwarf;
+				DEVELOPMENT_LANGUAGE = tr;
+				DEVELOPMENT_TEAM = M5D5C7FR76;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				ENABLE_TESTABILITY = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu11;
+				GCC_DYNAMIC_NO_PIC = NO;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_OPTIMIZATION_LEVEL = 0;
+				GCC_PREPROCESSOR_DEFINITIONS = (
+					"$(inherited)",
+					"DEBUG=1",
+				);
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				MTL_ENABLE_DEBUG_INFO = INCLUDE_SOURCE;
+				MTL_FAST_MATH = YES;
+				ONLY_ACTIVE_ARCH = YES;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = DEBUG;
+				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
+				SWIFT_VERSION = 5.9;
+				WATCHOS_DEPLOYMENT_TARGET = 10.0;
+			};
+			name = Debug;
+		};
+		3FA061BD3837F488346A7610 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				CODE_SIGN_ENTITLEMENTS = "Alarmo-Watch/Alarmo-Watch.entitlements";
+				CURRENT_PROJECT_VERSION = 1;
+				GENERATE_INFOPLIST_FILE = NO;
+				INFOPLIST_FILE = "Alarmo-Watch/Info.plist";
+				INFOPLIST_KEY_WKApplication = YES;
+				INFOPLIST_KEY_WKCompanionAppBundleIdentifier = com.gktuoktay.AlarmApp;
+				MARKETING_VERSION = 1.0.2;
+				PRODUCT_BUNDLE_IDENTIFIER = com.gktuoktay.AlarmApp.watchkitapp;
+				SDKROOT = watchos;
+				SKIP_INSTALL = YES;
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				TARGETED_DEVICE_FAMILY = 4;
+			};
+			name = Release;
+		};
+		9A401AF0ADC50AE3C24E4F12 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				CODE_SIGN_ENTITLEMENTS = "Alarmo-iOS/Alarmo-iOS.entitlements";
+				CODE_SIGN_IDENTITY = "iPhone Developer";
+				CURRENT_PROJECT_VERSION = 1;
+				GENERATE_INFOPLIST_FILE = NO;
+				INFOPLIST_FILE = "Alarmo-iOS/Info.plist";
+				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				MARKETING_VERSION = 1.0.2;
+				PRODUCT_BUNDLE_IDENTIFIER = com.gktuoktay.AlarmApp;
+				SDKROOT = iphoneos;
+				SUPPORTS_XR_DESIGNED_FOR_IPHONE_IPAD = NO;
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				TARGETED_DEVICE_FAMILY = 1;
+			};
+			name = Debug;
+		};
+		A548FFA420B2184C79A291BF /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++14";
+				CLANG_CXX_LIBRARY = "libc++";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				CODE_SIGN_STYLE = Automatic;
+				COPY_PHASE_STRIP = NO;
+				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
+				DEVELOPMENT_LANGUAGE = tr;
+				DEVELOPMENT_TEAM = M5D5C7FR76;
+				ENABLE_NS_ASSERTIONS = NO;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu11;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				MTL_ENABLE_DEBUG_INFO = NO;
+				MTL_FAST_MATH = YES;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SWIFT_COMPILATION_MODE = wholemodule;
+				SWIFT_OPTIMIZATION_LEVEL = "-O";
+				SWIFT_VERSION = 5.9;
+				WATCHOS_DEPLOYMENT_TARGET = 10.0;
+			};
+			name = Release;
+		};
+		A9DD4B12C47714E83BDC2CE2 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				CODE_SIGN_ENTITLEMENTS = "Alarmo-Watch/Alarmo-Watch.entitlements";
+				CURRENT_PROJECT_VERSION = 1;
+				GENERATE_INFOPLIST_FILE = NO;
+				INFOPLIST_FILE = "Alarmo-Watch/Info.plist";
+				INFOPLIST_KEY_WKApplication = YES;
+				INFOPLIST_KEY_WKCompanionAppBundleIdentifier = com.gktuoktay.AlarmApp;
+				MARKETING_VERSION = 1.0.2;
+				PRODUCT_BUNDLE_IDENTIFIER = com.gktuoktay.AlarmApp.watchkitapp;
+				SDKROOT = watchos;
+				SKIP_INSTALL = YES;
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				TARGETED_DEVICE_FAMILY = 4;
+			};
+			name = Debug;
+		};
+		D18825A7F279DE8E95ACF10E /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				CODE_SIGN_ENTITLEMENTS = "Alarmo-iOS/Alarmo-iOS.entitlements";
+				CODE_SIGN_IDENTITY = "iPhone Developer";
+				CURRENT_PROJECT_VERSION = 1;
+				GENERATE_INFOPLIST_FILE = NO;
+				INFOPLIST_FILE = "Alarmo-iOS/Info.plist";
+				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				MARKETING_VERSION = 1.0.2;
+				PRODUCT_BUNDLE_IDENTIFIER = com.gktuoktay.AlarmApp;
+				SDKROOT = iphoneos;
+				SUPPORTS_XR_DESIGNED_FOR_IPHONE_IPAD = NO;
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				TARGETED_DEVICE_FAMILY = 1;
+			};
+			name = Release;
+		};
+		E6DCA15AE3A82968AFBA2FA1 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				GENERATE_INFOPLIST_FILE = YES;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@loader_path/Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = com.gktuoktay.AlarmApp.tests;
+				SDKROOT = iphoneos;
+				TARGETED_DEVICE_FAMILY = "1,2";
+				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/Alarmo-iOS.app/Alarmo-iOS";
+			};
+			name = Debug;
+		};
+/* End XCBuildConfiguration section */
+
+/* Begin XCConfigurationList section */
+		C506DA6789ED47C42CB9130F /* Build configuration list for PBXProject "Alarmo" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				34E0913AA993EAD386372D96 /* Debug */,
+				A548FFA420B2184C79A291BF /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+		CAE3BDD32496BF8CDC35DB6C /* Build configuration list for PBXNativeTarget "AlarmoWidgets" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				25E62B336FEB66E8EB6867AE /* Debug */,
+				1C78A2851EB74B779A011AC5 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+		D1F5A263982D1B3913AE3B7C /* Build configuration list for PBXNativeTarget "Alarmo-iOSTests" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				E6DCA15AE3A82968AFBA2FA1 /* Debug */,
+				2645D87D2E6034BD9A0417A8 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+		D43D902AF64CCA2A9F618733 /* Build configuration list for PBXNativeTarget "Alarmo-Watch" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				A9DD4B12C47714E83BDC2CE2 /* Debug */,
+				3FA061BD3837F488346A7610 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+		E46093129DF078334DDE42EC /* Build configuration list for PBXNativeTarget "Alarmo-iOS" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				9A401AF0ADC50AE3C24E4F12 /* Debug */,
+				D18825A7F279DE8E95ACF10E /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+/* End XCConfigurationList section */
+
+/* Begin XCLocalSwiftPackageReference section */
+		80A37F39BB72052BFC445485 /* XCLocalSwiftPackageReference "AlarmoCore" */ = {
+			isa = XCLocalSwiftPackageReference;
+			relativePath = AlarmoCore;
+		};
+/* End XCLocalSwiftPackageReference section */
+
+/* Begin XCSwiftPackageProductDependency section */
+		5EF88AA1855AA3D0ABA966C9 /* AlarmoCore */ = {
+			isa = XCSwiftPackageProductDependency;
+			productName = AlarmoCore;
+		};
+		6ADBB1B97F4CCBB56F46464C /* AlarmoCore */ = {
+			isa = XCSwiftPackageProductDependency;
+			productName = AlarmoCore;
+		};
+		83EA7B8EE815C3E51F5438CA /* AlarmoCore */ = {
+			isa = XCSwiftPackageProductDependency;
+			productName = AlarmoCore;
+		};
+		86ECA0952F46352690DB3ED1 /* AlarmoCore */ = {
+			isa = XCSwiftPackageProductDependency;
+			productName = AlarmoCore;
+		};
+/* End XCSwiftPackageProductDependency section */
+	};
+	rootObject = 85BEFB49759DBD6B75BF07C2 /* Project object */;
+}

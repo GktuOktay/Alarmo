@@ -1,4 +1,4 @@
-name: AlarmApp
+name: Alarmo
 options:
   bundleIdPrefix: com.gktuoktay
   deploymentTarget:
@@ -15,18 +15,18 @@ settings:
   DEVELOPMENT_TEAM: M5D5C7FR76
   CODE_SIGN_STYLE: Automatic
 packages:
-  AlarmAppCore:
-    path: AlarmAppCore
+  AlarmoCore:
+    path: AlarmoCore
 targets:
-  AlarmApp-iOS:
+  Alarmo-iOS:
     type: application
     platform: iOS
     sources:
-      - path: AlarmApp-iOS
+      - path: Alarmo-iOS
         excludes:
           - Info.plist
           - Sounds
-      - path: AlarmApp-iOS/Sounds
+      - path: Alarmo-iOS/Sounds
         buildPhase: resources
         excludes:
           - SOUNDS.md
@@ -51,7 +51,7 @@ targets:
       SUPPORTS_XR_DESIGNED_FOR_IPHONE_IPAD: NO
       SWIFT_EMIT_LOC_STRINGS: YES
     info:
-      path: AlarmApp-iOS/Info.plist
+      path: Alarmo-iOS/Info.plist
       properties:
         CFBundleDevelopmentRegion: tr
         CFBundleName: Alarmo
@@ -87,29 +87,29 @@ targets:
               - alarmo
     scheme:
       testTargets:
-        - AlarmApp-iOSTests
+        - Alarmo-iOSTests
     dependencies:
-      - package: AlarmAppCore
-      - target: AlarmApp-Watch
+      - package: AlarmoCore
+      - target: Alarmo-Watch
         embed: true
       - target: AlarmoWidgets
         embed: true
     entitlements:
-      path: AlarmApp-iOS/AlarmApp-iOS.entitlements
+      path: Alarmo-iOS/Alarmo-iOS.entitlements
       properties:
         com.apple.developer.healthkit: true
         # Widget uzantısı SwiftData deposunu açamaz; telefon günün anlık
         # görüntüsünü bu gruba yazar, widget oradan okur.
         com.apple.security.application-groups:
           - group.com.gktuoktay.AlarmApp
-  AlarmApp-iOSTests:
+  Alarmo-iOSTests:
     type: bundle.unit-test
     platform: iOS
     sources:
-      - path: AlarmApp-iOSTests
+      - path: Alarmo-iOSTests
     dependencies:
-      - target: AlarmApp-iOS
-      - package: AlarmAppCore
+      - target: Alarmo-iOS
+      - package: AlarmoCore
     settings:
       PRODUCT_BUNDLE_IDENTIFIER: com.gktuoktay.AlarmApp.tests
       GENERATE_INFOPLIST_FILE: YES
@@ -121,7 +121,7 @@ targets:
       - path: AlarmoWidgets
         excludes:
           - Info.plist
-      - path: AlarmApp-iOS/Localizable.xcstrings
+      - path: Alarmo-iOS/Localizable.xcstrings
         buildPhase: resources
     info:
       path: AlarmoWidgets/Info.plist
@@ -147,30 +147,33 @@ targets:
       MARKETING_VERSION: "1.0.2"
       CURRENT_PROJECT_VERSION: "1"
       TARGETED_DEVICE_FAMILY: "1"
-      SKIP_INSTALL: NO
+      # Uzantı iOS uygulamasının PlugIns klasörüne gömülür; arşivin kökünde ayrıca
+      # kurulmamalı. NO olduğunda arşivde birden fazla üst düzey ürün oluşuyor ve
+      # Xcode ana uygulamayı seçemediği için arşiv dağıtılamaz hale geliyor.
+      SKIP_INSTALL: YES
       SWIFT_EMIT_LOC_STRINGS: YES
     dependencies:
-      - package: AlarmAppCore
+      - package: AlarmoCore
     entitlements:
       path: AlarmoWidgets/AlarmoWidgets.entitlements
       properties:
         com.apple.security.application-groups:
           - group.com.gktuoktay.AlarmApp
 
-  AlarmApp-Watch:
+  Alarmo-Watch:
     type: application
     platform: watchOS
     sources:
-      - path: AlarmApp-Watch
+      - path: Alarmo-Watch
         excludes:
           - Info.plist
-      - path: AlarmApp-iOS/Localizable.xcstrings
+      - path: Alarmo-iOS/Localizable.xcstrings
         buildPhase: resources
         optional: true
       - path: PrivacyInfo.xcprivacy
         buildPhase: resources
     info:
-      path: AlarmApp-Watch/Info.plist
+      path: Alarmo-Watch/Info.plist
       properties:
         CFBundleDevelopmentRegion: tr
         CFBundleName: Alarmo
@@ -192,7 +195,7 @@ targets:
         NSHealthShareUsageDescription: Erken uyanma sorusu için uyku analizine ihtiyaç duyulur. Veri cihazda kalır.
         NSHealthUpdateUsageDescription: Alarmo sağlık verisi yazmaz; sistem formu için açıklama gereklidir.
     dependencies:
-      - package: AlarmAppCore
+      - package: AlarmoCore
     settings:
       PRODUCT_BUNDLE_IDENTIFIER: com.gktuoktay.AlarmApp.watchkitapp
       GENERATE_INFOPLIST_FILE: NO
@@ -202,9 +205,12 @@ targets:
       INFOPLIST_KEY_WKCompanionAppBundleIdentifier: com.gktuoktay.AlarmApp
       INFOPLIST_KEY_WKApplication: YES
       TARGETED_DEVICE_FAMILY: "4"
-      SKIP_INSTALL: NO
+      # Watch uygulaması iOS uygulamasının Watch klasörüne gömülür. NO olduğunda
+      # arşivin kökünde ikinci bir .app olarak da beliriyor, Xcode ana uygulamayı
+      # ayırt edemiyor ve "App Store'a dağıt" seçeneği hiç görünmüyor.
+      SKIP_INSTALL: YES
       SWIFT_EMIT_LOC_STRINGS: YES
     entitlements:
-      path: AlarmApp-Watch/AlarmApp-Watch.entitlements
+      path: Alarmo-Watch/Alarmo-Watch.entitlements
       properties:
         com.apple.developer.healthkit: true

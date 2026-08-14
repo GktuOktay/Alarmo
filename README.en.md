@@ -117,19 +117,19 @@ These are what we fall back on whenever a decision is contested.
 git clone https://github.com/GktuOktay/Alarmo.git
 cd Alarmo
 ./scripts/generate-xcode.sh
-open AlarmApp.xcodeproj
+open Alarmo.xcodeproj
 ```
 
-Pick the **AlarmApp-iOS** scheme — the watch app is built and embedded along with it.
+Pick the **Alarmo-iOS** scheme — the watch app is built and embedded along with it.
 
 ### Tests
 
 ```bash
 # Core package — 83 tests, no simulator needed
-cd AlarmAppCore && swift test
+cd AlarmoCore && swift test
 
 # App layer — 9 tests, needs a simulator
-xcodebuild test -project AlarmApp.xcodeproj -scheme AlarmApp-iOS \
+xcodebuild test -project Alarmo.xcodeproj -scheme Alarmo-iOS \
   -destination 'platform=iOS Simulator,name=iPhone 17 Pro'
 
 # Lint
@@ -141,18 +141,18 @@ CI runs all three on every push and pull request, and checks that `project.pbxpr
 ### Architecture
 
 ```
-AlarmAppCore/        Swift Package — contains no SwiftUI
+AlarmoCore/        Swift Package — contains no SwiftUI
   Domain/            Pure business rules (snooze, bulk cancel, wake detection, recurrence)
   Data/              SwiftData repository, notification scheduling
   Connectivity/      WatchConnectivity contracts and the sync applier
-AlarmApp-iOS/        iPhone UI (SwiftUI) + the AlarmActions use-case layer
-AlarmApp-Watch/      Apple Watch UI (SwiftUI) + WatchAlarmActions
-AlarmApp-iOSTests/   App-layer tests
+Alarmo-iOS/        iPhone UI (SwiftUI) + the AlarmActions use-case layer
+Alarmo-Watch/      Apple Watch UI (SwiftUI) + WatchAlarmActions
+Alarmo-iOSTests/   App-layer tests
 ```
 
 Three things we hold to:
 
-- `AlarmAppCore` never imports SwiftUI, which lets us test the business rules without opening a simulator.
+- `AlarmoCore` never imports SwiftUI, which lets us test the business rules without opening a simulator.
 - No `@Model` object crosses the repository boundary — only `Sendable` value types do. That's what keeps actor isolation safe.
 - Dismiss, snooze and bulk-cancel all live in one layer (`AlarmActions`). Views hold no business logic.
 

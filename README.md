@@ -117,19 +117,19 @@ Bu üç madde, tartışmalı bir karar çıktığında neye göre karar verdiği
 git clone https://github.com/GktuOktay/Alarmo-dev.git
 cd Alarmo-dev
 ./scripts/generate-xcode.sh
-open AlarmApp.xcodeproj
+open Alarmo.xcodeproj
 ```
 
-Scheme olarak **AlarmApp-iOS**'u seç; Watch uygulaması onunla birlikte derlenip gömülüyor.
+Scheme olarak **Alarmo-iOS**'u seç; Watch uygulaması onunla birlikte derlenip gömülüyor.
 
 ### Testler
 
 ```bash
 # Çekirdek paket — 83 test, simülatör gerekmez
-cd AlarmAppCore && swift test
+cd AlarmoCore && swift test
 
 # Uygulama katmanı — 9 test, simülatör gerekir
-xcodebuild test -project AlarmApp.xcodeproj -scheme AlarmApp-iOS \
+xcodebuild test -project Alarmo.xcodeproj -scheme Alarmo-iOS \
   -destination 'platform=iOS Simulator,name=iPhone 17 Pro'
 
 # Lint
@@ -141,18 +141,18 @@ CI her push ve PR'da üçünü de çalıştırıyor, ayrıca `project.pbxproj` i
 ### Mimari
 
 ```
-AlarmAppCore/        Swift Package — SwiftUI içermez
+AlarmoCore/        Swift Package — SwiftUI içermez
   Domain/            Saf iş kuralları (erteleme, toplu iptal, uyanma tespiti, tekrar açılımı)
   Data/              SwiftData deposu, bildirim planlama
   Connectivity/      WatchConnectivity sözleşmeleri ve senkron uygulayıcı
-AlarmApp-iOS/        iPhone arayüzü (SwiftUI) + AlarmActions kullanım katmanı
-AlarmApp-Watch/      Apple Watch arayüzü (SwiftUI) + WatchAlarmActions
-AlarmApp-iOSTests/   Uygulama katmanı testleri
+Alarmo-iOS/        iPhone arayüzü (SwiftUI) + AlarmActions kullanım katmanı
+Alarmo-Watch/      Apple Watch arayüzü (SwiftUI) + WatchAlarmActions
+Alarmo-iOSTests/   Uygulama katmanı testleri
 ```
 
 Üç şeye dikkat ediyoruz:
 
-- `AlarmAppCore` hiçbir yerde SwiftUI'ı import etmiyor. Bu sayede iş kurallarını simülatör açmadan test edebiliyoruz.
+- `AlarmoCore` hiçbir yerde SwiftUI'ı import etmiyor. Bu sayede iş kurallarını simülatör açmadan test edebiliyoruz.
 - Depo sınırından `@Model` nesnesi geçmiyor; yalnızca `Sendable` değer tipleri geçiyor. Actor izolasyonu böyle güvende kalıyor.
 - Kapat, ertele ve toplu iptal akışları tek bir katmanda (`AlarmActions`) toplanıyor. Ekranlarda iş mantığı yok.
 
