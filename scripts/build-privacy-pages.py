@@ -108,9 +108,9 @@ footer {{
 
 DIPNOT = {
     "tr": 'Alarmo açık kaynaktır. Kaynak kod: '
-          '<a href="https://github.com/GktuOktay/AlarmApp">github.com/GktuOktay/AlarmApp</a>',
+          '<a href="https://github.com/GktuOktay/Alarmo">github.com/GktuOktay/Alarmo</a>',
     "en": 'Alarmo is open source. Source code: '
-          '<a href="https://github.com/GktuOktay/AlarmApp">github.com/GktuOktay/AlarmApp</a>',
+          '<a href="https://github.com/GktuOktay/Alarmo">github.com/GktuOktay/Alarmo</a>',
 }
 
 

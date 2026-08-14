@@ -196,7 +196,7 @@ Beklenen sonuç: **4+**
 | Alan | Değer |
 |---|---|
 | Fiyat | Ücretsiz (Free), uygulama içi satın alma yok |
-| Gizlilik politikası bağlantısı | `https://gktuoktay.github.io/AlarmApp/privacy/` (Türkçesi `/gizlilik/`). Kaynak: `store/privacy-policy.md`, sayfalar `scripts/build-privacy-pages.py` ile üretilir |
+| Gizlilik politikası bağlantısı | `https://gktuoktay.github.io/Alarmo/privacy/` (Türkçesi `/gizlilik/`). Kaynak: `store/privacy-policy.md`, sayfalar `scripts/build-privacy-pages.py` ile üretilir |
 | App Privacy (Veri Toplama) | **Data Not Collected** — ayrıntı için `store/inceleme-notlari.md` |
 | İzleme (Tracking) | Yok; App Tracking Transparency istemi gösterilmez |
 | İhracat uyumluluğu / şifreleme | `ITSAppUsesNonExemptEncryption = false` (Info.plist'te tanımlı) |

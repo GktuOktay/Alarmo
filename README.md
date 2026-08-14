@@ -6,7 +6,7 @@
 
 iPhone ve Apple Watch için, verini cihazdan çıkarmayan bir alarm uygulaması
 
-[![CI](https://github.com/GktuOktay/Alarmo-dev/actions/workflows/ci.yml/badge.svg)](https://github.com/GktuOktay/Alarmo-dev/actions/workflows/ci.yml)
+[![CI](https://github.com/GktuOktay/Alarmo/actions/workflows/ci.yml/badge.svg)](https://github.com/GktuOktay/Alarmo/actions/workflows/ci.yml)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
 ![Platform](https://img.shields.io/badge/platform-iOS%2017%2B%20%7C%20watchOS%2010%2B-lightgrey)
 ![Swift](https://img.shields.io/badge/Swift-5.9-orange)
@@ -114,8 +114,8 @@ Bu üç madde, tartışmalı bir karar çıktığında neye göre karar verdiği
 > Minimum iOS 17 sınırı SwiftData'dan geliyor. iPhone 11 bu sürümü çalıştırıyor; daha eskiler desteklenmiyor.
 
 ```bash
-git clone https://github.com/GktuOktay/Alarmo-dev.git
-cd Alarmo-dev
+git clone https://github.com/GktuOktay/Alarmo.git
+cd Alarmo
 ./scripts/generate-xcode.sh
 open Alarmo.xcodeproj
 ```
