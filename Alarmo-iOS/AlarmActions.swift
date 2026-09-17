@@ -1,6 +1,7 @@
 import Foundation
 import SwiftData
 import AlarmoCore
+import FirebaseCrashlytics
 
 /// Notification copy for alarm schedules. Kept in one place so every entry point
 /// (launch backfill, notification actions, ringing screen, watch sync) produces
@@ -52,10 +53,10 @@ extension NotificationScheduling {
 
     /// Schedules every future schedule in `schedules`, logging rather than throwing so a
     /// single bad row can never abort the rest — alarms must fail safe.
-    func scheduleAll(_ schedules: [AlarmSchedule], now: Date = Date()) async {
+    func scheduleAll(_ schedules: [AlarmSchedule], title: String? = nil, now: Date = Date()) async {
         for schedule in schedules where schedule.fireDate > now {
             do {
-                try await self.schedule(schedule)
+                try await self.schedule(schedule, title: title)
             } catch {
                 AppLog.error(.notifications, "schedule failed", error: error)
             }
@@ -100,7 +101,7 @@ struct AlarmActions {
         self.init(repository: SwiftDataAlarmRepository(modelContainer: container))
     }
 
-    func dismiss(alarmId: UUID, instanceId: UUID, now: Date = Date()) async throws {
+    func dismiss(alarmId: UUID, instanceId: UUID, groupId: UUID? = nil, now: Date = Date()) async throws {
         let cancelled = try await repository.dismissAlarm(
             alarmId: alarmId,
             instanceId: instanceId,
@@ -109,6 +110,7 @@ struct AlarmActions {
         await scheduler.cancelPending(instanceIds: cancelled)
         sync.send(.dismissApplied(alarmId: alarmId, instanceId: instanceId))
         await sync.pushTodayContext()
+        AnalyticsService.logAlarmDismissed(groupId: groupId?.uuidString)
     }
 
     @discardableResult
@@ -133,6 +135,7 @@ struct AlarmActions {
             )
         )
         await sync.pushTodayContext()
+        AnalyticsService.logAlarmSnoozed()
         return schedule
     }
 
@@ -141,5 +144,81 @@ struct AlarmActions {
         await scheduler.cancelPending(instanceIds: cancelled)
         sync.send(.bulkCancelApplied(scope: scope, timestamp: now))
         await sync.pushTodayContext()
+    }
+
+    func cancelToday(alarmId: UUID) async throws {
+        let cancelled = try await repository.cancelToday(alarmId: alarmId)
+        await scheduler.cancelPending(instanceIds: cancelled)
+        await sync.pushTodayContext()
+        AnalyticsService.logAlarmStoppedToday()
+    }
+
+    func cancelToday(groupId: UUID) async throws {
+        let cancelled = try await repository.cancelToday(groupId: groupId)
+        await scheduler.cancelPending(instanceIds: cancelled)
+        await sync.pushTodayContext()
+    }
+
+    func createGroup(name: String) async throws -> UUID {
+        try await repository.createGroup(name: name)
+    }
+
+    func updateAlarm(
+        alarmId: UUID,
+        title: String,
+        time: ClockTime,
+        daysOfWeek: [Weekday],
+        endsOn: Date?,
+        soundId: String,
+        soundVolume: Double,
+        groupId: UUID?
+    ) async throws {
+        let result = try await repository.updateAlarmPattern(
+            alarmId: alarmId,
+            title: title,
+            time: time,
+            daysOfWeek: daysOfWeek,
+            endsOn: endsOn,
+            soundId: soundId,
+            soundVolume: soundVolume,
+            groupId: groupId
+        )
+        await scheduler.cancelPending(instanceIds: result.cancelledInstanceIds)
+        let authorized = (try? await scheduler.requestAuthorization()) ?? false
+        if authorized {
+            await scheduler.scheduleAll(result.schedules, title: result.title)
+        }
+        await sync.pushTodayContext()
+    }
+
+    func bypassDays(alarmId: UUID, from startDay: Date, to endDay: Date) async throws {
+        let cancelled = try await repository.bypassDays(alarmId: alarmId, from: startDay, to: endDay)
+        await scheduler.cancelPending(instanceIds: cancelled)
+        await sync.pushTodayContext()
+    }
+
+    func bypassDays(groupId: UUID, from startDay: Date, to endDay: Date) async throws {
+        let cancelled = try await repository.bypassDays(groupId: groupId, from: startDay, to: endDay)
+        await scheduler.cancelPending(instanceIds: cancelled)
+        await sync.pushTodayContext()
+    }
+
+    func silenceNextHours(_ hours: Int, alarmId: UUID?, groupId: UUID?, now: Date = Date()) async throws {
+        try await cancel(scope: .allNextHours(hours), reason: .nextHoursWindow, now: now)
+    }
+
+    func skipWeek(groupId: UUID, weekStart: Date) async throws {
+        try await repository.skipWeek(groupId: groupId, weekStart: weekStart)
+        await sync.pushTodayContext()
+    }
+
+    func deleteAlarm(id: UUID) async throws {
+        let pendingIds = try await repository.deleteAlarm(id: id)
+        await scheduler.cancelPending(instanceIds: pendingIds)
+        await sync.pushTodayContext()
+    }
+
+    func setWakeScheduleAlarm(alarmId: UUID?) async throws {
+        try await repository.setWakeScheduleAlarm(alarmId: alarmId)
     }
 }

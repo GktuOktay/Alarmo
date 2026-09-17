@@ -1,3 +1,4 @@
+#if os(iOS) && !targetEnvironment(macCatalyst)
 import AlarmKit
 import Foundation
 import AlarmoCore
@@ -49,7 +50,7 @@ struct AlarmKitScheduler: NotificationScheduling {
         let attributes = AlarmAttributes<Metadata>(
             presentation: AlarmPresentation(alert: alert),
             metadata: Metadata(),
-            tintColor: .accentColor
+            tintColor: AlarmColors.warn
         )
         let configuration = AlarmManager.AlarmConfiguration<Metadata>.alarm(
             schedule: .fixed(fireDate),
@@ -87,3 +88,4 @@ struct AlarmKitScheduler: NotificationScheduling {
         await LocalNotificationScheduler().cancelPending(instanceIds: instanceIds)
     }
 }
+#endif

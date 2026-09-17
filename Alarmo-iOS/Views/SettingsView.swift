@@ -1,6 +1,8 @@
 import SwiftUI
 import UserNotifications
+import AppIntents
 import AlarmoCore
+import FirebaseCrashlytics
 
 struct SettingsView: View {
     @Bindable var preferences: AppPreferences
@@ -62,9 +64,7 @@ struct SettingsView: View {
                 }
 
                 Section {
-                    NavigationLink {
-                        PermissionsView()
-                    } label: {
+                    NavigationLink(value: SettingsDestination.permissions) {
                         Label("permissions.title", systemImage: "checkmark.shield.fill")
                     }
                 }
@@ -91,17 +91,13 @@ struct SettingsView: View {
                 // then build a Section here calling UIApplication.shared.setAlternateIconName(_:).
 
                 Section {
-                    NavigationLink {
-                        UserGuideView()
-                    } label: {
+                    NavigationLink(value: SettingsDestination.userGuide) {
                         Label("settings.user_guide", systemImage: "book.fill")
                     }
                 }
 
                 Section("settings.about") {
-                    NavigationLink {
-                        ReleaseNotesView()
-                    } label: {
+                    NavigationLink(value: SettingsDestination.releaseNotes) {
                         LabeledContent("settings.version") {
                             Text(appVersion)
                                 .foregroundStyle(.secondary)
@@ -115,12 +111,39 @@ struct SettingsView: View {
                         preferences.hasCompletedOnboarding = false
                     }
                 }
+
+                #if DEBUG
+                Section("Crashlytics Test") {
+                    Button(role: .destructive) {
+                        // Non-fatal: debugger bağlıyken de Firebase Console'a ulaşır
+                        let error = NSError(
+                            domain: "com.alarmo.debug",
+                            code: 1,
+                            userInfo: [NSLocalizedDescriptionKey: "Manual test crash from Settings"]
+                        )
+                        Crashlytics.crashlytics().record(error: error)
+                    } label: {
+                        Label("Test Crash Gönder", systemImage: "exclamationmark.triangle.fill")
+                    }
+                }
+                #endif
             }
             .navigationTitle("settings.title")
+            .navigationBarTitleDisplayMode(.inline)
+            .navigationDestination(for: SettingsDestination.self) { dest in
+                switch dest {
+                case .permissions: PermissionsView()
+                case .userGuide: UserGuideView()
+                case .releaseNotes: ReleaseNotesView()
+                }
+            }
             .animation(.spring(response: 0.3, dampingFraction: 1), value: preferences.healthKitSleepDenied)
             .animation(.spring(response: 0.3, dampingFraction: 1), value: preferences.calendarAccessDenied)
             .task {
                 preferences.refreshHealthKitStatus()
+            }
+            .onAppear {
+                AnalyticsService.logScreen("Settings", class: "SettingsView")
             }
         }
     }
@@ -184,6 +207,12 @@ struct SettingsView: View {
             }
         )
     }
+}
+
+enum SettingsDestination: Hashable {
+    case permissions
+    case userGuide
+    case releaseNotes
 }
 
 #Preview {

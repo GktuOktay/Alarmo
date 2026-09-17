@@ -17,6 +17,9 @@ settings:
 packages:
   AlarmoCore:
     path: AlarmoCore
+  FirebaseSDK:
+    url: https://github.com/firebase/firebase-ios-sdk
+    from: "11.0.0"
 targets:
   Alarmo-iOS:
     type: application
@@ -42,8 +45,8 @@ targets:
       INFOPLIST_KEY_UILaunchScreen_Generation: YES
       ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
       ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME: AccentColor
-      MARKETING_VERSION: "1.0.2"
-      CURRENT_PROJECT_VERSION: "1"
+      MARKETING_VERSION: "1.1.0"
+      CURRENT_PROJECT_VERSION: "3"
       # Yalnızca iPhone. iPad'de düzen şu an iPhone düzeninin genişletilmiş
       # hali olduğu ve ekranın altında büyük bir ölü alan bıraktığı için iPad
       # desteği ilk sürümün kapsamı dışında tutuldu.
@@ -73,6 +76,10 @@ targets:
         NSHealthShareUsageDescription: Erken uyanma sorusu için uyku analizine ihtiyaç duyulur. Veri cihazda kalır.
         NSHealthUpdateUsageDescription: Alarmo sağlık verisi yazmaz; sistem formu için açıklama gereklidir.
         NSCalendarsFullAccessUsageDescription: Takviminizdeki tatil/izin günlerini tespit ederek alarm atlama önerisi sunmak için kullanılır.
+        # Hareket verisini yalnızca Watch uygulaması okur (CMMotionActivityManager).
+        # Watch uygulaması iOS uygulamasının içine gömüldüğü için App Store doğrulaması
+        # açıklama metnini dış pakette de arıyor; yoksa yükleme 90683 ile reddediliyor.
+        NSMotionUsageDescription: Apple Watch, uyanma penceresinde hareket bilgisini yalnızca uyanmış olabileceğinizi anlamak ve size sormak için kullanır. Veri cihazdan çıkmaz.
         NSAlarmKitUsageDescription: Alarmlarınızın kilit ekranında tam ekran çalması ve odak modlarını geçebilmesi için kullanılır.
         UILaunchScreen: {}
         UISupportedInterfaceOrientations:
@@ -90,10 +97,34 @@ targets:
         - Alarmo-iOSTests
     dependencies:
       - package: AlarmoCore
+        product: AlarmoCore
+      - package: AlarmoCore
+        product: AlarmoIntents
+      - package: FirebaseSDK
+        product: FirebaseAnalytics
+      - package: FirebaseSDK
+        product: FirebaseCrashlytics
+      - package: FirebaseSDK
+        product: FirebaseRemoteConfig
+      - package: FirebaseSDK
+        product: FirebaseStorage
       - target: Alarmo-Watch
         embed: true
       - target: AlarmoWidgets
         embed: true
+    postBuildScripts:
+      - name: Crashlytics dSYM Upload
+        script: |
+          if [ "$DEBUG_INFORMATION_FORMAT" = "dwarf-with-dsym" ]; then
+            "${BUILD_DIR%/Build/*}/SourcePackages/checkouts/firebase-ios-sdk/Crashlytics/upload-symbols" \
+              -gsp "${PROJECT_DIR}/Alarmo-iOS/GoogleService-Info.plist" \
+              -p ios \
+              "${DWARF_DSYM_FOLDER_PATH}/${DWARF_DSYM_FILE_NAME}"
+          fi
+        inputFiles:
+          - ${DWARF_DSYM_FOLDER_PATH}/${DWARF_DSYM_FILE_NAME}/Contents/Resources/DWARF/${TARGET_NAME}
+          - $(SRCROOT)/$(BUILT_PRODUCTS_DIR)/$(INFOPLIST_PATH)
+        basedOnDependencyAnalysis: false
     entitlements:
       path: Alarmo-iOS/Alarmo-iOS.entitlements
       properties:
@@ -102,6 +133,11 @@ targets:
         # görüntüsünü bu gruba yazar, widget oradan okur.
         com.apple.security.application-groups:
           - group.com.gktuoktay.AlarmApp
+        com.apple.developer.icloud-services:
+          - CloudKit
+        com.apple.developer.icloud-container-identifiers:
+          - iCloud.com.gktuoktay.AlarmApp
+        com.apple.developer.ubiquity-kvstore-identifier: $(AppIdentifierPrefix)com.gktuoktay.AlarmApp
   Alarmo-iOSTests:
     type: bundle.unit-test
     platform: iOS
@@ -144,8 +180,8 @@ targets:
     settings:
       PRODUCT_BUNDLE_IDENTIFIER: com.gktuoktay.AlarmApp.widgets
       GENERATE_INFOPLIST_FILE: NO
-      MARKETING_VERSION: "1.0.2"
-      CURRENT_PROJECT_VERSION: "1"
+      MARKETING_VERSION: "1.1.0"
+      CURRENT_PROJECT_VERSION: "3"
       TARGETED_DEVICE_FAMILY: "1"
       # Uzantı iOS uygulamasının PlugIns klasörüne gömülür; arşivin kökünde ayrıca
       # kurulmamalı. NO olduğunda arşivde birden fazla üst düzey ürün oluşuyor ve
@@ -194,14 +230,15 @@ targets:
         WKRunsIndependentlyOfCompanionApp: true
         NSHealthShareUsageDescription: Erken uyanma sorusu için uyku analizine ihtiyaç duyulur. Veri cihazda kalır.
         NSHealthUpdateUsageDescription: Alarmo sağlık verisi yazmaz; sistem formu için açıklama gereklidir.
+        NSMotionUsageDescription: Uyanma penceresinde hareket bilgisi yalnızca uyanmış olabileceğinizi anlamak ve size sormak için kullanılır. Veri cihazdan çıkmaz.
     dependencies:
       - package: AlarmoCore
     settings:
       PRODUCT_BUNDLE_IDENTIFIER: com.gktuoktay.AlarmApp.watchkitapp
       GENERATE_INFOPLIST_FILE: NO
       ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
-      MARKETING_VERSION: "1.0.2"
-      CURRENT_PROJECT_VERSION: "1"
+      MARKETING_VERSION: "1.1.0"
+      CURRENT_PROJECT_VERSION: "3"
       INFOPLIST_KEY_WKCompanionAppBundleIdentifier: com.gktuoktay.AlarmApp
       INFOPLIST_KEY_WKApplication: YES
       TARGETED_DEVICE_FAMILY: "4"

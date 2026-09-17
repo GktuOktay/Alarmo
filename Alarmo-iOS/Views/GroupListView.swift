@@ -5,6 +5,7 @@ import AlarmoCore
 struct GroupListView: View {
     @Environment(\.modelContext) private var modelContext
     @Query(sort: \AlarmGroup.createdAt, order: .reverse) private var groups: [AlarmGroup]
+    @State private var path = NavigationPath()
     @State private var isCreating = false
     @State private var newName = ""
     @State private var errorMessage: String?
@@ -12,7 +13,7 @@ struct GroupListView: View {
     @State private var groupCreatedPulse = false
 
     var body: some View {
-        NavigationStack {
+        NavigationStack(path: $path) {
             Group {
                 if groups.isEmpty {
                     ContentUnavailableView {
@@ -26,13 +27,12 @@ struct GroupListView: View {
                 } else {
                     List {
                         ForEach(groups, id: \.id) { group in
-                            NavigationLink {
-                                GroupDetailView(group: group)
-                            } label: {
+                            NavigationLink(value: group) {
                                 VStack(alignment: .leading, spacing: 6) {
                                     Text(group.name)
                                         .font(.headline)
-                                    Text(String(format: String(localized: "groups.alarm_count"), group.alarms.count))
+                                    // swiftlint:disable:next line_length
+                                    Text(String(format: String(localized: "groups.alarm_count"), group.alarms?.count ?? 0))
                                         .font(.subheadline)
                                         .foregroundStyle(.secondary)
                                 }
@@ -43,11 +43,26 @@ struct GroupListView: View {
                                     Task { await cancelToday(group: group) }
                                 }
                                 .tint(AlarmColors.warn)
+                                Button("bypass.skip_group") {
+                                    Task { await skipToday(group: group) }
+                                }
+                                .tint(AlarmColors.ringingSecondaryFill)
+                            }
+                            .swipeActions(edge: .leading) {
+                                Button("action.silence_3h") {
+                                    Task { await silenceNextHours(group: group) }
+                                }
+                                .tint(AlarmColors.ringingBackground)
                             }
                         }
                     }
                     .listStyle(.insetGrouped)
                 }
+            }
+            .navigationTitle("tab.groups")
+            .navigationBarTitleDisplayMode(.inline)
+            .navigationDestination(for: AlarmGroup.self) { group in
+                GroupDetailView(group: group)
             }
             .toolbar {
                 ToolbarItem(placement: .primaryAction) {
@@ -130,6 +145,26 @@ struct GroupListView: View {
             await MainActor.run { errorMessage = String(localized: "error.stop_today") }
         }
     }
+
+    private func skipToday(group: AlarmGroup) async {
+        do {
+            let actions = AlarmActions(container: modelContext.container)
+            try await actions.bypassDays(groupId: group.id, from: Date(), to: Date())
+            await MainActor.run { toastMessage = String(localized: "bypass.done") }
+        } catch {
+            await MainActor.run { errorMessage = String(localized: "bypass.failed") }
+        }
+    }
+
+    private func silenceNextHours(group: AlarmGroup) async {
+        do {
+            let actions = AlarmActions(container: modelContext.container)
+            try await actions.silenceNextHours(3, alarmId: nil, groupId: group.id)
+            await MainActor.run { toastMessage = String(localized: "toast.silenced_3h") }
+        } catch {
+            await MainActor.run { errorMessage = String(localized: "error.stop_today") }
+        }
+    }
 }
 
 struct GroupDetailView: View {
@@ -143,10 +178,26 @@ struct GroupDetailView: View {
     @State private var bypassStart = Date()
     @State private var bypassEnd = Date()
     @State private var showBypassConfirm = false
+    @State private var skipWeekTarget: Date?
+    @State private var showSkipWeekConfirm = false
     @State private var toastMessage: String?
 
+    private var thisWeekStart: Date {
+        var cal = Calendar.autoupdatingCurrent
+        cal.firstWeekday = 2 // Pazartesi
+        return cal.dateInterval(of: .weekOfYear, for: Date())?.start ?? Date()
+    }
+    private var nextWeekStart: Date {
+        Calendar.autoupdatingCurrent.date(byAdding: .weekOfYear, value: 1, to: thisWeekStart) ?? Date()
+    }
+    private func weekLabel(_ monday: Date) -> String {
+        let end = Calendar.autoupdatingCurrent.date(byAdding: .day, value: 6, to: monday) ?? monday
+        let fmt = Date.FormatStyle().day().month(.abbreviated)
+        return "\(monday.formatted(fmt)) – \(end.formatted(fmt))"
+    }
+
     private var sortedAlarms: [Alarm] {
-        group.alarms.sorted { $0.timeMinutes < $1.timeMinutes }
+        (group.alarms ?? []).sorted { $0.timeMinutes < $1.timeMinutes }
     }
 
     private var assignableAlarms: [Alarm] {
@@ -160,7 +211,7 @@ struct GroupDetailView: View {
                     "detail.status",
                     value: String(localized: group.isActive ? "status.active" : "status.inactive")
                 )
-                LabeledContent("groups.alarm_count_label", value: "\(group.alarms.count)")
+                LabeledContent("groups.alarm_count_label", value: "\(group.alarms?.count ?? 0)")
             }
 
             Section {
@@ -199,15 +250,28 @@ struct GroupDetailView: View {
                 }
             }
 
+            Section("skipweek.section") {
+                Button {
+                    skipWeekTarget = thisWeekStart
+                    showSkipWeekConfirm = true
+                } label: {
+                    Label("skipweek.this_week", systemImage: "calendar.badge.minus")
+                }
+                Button {
+                    skipWeekTarget = nextWeekStart
+                    showSkipWeekConfirm = true
+                } label: {
+                    Label("skipweek.next_week", systemImage: "calendar.badge.clock")
+                }
+            }
+
             Section("tab.alarms") {
                 if sortedAlarms.isEmpty {
                     Text("groups.no_alarms")
                         .foregroundStyle(.secondary)
                 } else {
                     ForEach(sortedAlarms, id: \.id) { alarm in
-                        NavigationLink {
-                            AlarmDetailView(alarm: alarm)
-                        } label: {
+                        NavigationLink(value: alarm) {
                             HStack {
                                 Text(String(format: "%02d:%02d", alarm.time.hour, alarm.time.minute))
                                     .font(.body.monospacedDigit().weight(.semibold))
@@ -225,6 +289,9 @@ struct GroupDetailView: View {
             }
         }
         .listStyle(.insetGrouped)
+        .navigationDestination(for: Alarm.self) { alarm in
+            AlarmDetailView(alarm: alarm)
+        }
         .sheet(isPresented: $isAssigning) {
             NavigationStack {
                 AssignAlarmsToGroupView(
@@ -248,6 +315,18 @@ struct GroupDetailView: View {
                 Task { await performBypass() }
             }
             Button("action.cancel", role: .cancel) {}
+        }
+        .confirmationDialog("skipweek.confirm_title", isPresented: $showSkipWeekConfirm, titleVisibility: .visible) {
+            Button("skipweek.confirm_action", role: .destructive) {
+                if let target = skipWeekTarget {
+                    Task { await performSkipWeek(weekStart: target) }
+                }
+            }
+            Button("action.cancel", role: .cancel) { skipWeekTarget = nil }
+        } message: {
+            if let target = skipWeekTarget {
+                Text(weekLabel(target))
+            }
         }
         .toast($toastMessage, duration: 3)
         .alert("error.generic_title", isPresented: Binding(
@@ -277,6 +356,19 @@ struct GroupDetailView: View {
         }
     }
 
+    private func performSkipWeek(weekStart: Date) async {
+        do {
+            let actions = AlarmActions(container: modelContext.container)
+            try await actions.skipWeek(groupId: group.id, weekStart: weekStart)
+            await MainActor.run {
+                toastMessage = String(localized: "skipweek.done")
+                skipWeekTarget = nil
+            }
+        } catch {
+            await MainActor.run { errorMessage = String(localized: "skipweek.failed") }
+        }
+    }
+
     private func removeFromGroup(_ alarm: Alarm) async {
         do {
             let repo = SwiftDataAlarmRepository(modelContainer: modelContext.container)
@@ -300,14 +392,18 @@ private struct AssignAlarmsToGroupView: View {
     @State private var errorMessage: String?
 
     var body: some View {
-        List(selection: $selectedIds) {
+        List {
             if candidates.isEmpty {
                 Text("groups.assign_empty")
                     .foregroundStyle(.secondary)
             } else {
                 Section {
                     ForEach(candidates, id: \.id) { alarm in
+                        let isSelected = selectedIds.contains(alarm.id)
                         HStack {
+                            Image(systemName: isSelected ? "checkmark.circle.fill" : "circle")
+                                .foregroundStyle(isSelected ? AlarmColors.warn : .secondary)
+                                .font(.title3)
                             VStack(alignment: .leading, spacing: 4) {
                                 Text(String(format: "%02d:%02d  %@", alarm.time.hour, alarm.time.minute, alarm.title))
                                     .foregroundStyle(.primary)
@@ -323,14 +419,16 @@ private struct AssignAlarmsToGroupView: View {
                             }
                             Spacer()
                         }
-                        .tag(alarm.id)
+                        .contentShape(Rectangle())
+                        .onTapGesture {
+                            if isSelected { selectedIds.remove(alarm.id) } else { selectedIds.insert(alarm.id) }
+                        }
                     }
                 } footer: {
                     Text("groups.assign_footer")
                 }
             }
         }
-        .environment(\.editMode, .constant(.active))
         .listStyle(.insetGrouped)
         .toolbar {
             ToolbarItem(placement: .cancellationAction) {

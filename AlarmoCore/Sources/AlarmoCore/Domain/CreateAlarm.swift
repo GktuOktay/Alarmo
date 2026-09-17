@@ -111,6 +111,24 @@ public struct CreateAlarmResult: Sendable {
     public let instanceCount: Int
     public let schedules: [AlarmSchedule]
     public let title: String
+    /// Instance IDs that were pending before the update and must be cancelled in the scheduler.
+    public let cancelledInstanceIds: [UUID]
+
+    public init(
+        alarmId: UUID,
+        groupId: UUID?,
+        instanceCount: Int,
+        schedules: [AlarmSchedule],
+        title: String,
+        cancelledInstanceIds: [UUID] = []
+    ) {
+        self.alarmId = alarmId
+        self.groupId = groupId
+        self.instanceCount = instanceCount
+        self.schedules = schedules
+        self.title = title
+        self.cancelledInstanceIds = cancelledInstanceIds
+    }
 }
 
 public struct PreparedInstanceSpec: Sendable, Equatable {

@@ -36,6 +36,8 @@
 	<string>Erken uyanma sorusu için uyku analizine ihtiyaç duyulur. Veri cihazda kalır.</string>
 	<key>NSHealthUpdateUsageDescription</key>
 	<string>Alarmo sağlık verisi yazmaz; sistem formu için açıklama gereklidir.</string>
+	<key>NSMotionUsageDescription</key>
+	<string>Uyanma penceresinde hareket bilgisi yalnızca uyanmış olabileceğinizi anlamak ve size sormak için kullanılır. Veri cihazdan çıkmaz.</string>
 	<key>WKApplication</key>
 	<true/>
 	<key>WKCompanionAppBundleIdentifier</key>

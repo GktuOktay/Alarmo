@@ -53,6 +53,8 @@
 	<string>Erken uyanma sorusu için uyku analizine ihtiyaç duyulur. Veri cihazda kalır.</string>
 	<key>NSHealthUpdateUsageDescription</key>
 	<string>Alarmo sağlık verisi yazmaz; sistem formu için açıklama gereklidir.</string>
+	<key>NSMotionUsageDescription</key>
+	<string>Apple Watch, uyanma penceresinde hareket bilgisini yalnızca uyanmış olabileceğinizi anlamak ve size sormak için kullanır. Veri cihazdan çıkmaz.</string>
 	<key>UILaunchScreen</key>
 	<dict/>
 	<key>UISupportedInterfaceOrientations</key>

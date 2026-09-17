@@ -70,7 +70,8 @@ struct WakePromptView: View {
                     .font(.caption.weight(.semibold))
                     .frame(maxWidth: .infinity)
                     .frame(minHeight: 44)
-                    .background(Color.orange.opacity(0.85), in: RoundedRectangle(cornerRadius: 12, style: .continuous))
+                    // swiftlint:disable:next line_length
+                    .background(AlarmColors.warn.opacity(0.85), in: RoundedRectangle(cornerRadius: 12, style: .continuous))
             }
             .buttonStyle(.plain)
             .disabled(isBusy)

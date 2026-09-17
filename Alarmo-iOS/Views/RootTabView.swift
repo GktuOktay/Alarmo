@@ -1,7 +1,6 @@
 import SwiftUI
 import SwiftData
 import AlarmoCore
-
 enum AppTab: Hashable {
     case calendar
     case alarms
@@ -16,6 +15,18 @@ struct RootTabView: View {
     @State private var widgetToast: String?
 
     var body: some View {
+        if !preferences.hasCompletedOnboarding {
+            OnboardingContainerView(onFinished: {
+                preferences.hasCompletedOnboarding = true
+            })
+            .environment(\.locale, preferences.locale)
+            .preferredColorScheme(preferences.appearance.preferredColorScheme)
+        } else {
+            mainTabView
+        }
+    }
+
+    private var mainTabView: some View {
         TabView(selection: $selectedTab) {
             CalendarView()
                 .environment(preferences)
@@ -36,17 +47,15 @@ struct RootTabView: View {
         }
         .environment(\.locale, preferences.locale)
         .preferredColorScheme(preferences.appearance.preferredColorScheme)
-        .fullScreenCover(
-            isPresented: Binding(
-                get: { !preferences.hasCompletedOnboarding },
-                set: { newValue in preferences.hasCompletedOnboarding = !newValue }
-            )
-        ) {
-            OnboardingContainerView(onFinished: {
-                preferences.hasCompletedOnboarding = true
-            })
-        }
         .toast($widgetToast, duration: 3)
+        .onChange(of: selectedTab) { _, tab in
+            switch tab {
+            case .calendar:  AnalyticsService.logScreen("Calendar", class: "CalendarView")
+            case .alarms:    AnalyticsService.logScreen("Alarms", class: "AlarmListView")
+            case .groups:    AnalyticsService.logScreen("Groups", class: "GroupListView")
+            case .settings:  AnalyticsService.logScreen("Settings", class: "SettingsView")
+            }
+        }
         .onOpenURL { url in
             handle(url)
         }

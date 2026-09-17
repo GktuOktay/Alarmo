@@ -16,6 +16,16 @@ public struct AlarmSound: Identifiable, Sendable, Equatable {
 public enum AlarmSoundCatalog {
     public static let all: [AlarmSound] = [
         AlarmSound(id: "default", displayNameKey: "sound.default", fileName: nil),
+        // Apple-style synthesized sounds (generated, royalty-free)
+        AlarmSound(id: "apex_tone", displayNameKey: "sound.apex_tone", fileName: "apex_tone"),
+        AlarmSound(id: "beacon_pulse", displayNameKey: "sound.beacon_pulse", fileName: "beacon_pulse"),
+        AlarmSound(id: "morning_glow", displayNameKey: "sound.morning_glow", fileName: "morning_glow"),
+        AlarmSound(id: "ripple_chime", displayNameKey: "sound.ripple_chime", fileName: "ripple_chime"),
+        AlarmSound(id: "constellation", displayNameKey: "sound.constellation", fileName: "constellation"),
+        AlarmSound(id: "radar_beep", displayNameKey: "sound.radar_beep", fileName: "radar_beep"),
+        AlarmSound(id: "circuit_buzz", displayNameKey: "sound.circuit_buzz", fileName: "circuit_buzz"),
+        AlarmSound(id: "cosmic_wake", displayNameKey: "sound.cosmic_wake", fileName: "cosmic_wake"),
+        // Original sounds
         AlarmSound(id: "classic_bell", displayNameKey: "sound.classic_bell", fileName: "classic_bell"),
         AlarmSound(id: "digital_beep", displayNameKey: "sound.digital_beep", fileName: "digital_beep"),
         AlarmSound(id: "mechanical_ring", displayNameKey: "sound.mechanical_ring", fileName: "mechanical_ring"),

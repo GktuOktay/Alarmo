@@ -102,7 +102,11 @@ extension SwiftDataAlarmRepository {
         }
 
         let now = Date()
-        let staleInstances = alarm.instances.filter { $0.status == .pending }
+        // `.fired` instances are alarms that rang but were never dismissed/snoozed (e.g. user
+        // didn't interact). When the pattern changes they are stale and must be cleared so the
+        // re-materialized schedule takes over correctly.
+        let staleInstances = (alarm.instances ?? []).filter { $0.status == .pending || $0.status == .fired }
+        let staleInstanceIds = staleInstances.map(\.id)
         for instance in staleInstances {
             modelContext.delete(instance)
         }
@@ -130,8 +134,16 @@ extension SwiftDataAlarmRepository {
             groupId: group?.id,
             instanceCount: schedules.count,
             schedules: schedules,
-            title: alarm.title
+            title: alarm.title,
+            cancelledInstanceIds: staleInstanceIds
         )
+    }
+
+    public func setAlarmActive(alarmId: UUID, isActive: Bool) async throws {
+        let alarm = try requireAlarm(id: alarmId)
+        alarm.isActive = isActive
+        alarm.updatedAt = Date()
+        try modelContext.save()
     }
 
     public func assignAlarm(alarmId: UUID, to groupId: UUID?) async throws {
@@ -202,7 +214,7 @@ extension SwiftDataAlarmRepository {
 
         if let existing = alarms.first(where: { $0.weeklyScheduleDay == day && $0.weeklyScheduleKind == kind }) {
             alarm = existing
-            let staleInstances = alarm.instances.filter { $0.status == .pending }
+            let staleInstances = (alarm.instances ?? []).filter { $0.status == .pending || $0.status == .fired }
             for instance in staleInstances {
                 modelContext.delete(instance)
             }
@@ -232,5 +244,16 @@ extension SwiftDataAlarmRepository {
             calendar: calendar,
             now: now
         )
+    }
+
+    public func deleteAlarm(id: UUID) async throws -> [UUID] {
+        let all = try modelContext.fetch(FetchDescriptor<Alarm>())
+        guard let alarm = all.first(where: { $0.id == id }) else {
+            throw SwiftDataAlarmRepositoryError.alarmNotFound
+        }
+        let pending = (alarm.instances ?? []).filter { $0.status == .pending }.map { $0.id }
+        modelContext.delete(alarm)
+        try modelContext.save()
+        return pending
     }
 }

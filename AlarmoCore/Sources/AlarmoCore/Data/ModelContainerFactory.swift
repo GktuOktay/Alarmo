@@ -50,7 +50,9 @@ public enum ModelContainerFactory {
     public static func makeOnDisk(url: URL? = nil) throws -> ModelContainer {
         let configuration = ModelConfiguration(url: try url ?? defaultStoreURL())
         do {
-            return try ModelContainer(for: schema(), configurations: [configuration])
+            return try ModelContainer(
+                for: schema(), migrationPlan: AlarmoMigrationPlan.self, configurations: [configuration]
+            )
         } catch {
             AppLog.error(.swiftdata, "makeOnDisk open failed; wiping incompatible store", error: error)
             // 0.0.x: wipe incompatible store after schema breaks (e.g. new AlarmException.alarmId).
@@ -72,11 +74,26 @@ public enum ModelContainerFactory {
                 }
             }
             do {
-                return try ModelContainer(for: schema(), configurations: [configuration])
+                return try ModelContainer(
+                    for: schema(), migrationPlan: AlarmoMigrationPlan.self, configurations: [configuration]
+                )
             } catch {
                 AppLog.error(.swiftdata, "makeOnDisk recovery open failed", error: error)
                 throw error
             }
         }
+    }
+
+    // CloudKit sync destekli container. iCloud capability ve entitlement aktif olduğunda kullanılır.
+    // swiftlint:disable:next line_length
+    public static func makeCloudKit(containerIdentifier: String = "iCloud.com.gktuoktay.AlarmApp") throws -> ModelContainer {
+        let storeURL = try defaultStoreURL()
+        let configuration = ModelConfiguration(
+            url: storeURL,
+            cloudKitDatabase: .private(containerIdentifier)
+        )
+        return try ModelContainer(
+            for: schema(), migrationPlan: AlarmoMigrationPlan.self, configurations: [configuration]
+        )
     }
 }

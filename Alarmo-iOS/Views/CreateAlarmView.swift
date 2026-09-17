@@ -1,6 +1,7 @@
 import SwiftUI
 import SwiftData
 import AlarmoCore
+import FirebaseCrashlytics
 
 struct CreateAlarmView: View {
     @Environment(\.modelContext) private var modelContext
@@ -25,7 +26,7 @@ struct CreateAlarmView: View {
     @State private var errorMessage: String?
     @State private var overlapWarning: String?
     @State private var didApplyPreselection = false
-    @State private var soundId = "default"
+    @State private var soundId = "apex_tone"
     @State private var soundVolumePercent: Double = 100
     @State private var soundPreview = AlarmSoundPreview()
     @State private var savedPulse = false
@@ -194,6 +195,7 @@ struct CreateAlarmView: View {
             Text(errorMessage ?? "")
         }
         .onAppear {
+            AnalyticsService.logScreen("CreateAlarm", class: "CreateAlarmView")
             if !didApplyPreselection {
                 if let preselectedGroupId {
                     groupSelection = .existing(preselectedGroupId)
@@ -285,11 +287,13 @@ struct CreateAlarmView: View {
                 }
             }
 
+            AnalyticsService.logAlarmCreated(soundId: soundId)
             savedPulse.toggle()
             onFinished()
             dismiss()
         } catch {
             AppLog.error(.swiftdata, "createAlarm save failed", error: error)
+            Crashlytics.crashlytics().record(error: error)
             errorMessage = String(localized: "create.save_failed")
         }
     }

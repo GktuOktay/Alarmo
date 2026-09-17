@@ -45,8 +45,28 @@ struct Alarmo_WatchApp: App {
                             instanceId: UUID(),
                             groupId: UUID(),
                             title: "Kalk",
-                            timeText: "06:40",
+                            // watchOS'ta durum çubuğu saati sabitlenemiyor
+                            // (simctl status_bar override desteklenmiyor), o yüzden
+                            // demo alarmı çekim saatine eşitlenir: ekranda çalan
+                            // alarmın saati ile saatin saati aynı görünsün.
+                            timeText: "08:42",
                             snoozeEnabled: true
+                        )
+                    )
+                }
+
+                // Uyanma sorusu normalde HealthKit uyku analizine ve gerçek harekete
+                // bağlı; simülatörde tetiklenemez. Ekran görüntüsü çekimi için:
+                //
+                //   xcrun simctl launch <udid> \
+                //       com.gktuoktay.AlarmApp.watchkitapp -AlarmoDemoWakePrompt YES
+                if UserDefaults.standard.bool(forKey: "AlarmoDemoWakePrompt") {
+                    wakeDetection.presentForPreview(
+                        WakeDetectionCoordinator.WakePromptContext(
+                            wakeAlarmId: UUID(),
+                            groupId: UUID(),
+                            title: "Kalk",
+                            offeredAt: Date()
                         )
                     )
                 }

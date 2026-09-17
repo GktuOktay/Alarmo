@@ -5,7 +5,9 @@ import AlarmoCore
 struct AlarmListView: View {
     @Environment(\.modelContext) private var modelContext
     @Query(sort: \Alarm.timeMinutes) private var alarms: [Alarm]
+    @State private var path = NavigationPath()
     @State private var isCreating = false
+
     @State private var errorMessage: String?
     @State private var toastMessage: String?
     @State private var stopTodayPulse = false
@@ -13,16 +15,18 @@ struct AlarmListView: View {
     /// Regular, user-created alarms — excludes the 14 internal rows that back
     /// the weekly sleep/wake schedule table (`weeklyScheduleDay != nil`).
     private var otherAlarms: [Alarm] {
-        alarms.filter { $0.weeklyScheduleDay == nil }
+        let today = Calendar.current.startOfDay(for: Date())
+        return alarms.filter {
+            $0.weeklyScheduleDay == nil &&
+            ($0.endsOn == nil || $0.endsOn! >= today)
+        }
     }
 
     var body: some View {
-        NavigationStack {
+        NavigationStack(path: $path) {
             List {
                 Section {
-                    NavigationLink {
-                        WeeklySleepScheduleView()
-                    } label: {
+                    NavigationLink(value: AlarmDestination.schedule) {
                         Label("schedule.title", systemImage: "bed.double.fill")
                     }
                 }
@@ -48,6 +52,17 @@ struct AlarmListView: View {
             }
             .listStyle(.insetGrouped)
             .navigationTitle("alarms.title")
+            .navigationBarTitleDisplayMode(.inline)
+            .navigationDestination(for: AlarmDestination.self) { dest in
+                switch dest {
+                case .history:
+                    AlarmHistoryView()
+                case .schedule:
+                    WeeklySleepScheduleView()
+                case .detail(let alarm):
+                    AlarmDetailView(alarm: alarm)
+                }
+            }
             .toolbar {
                 ToolbarItem(placement: .primaryAction) {
                     Button {
@@ -56,6 +71,14 @@ struct AlarmListView: View {
                         Image(systemName: "plus")
                     }
                     .accessibilityLabel(Text("alarms.create"))
+                }
+                ToolbarItem(placement: .topBarLeading) {
+                    Button {
+                        path.append(AlarmDestination.history)
+                    } label: {
+                        Image(systemName: "clock.arrow.trianglehead.counterclockwise.rotate.90")
+                    }
+                    .accessibilityLabel(Text("history.title"))
                 }
             }
             .sheet(isPresented: $isCreating) {
@@ -81,9 +104,7 @@ struct AlarmListView: View {
     @ViewBuilder
     private func otherAlarmRow(_ alarm: Alarm) -> some View {
         HStack(spacing: 12) {
-            NavigationLink {
-                AlarmDetailView(alarm: alarm)
-            } label: {
+            NavigationLink(value: AlarmDestination.detail(alarm)) {
                 VStack(alignment: .leading, spacing: 4) {
                     AlarmTimeText(formatTime(alarm.time), style: .listRowSecondary)
                         .foregroundStyle(alarm.isActive ? .primary : .secondary)
@@ -103,7 +124,11 @@ struct AlarmListView: View {
                             alarm.isActive = newValue
                         }
                         alarm.updatedAt = Date()
-                        try? modelContext.save()
+                        do {
+                            try modelContext.save()
+                        } catch {
+                            AppLog.error(.swiftdata, "toggle active save failed", error: error)
+                        }
                     }
                 )
             )
@@ -113,11 +138,26 @@ struct AlarmListView: View {
             .sensoryFeedback(.selection, trigger: alarm.isActive)
         }
         .padding(.vertical, 4)
-        .swipeActions(edge: .trailing, allowsFullSwipe: true) {
-            Button("action.stop_today") {
+        .swipeActions(edge: .trailing, allowsFullSwipe: false) {
+            Button {
                 Task { await cancelToday(alarm: alarm) }
+            } label: {
+                Label("action.stop_today", systemImage: "hand.raised.fill")
             }
             .tint(AlarmColors.warn)
+            Button {
+                Task { await skipToday(alarm: alarm) }
+            } label: {
+                Label("bypass.skip_alarm", systemImage: "forward.fill")
+            }
+            .tint(.blue)
+        }
+        .swipeActions(edge: .leading, allowsFullSwipe: true) {
+            Button(role: .destructive) {
+                Task { await deleteAlarm(alarm) }
+            } label: {
+                Label("action.delete", systemImage: "trash.fill")
+            }
         }
     }
 
@@ -144,26 +184,47 @@ struct AlarmListView: View {
     }
 
     private func cancelToday(alarm: Alarm) async {
+        let actions = AlarmActions(container: modelContext.container)
+        let name = alarm.title
         do {
-            let repo = SwiftDataAlarmRepository(modelContainer: modelContext.container)
-            let cancelled: [UUID]
             if let groupId = alarm.group?.id {
-                cancelled = try await repo.cancelToday(groupId: groupId)
+                try await actions.cancelToday(groupId: groupId)
             } else {
-                cancelled = try await repo.cancelToday(alarmId: alarm.id)
+                try await actions.cancelToday(alarmId: alarm.id)
             }
-            await HybridAlarmScheduler().cancelPending(instanceIds: cancelled)
-            let name = alarm.title
-            await MainActor.run {
-                toastMessage = String(format: String(localized: "toast.stopped_today"), name)
-                stopTodayPulse.toggle()
-            }
+            toastMessage = String(format: String(localized: "toast.stopped_today"), name)
+            stopTodayPulse.toggle()
         } catch {
-            await MainActor.run {
-                errorMessage = String(localized: "error.stop_today")
-            }
+            errorMessage = String(localized: "error.stop_today")
         }
     }
+
+    private func skipToday(alarm: Alarm) async {
+        let actions = AlarmActions(container: modelContext.container)
+        do {
+            try await actions.bypassDays(alarmId: alarm.id, from: Date(), to: Date())
+            toastMessage = String(localized: "bypass.done")
+            stopTodayPulse.toggle()
+        } catch {
+            errorMessage = String(localized: "bypass.failed")
+        }
+    }
+
+    private func deleteAlarm(_ alarm: Alarm) async {
+        let actions = AlarmActions(container: modelContext.container)
+        do {
+            try await actions.deleteAlarm(id: alarm.id)
+            stopTodayPulse.toggle()
+        } catch {
+            errorMessage = String(localized: "error.delete_alarm")
+        }
+    }
+}
+
+enum AlarmDestination: Hashable {
+    case history
+    case schedule
+    case detail(Alarm)
 }
 
 #Preview {

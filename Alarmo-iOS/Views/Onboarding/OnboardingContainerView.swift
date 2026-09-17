@@ -7,7 +7,7 @@ struct OnboardingContainerView: View {
     var onFinished: () -> Void
 
     @State private var page = 0
-    private let lastPage = 2
+    private let lastPage = 3
 
     var body: some View {
         VStack(spacing: 0) {
@@ -43,6 +43,9 @@ struct OnboardingContainerView: View {
                     bodyKey: "onboarding.page3.body"
                 )
                 .tag(2)
+
+                OnboardingPermissionsPage()
+                .tag(3)
             }
             .tabViewStyle(.page)
             .indexViewStyle(.page(backgroundDisplayMode: .always))

@@ -8,6 +8,19 @@ Bu dosya Alarmo sürüm notlarını **son kullanıcıya** yönelik, sade Türkç
 
 ---
 
+## 1.1.0 — 17 Eylül 2026
+
+### Bu sürümde
+
+- **iCloud senkronizasyonu:** Alarmların artık tüm cihazlarında güncel kalıyor. Telefonda eklediğin alarm Watch'ta, iPad'de — her yerde görünür.
+- **Siri ve Kısayollar:** "Alarmo'da alarm kur", "Alarmlarımı listele" gibi sesli komutlarla alarmlarını ellerini kullanmadan yönet.
+- **Mac desteği:** Alarmo artık macOS'ta da çalışıyor.
+- **İzin ekranı iyileştirildi:** Bildirim, Sağlık ve Takvim izinleri sistem diyaloğunu doğru sırayla açıyor; izin verirken bir daha ayarlara gitmen gerekmiyor.
+- **Alarm çalarken titreşim:** Destekleyen cihazlarda alarm çalarken el bileğinde ve telefonda belirgin bir titreşim hissedeceksin.
+- **Kararlılık ve düzeltmeler:** Geçmiş ekranındaki kilitlenme giderildi, iOS 26 navigasyon uyumluluğu iyileştirildi.
+
+---
+
 ## 1.0.2 — 14 Ağustos 2026
 
 ### Bu sürümde

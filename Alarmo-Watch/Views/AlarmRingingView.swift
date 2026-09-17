@@ -36,6 +36,7 @@ struct AlarmRingingView: View {
     @State private var isBusy = false
     @State private var errorMessage: String?
     @State private var confirmTrigger = false
+    @State private var ringingHaptics = WatchRingingHaptics()
 
     var body: some View {
         ScrollView {
@@ -91,6 +92,8 @@ struct AlarmRingingView: View {
             Text(errorMessage ?? "")
         }
         .sensoryFeedback(.success, trigger: confirmTrigger)
+        .onAppear { ringingHaptics.start() }
+        .onDisappear { ringingHaptics.stop() }
         .animation(
             reduceMotion ? .easeInOut(duration: 0.15) : .spring(response: 0.3, dampingFraction: 1),
             value: showsMore || showsPostDismissOffer
@@ -108,7 +111,7 @@ struct AlarmRingingView: View {
                 await perform(.dismiss)
             }
             if session.snoozeEnabled {
-                watchButton(title: String(localized: "ringing.snooze"), systemImage: "zzz", tint: .orange) {
+                watchButton(title: String(localized: "ringing.snooze"), systemImage: "zzz", tint: AlarmColors.warn) {
                     await perform(.snooze)
                 }
             }
@@ -148,7 +151,7 @@ struct AlarmRingingView: View {
             watchButton(
                 title: String(localized: "wake.prompt.yes"),
                 systemImage: "checkmark.circle.fill",
-                tint: .orange.opacity(0.85)
+                tint: AlarmColors.warn.opacity(0.85)
             ) {
                 await confirmPostDismissGroupCancel()
             }

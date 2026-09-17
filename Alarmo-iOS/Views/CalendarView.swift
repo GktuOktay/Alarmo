@@ -208,6 +208,8 @@ struct CalendarView: View {
                 }
             }
             .listStyle(.insetGrouped)
+            .navigationTitle("tab.calendar")
+            .navigationBarTitleDisplayMode(.inline)
             .onAppear {
                 if selectedDay == nil {
                     selectedDay = calendar.startOfDay(for: Date())
@@ -348,13 +350,17 @@ struct CalendarView: View {
         }
         .swipeActions(edge: .trailing) {
             if occurrence.status == .pending {
-                Button("bypass.skip_alarm") {
+                Button {
                     Task { await bypass(day: day, alarmId: occurrence.alarmId, groupId: nil) }
+                } label: {
+                    Label("bypass.skip_alarm", systemImage: "forward.fill")
                 }
                 .tint(AlarmColors.warn)
                 if let groupId = occurrence.groupId {
-                    Button("bypass.skip_group") {
+                    Button {
                         Task { await bypass(day: day, alarmId: nil, groupId: groupId) }
+                    } label: {
+                        Label("bypass.skip_group", systemImage: "forward.end.alt.fill")
                     }
                     .tint(AlarmColors.danger)
                 }

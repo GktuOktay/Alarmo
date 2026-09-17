@@ -3,17 +3,19 @@ import SwiftData
 
 @Model
 public final class AlarmGroup {
-    @Attribute(.unique) public var id: UUID
-    public var name: String
-    public var isActive: Bool
-    public var createdAt: Date
-    public var updatedAt: Date
+    public var id: UUID = UUID()
+    public var name: String = ""
+    public var isActive: Bool = true
+    public var createdAt: Date = Date()
+    public var updatedAt: Date = Date()
 
+    // swiftlint:disable implicit_optional_initialization
     @Relationship(deleteRule: .nullify, inverse: \Alarm.group)
-    public var alarms: [Alarm] = []
+    public var alarms: [Alarm]? = nil
 
     @Relationship(deleteRule: .cascade, inverse: \AlarmException.group)
-    public var exceptions: [AlarmException] = []
+    public var exceptions: [AlarmException]? = nil
+    // swiftlint:enable implicit_optional_initialization
 
     public init(
         id: UUID = UUID(),
@@ -40,22 +42,22 @@ public enum WeeklyScheduleKind: String, Codable, Sendable, Equatable {
 
 @Model
 public final class Alarm {
-    @Attribute(.unique) public var id: UUID
-    public var title: String
+    public var id: UUID = UUID()
+    public var title: String = ""
     /// Minutes from midnight — stored as Int so SwiftData can query/sort (Codable `ClockTime` is not a keypath).
-    public var timeMinutes: Int
+    public var timeMinutes: Int = 0
     /// Stored as raw `Weekday` ints for SwiftData compatibility.
-    public var daysOfWeekRaw: [Int]
-    public var soundId: String
-    public var soundVolume: Double
-    public var isActive: Bool
-    public var snoozeEnabled: Bool
-    public var snoozeMinutes: Int
-    public var isWakeSchedule: Bool
+    public var daysOfWeekRaw: [Int] = []
+    public var soundId: String = "default"
+    public var soundVolume: Double = 1.0
+    public var isActive: Bool = true
+    public var snoozeEnabled: Bool = true
+    public var snoozeMinutes: Int = SnoozePolicy.defaultMinutes
+    public var isWakeSchedule: Bool = false
     /// Optional inclusive end date; nil = açık uçlu (horizon ile üretilir).
     public var endsOn: Date?
-    public var createdAt: Date
-    public var updatedAt: Date
+    public var createdAt: Date = Date()
+    public var updatedAt: Date = Date()
     public var group: AlarmGroup?
 
     /// `Weekday.rawValue` when this `Alarm` is one row (sleep or wake) of the
@@ -66,10 +68,12 @@ public final class Alarm {
     /// The schedule row's switch: true = full alarm (sound + full-screen),
     /// false = quiet/informational reminder only. Defaults true so normal
     /// alarms (which never touch this) keep today's behavior.
-    public var isReminderEnabled: Bool
+    public var isReminderEnabled: Bool = true
 
+    // swiftlint:disable implicit_optional_initialization
     @Relationship(deleteRule: .cascade, inverse: \AlarmInstance.alarm)
-    public var instances: [AlarmInstance] = []
+    public var instances: [AlarmInstance]? = nil
+    // swiftlint:enable implicit_optional_initialization
 
     public var time: ClockTime {
         get { ClockTime.from(minutesFromMidnight: timeMinutes) }
@@ -132,13 +136,13 @@ public final class Alarm {
 
 @Model
 public final class AlarmInstance {
-    @Attribute(.unique) public var id: UUID
+    public var id: UUID = UUID()
     public var alarm: Alarm?
-    public var scheduledDate: Date
-    public var scheduledTimeMinutes: Int
-    public var statusRaw: String
+    public var scheduledDate: Date = Date()
+    public var scheduledTimeMinutes: Int = 0
+    public var statusRaw: String = AlarmStatus.pending.rawValue
     public var cancelledReasonRaw: String?
-    public var updatedAt: Date
+    public var updatedAt: Date = Date()
 
     public var scheduledTime: ClockTime {
         get { ClockTime.from(minutesFromMidnight: scheduledTimeMinutes) }
@@ -179,16 +183,16 @@ public final class AlarmInstance {
 
 @Model
 public final class AlarmException {
-    @Attribute(.unique) public var id: UUID
+    public var id: UUID = UUID()
     public var group: AlarmGroup?
     /// Optional alarm-level target (mutually exclusive with group for skip bypass).
     public var alarmId: UUID?
-    public var typeRaw: String
-    public var startDate: Date
+    public var typeRaw: String = ExceptionType.singleDay.rawValue
+    public var startDate: Date = Date()
     public var endDate: Date?
-    public var actionRaw: String
+    public var actionRaw: String = ExceptionAction.skip.rawValue
     public var replacementGroupId: UUID?
-    public var createdAt: Date
+    public var createdAt: Date = Date()
 
     public var type: ExceptionType {
         get { ExceptionType(rawValue: typeRaw) ?? .singleDay }
@@ -225,12 +229,12 @@ public final class AlarmException {
 
 @Model
 public final class WakeEventLog {
-    @Attribute(.unique) public var id: UUID
-    public var groupId: UUID
-    public var detectedAt: Date
-    public var sourceRaw: String
-    public var confirmed: Bool
-    public var createdAt: Date
+    public var id: UUID = UUID()
+    public var groupId: UUID = UUID()
+    public var detectedAt: Date = Date()
+    public var sourceRaw: String = WakeSource.phoneManual.rawValue
+    public var confirmed: Bool = false
+    public var createdAt: Date = Date()
 
     public var source: WakeSource {
         get { WakeSource(rawValue: sourceRaw) ?? .phoneManual }

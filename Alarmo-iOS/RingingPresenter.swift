@@ -27,11 +27,11 @@ struct RingingSession: Identifiable, Equatable, Sendable {
     let soundVolume: Double
 }
 
-@MainActor
-final class RingingPresenter: ObservableObject {
+@Observable @MainActor
+final class RingingPresenter {
     static let shared = RingingPresenter()
 
-    @Published var session: RingingSession?
+    var session: RingingSession?
 
     func present(_ session: RingingSession) {
         self.session = session
@@ -39,6 +39,36 @@ final class RingingPresenter: ObservableObject {
 
     func dismiss() {
         session = nil
+    }
+
+    /// AlarmKit path: `instanceId` is the AlarmKit alarm id (= `AlarmInstance.id`).
+    /// Returns nil when the instance or its parent alarm can't be found in the store.
+    static func makeSessionFromInstanceId(
+        container: ModelContainer,
+        instanceId: UUID,
+        fallbackTitle: String
+    ) -> RingingSession? {
+        let context = ModelContext(container)
+        let targetId = instanceId
+        let descriptor = FetchDescriptor<AlarmInstance>(
+            predicate: #Predicate { $0.id == targetId }
+        )
+        guard let instance = try? context.fetch(descriptor).first,
+              let alarm = instance.alarm else {
+            return nil
+        }
+        let time = alarm.time
+        let timeText = String(format: "%02d:%02d", time.hour, time.minute)
+        return RingingSession(
+            alarmId: alarm.id,
+            instanceId: instanceId,
+            groupId: alarm.group?.id,
+            title: alarm.title.isEmpty ? fallbackTitle : alarm.title,
+            timeText: timeText,
+            snoozeEnabled: alarm.snoozeEnabled,
+            soundId: alarm.soundId,
+            soundVolume: alarm.soundVolume
+        )
     }
 
     static func makeSession(

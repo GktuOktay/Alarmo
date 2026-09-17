@@ -38,11 +38,13 @@ final class WatchSyncBootstrap {
             return
         }
         context.autoWakeDetectionEnabled = Self.autoWakeDetectionEnabledFromDefaults()
-        SharedTodayContextStore.write(context, appGroupId: AppGroup.identifier)
         // Snapshot first, reload second — the widget reads the App Group the
         // moment it is asked to refresh, so a reload before the write would
         // render the previous day's state.
-        WidgetCenter.shared.reloadAllTimelines()
+        let changed = SharedTodayContextStore.writeIfChanged(context, appGroupId: AppGroup.identifier)
+        if changed {
+            WidgetCenter.shared.reloadAllTimelines()
+        }
         do {
             try await WCSessionWatchConnectivityService.shared.send(.todayContextUpdate(context))
         } catch WatchConnectivityError.unsupported {

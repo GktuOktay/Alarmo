@@ -172,8 +172,23 @@ public protocol AlarmRepository: Sendable {
     func countPendingInGroupToday(groupId: UUID, now: Date) async throws -> Int
     /// Marks at most one alarm as the wake schedule (`nil` clears).
     func setWakeScheduleAlarm(alarmId: UUID?) async throws
+    /// Permanently deletes an alarm and all its instances/exceptions. Returns cancelled instance ids.
+    @discardableResult
+    func deleteAlarm(id: UUID) async throws -> [UUID]
+    @discardableResult
+    func updateAlarmPattern(
+        alarmId: UUID,
+        title: String,
+        time: ClockTime,
+        daysOfWeek: [Weekday],
+        endsOn: Date?,
+        soundId: String,
+        soundVolume: Double,
+        groupId: UUID?
+    ) async throws -> CreateAlarmResult
     func todayContext() async throws -> TodayContext
     func fetchActiveAlarms() async throws -> [AlarmSummary]
+    func setAlarmActive(alarmId: UUID, isActive: Bool) async throws
     func fetchActiveGroups() async throws -> [AlarmGroupSummary]
     func instances(on day: Date) async throws -> [DayAlarmItem]
     /// For active alarms, ensures pending instances exist through a short notification

@@ -8,19 +8,27 @@ public struct HybridAlarmScheduler: NotificationScheduling {
     public init() {}
 
     public func prepareCategories() async {
+        #if os(iOS) && !targetEnvironment(macCatalyst)
         if #available(iOS 26.0, *) {
             await AlarmKitScheduler().prepareCategories()
         } else {
             await LocalNotificationScheduler().prepareCategories()
         }
+        #else
+        await LocalNotificationScheduler().prepareCategories()
+        #endif
     }
 
     public func requestAuthorization() async throws -> Bool {
+        #if os(iOS) && !targetEnvironment(macCatalyst)
         if #available(iOS 26.0, *) {
             return try await AlarmKitScheduler().requestAuthorization()
         } else {
             return try await LocalNotificationScheduler().requestAuthorization()
         }
+        #else
+        return try await LocalNotificationScheduler().requestAuthorization()
+        #endif
     }
 
     public func schedule(
@@ -32,6 +40,7 @@ public struct HybridAlarmScheduler: NotificationScheduling {
         soundId: String,
         soundVolume: Double
     ) async throws {
+        #if os(iOS) && !targetEnvironment(macCatalyst)
         if #available(iOS 26.0, *) {
             try await AlarmKitScheduler().schedule(
                 instanceId: instanceId,
@@ -53,6 +62,17 @@ public struct HybridAlarmScheduler: NotificationScheduling {
                 soundVolume: soundVolume
             )
         }
+        #else
+        try await LocalNotificationScheduler().schedule(
+            instanceId: instanceId,
+            alarmId: alarmId,
+            fireDate: fireDate,
+            title: title,
+            body: body,
+            soundId: soundId,
+            soundVolume: soundVolume
+        )
+        #endif
     }
 
     /// Always a plain local notification, regardless of OS version — AlarmKit has no
@@ -74,10 +94,14 @@ public struct HybridAlarmScheduler: NotificationScheduling {
     }
 
     public func cancelPending(instanceIds: [UUID]) async {
+        #if os(iOS) && !targetEnvironment(macCatalyst)
         if #available(iOS 26.0, *) {
             await AlarmKitScheduler().cancelPending(instanceIds: instanceIds)
         } else {
             await LocalNotificationScheduler().cancelPending(instanceIds: instanceIds)
         }
+        #else
+        await LocalNotificationScheduler().cancelPending(instanceIds: instanceIds)
+        #endif
     }
 }

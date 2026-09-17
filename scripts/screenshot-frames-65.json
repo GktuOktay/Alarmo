@@ -1,0 +1,60 @@
+{
+  "_not": "6.5 inç sınıfı (1284x2778) için. 6.9 inç sürümü: scripts/screenshot-frames.json",
+  "_kurgu": "Sıra bir hikâye anlatır: alarm çalar (01) → tek dokunuşla grup susar (02) → grup nasıl kurulur (03) → bütün alarmlar (04) → takvim (05) → widget (06). Her başlık yalnızca o karede gözle görülen şeyi söyler; ekranda karşılığı olmayan vaat yazılmaz.",
+  "out_dir": "store/screenshots/iphone-6.5",
+  "canvas": [
+    1284,
+    2778
+  ],
+  "device_width_pt": 440,
+  "corner_radius_pt": 55,
+  "shot_scale": 0.76,
+  "caption_size": 86,
+  "top_pad": 148,
+  "caption_gap": 125,
+  "shadows": [
+    [
+      46,
+      74,
+      26
+    ],
+    [
+      14,
+      46,
+      8
+    ]
+  ],
+  "frames": [
+    {
+      "shot": "store/screenshots/ham/iphone/04-calma.png",
+      "caption": "Sabahın ilk alarmı\nçalıyor",
+      "out": "01-calma.png"
+    },
+    {
+      "shot": "store/screenshots/ham/iphone/06-grup-sustur.png",
+      "caption": "Tek dokunuş,\ngrubun kalanı susar",
+      "out": "02-grup-sustur.png"
+    },
+    {
+      "shot": "store/screenshots/ham/iphone/03-grup-detay.png",
+      "caption": "Aynı sabahın alarmları\ntek grupta",
+      "out": "03-gruplar.png"
+    },
+    {
+      "shot": "store/screenshots/ham/iphone/02-alarmlar.png",
+      "caption": "Bütün alarmlar ve\nait oldukları gruplar",
+      "out": "04-alarmlar.png"
+    },
+    {
+      "shot": "store/screenshots/ham/iphone/01-takvim.png",
+      "caption": "Hangi gün hangi alarm,\ntakvimde",
+      "out": "05-takvim.png"
+    },
+    {
+      "shot": "store/screenshots/ham/iphone/07-widget.png",
+      "caption": "Bugün kalan alarmlar\nana ekranda",
+      "out": "06-widget.png"
+    }
+  ],
+  "_olcu": "App Store Connect bazı hesaplarda 6.9 inç yerine 6.5 inç yuvası sunuyor (1242x2688 / 1284x2778). Aynı ham çekimlerden bu ölçüde ikinci bir set üretilir; tipografi ve boşluklar tuval oranına göre ölçeklenir."
+}

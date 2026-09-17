@@ -1,5 +1,6 @@
 import SwiftUI
 import SwiftData
+import StoreKit
 import AlarmoCore
 
 struct AlarmRingingView: View {
@@ -14,6 +15,8 @@ struct AlarmRingingView: View {
     @State private var errorMessage: String?
     @State private var confirmPulse = false
     @State private var ringingPlayer = ContinuousRingingPlayer()
+    @State private var ringingHaptics = RingingHaptics()
+    @State private var actions: AlarmActions?
 
     var body: some View {
         NavigationStack {
@@ -85,9 +88,12 @@ struct AlarmRingingView: View {
         }
         .onAppear {
             ringingPlayer.start(soundId: session.soundId, volume: session.soundVolume)
+            ringingHaptics.start()
+            actions = AlarmActions(container: modelContext.container)
         }
         .onDisappear {
             ringingPlayer.stop()
+            ringingHaptics.stop()
         }
     }
 
@@ -176,6 +182,7 @@ struct AlarmRingingView: View {
     }
 
     private func perform(_ action: RingingPrimaryAction) async {
+        guard let actions else { return }
         switch action {
         case .more:
             showsMore = true
@@ -183,7 +190,8 @@ struct AlarmRingingView: View {
             await runConfirmed {
                 try await actions.dismiss(
                     alarmId: session.alarmId,
-                    instanceId: session.instanceId
+                    instanceId: session.instanceId,
+                    groupId: session.groupId
                 )
             }
         case .snooze:
@@ -197,11 +205,8 @@ struct AlarmRingingView: View {
         }
     }
 
-    private var actions: AlarmActions {
-        AlarmActions(container: modelContext.container)
-    }
-
     private func performBulk(_ action: RingingBulkAction) async {
+        guard let actions else { return }
         await runConfirmed {
             let scope: BulkCancelScope
             let reason: CancelReason
@@ -229,9 +234,23 @@ struct AlarmRingingView: View {
             try await work()
             ringingPlayer.stop()
             confirmPulse.toggle()
+            requestReviewIfEligible()
             onFinished()
         } catch {
             errorMessage = error.localizedDescription
+        }
+    }
+
+    private func requestReviewIfEligible() {
+        let key = "alarmo.dismissCount"
+        let count = UserDefaults.standard.integer(forKey: key) + 1
+        UserDefaults.standard.set(count, forKey: key)
+        guard count == 3 || count == 15 || count == 50 else { return }
+        Task { @MainActor in
+            try? await Task.sleep(for: .seconds(2))
+            guard let scene = UIApplication.shared.connectedScenes
+                .compactMap({ $0 as? UIWindowScene }).first else { return }
+            SKStoreReviewController.requestReview(in: scene)
         }
     }
 }

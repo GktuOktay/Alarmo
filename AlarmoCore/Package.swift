@@ -9,12 +9,18 @@ let package = Package(
         .macOS(.v14)
     ],
     products: [
-        .library(name: "AlarmoCore", targets: ["AlarmoCore"])
+        .library(name: "AlarmoCore", targets: ["AlarmoCore"]),
+        .library(name: "AlarmoIntents", targets: ["AlarmoIntents"])
     ],
     targets: [
         .target(
             name: "AlarmoCore",
             path: "Sources/AlarmoCore"
+        ),
+        .target(
+            name: "AlarmoIntents",
+            dependencies: ["AlarmoCore"],
+            path: "Sources/AlarmoIntents"
         ),
         .testTarget(
             name: "AlarmoCoreTests",

@@ -76,8 +76,8 @@ between them over WatchConnectivity — device to device, never through a server
    of that group for today are cancelled; tomorrow's are untouched.
 4. In the Calendar tab, tap a future date to mark an alarm or group as skipped for that day.
 
-**Testing with permissions denied:** please feel free to decline the Health and Calendar
-prompts, or never enable the calendar feature at all. This is a fully supported path — all
+**Testing with permissions denied:** the Health and Calendar prompts may be declined, and
+the calendar feature may be left disabled entirely. This is a fully supported path: all
 core functionality (creating alarms, grouping, ringing, snoozing, group cancellation,
 calendar-based skipping that the user sets by hand, the watch app) works with only the
 notification permission granted. On iOS 17-25 the notification permission is what allows

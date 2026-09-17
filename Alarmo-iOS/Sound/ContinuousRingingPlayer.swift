@@ -17,8 +17,10 @@ final class ContinuousRingingPlayer {
               let url = Bundle.main.url(forResource: fileName, withExtension: "caf")
         else { return }
         do {
+            #if os(iOS) && !targetEnvironment(macCatalyst)
             try AVAudioSession.sharedInstance().setCategory(.playback, mode: .default, options: [.duckOthers])
             try AVAudioSession.sharedInstance().setActive(true)
+            #endif
             let newPlayer = try AVAudioPlayer(contentsOf: url)
             newPlayer.numberOfLoops = -1
             newPlayer.volume = Float(AlarmSoundCatalog.clampVolume(volume))
@@ -32,6 +34,8 @@ final class ContinuousRingingPlayer {
     func stop() {
         player?.stop()
         player = nil
+        #if os(iOS) && !targetEnvironment(macCatalyst)
         try? AVAudioSession.sharedInstance().setActive(false, options: .notifyOthersOnDeactivation)
+        #endif
     }
 }

@@ -1,0 +1,45 @@
+{
+  "_not": "Yollar depo köküne göredir. Üretmek için: scripts/compose-screenshots.py scripts/screenshot-frames-watch.json",
+  "_olcu": "Tuval 416x496 olmak zorunda: Apple, Apple Watch görsellerini cihaz çözünürlüğünde ister ve başka ölçü kabul etmez. Bu yüzden başlık ile cihaz aynı dar tuvali paylaşır; shot_scale bilerek 0.60'ta tutuldu, daha büyüğü başlığa yer bırakmıyor.",
+  "_kurgu": "Sıra iPhone setiyle aynı hikâyeyi bilekten anlatır: alarm çalar, grubun kalanı tek dokunuşla susar, erken uyanma sorulur. Bilgi ekranı (ham/watch/04-bilek) setten çıkarıldı: kendi metni 'Gruplar telefonda yönetilir' diyor, yani bir özelliği değil bir sınırı anlatıyor.",
+  "out_dir": "store/screenshots/watch",
+  "canvas": [
+    416,
+    496
+  ],
+  "device_width_pt": 208,
+  "corner_radius_pt": 32,
+  "shot_scale": 0.6,
+  "caption_size": 30,
+  "top_pad": 26,
+  "caption_gap": 14,
+  "shadows": [
+    [
+      16,
+      74,
+      9
+    ],
+    [
+      5,
+      46,
+      3
+    ]
+  ],
+  "frames": [
+    {
+      "shot": "store/screenshots/ham/watch/01-calma.png",
+      "caption": "Alarm bileğinde\nçalıyor",
+      "out": "01-calma.png"
+    },
+    {
+      "shot": "store/screenshots/ham/watch/02-grup-sustur.png",
+      "caption": "Grubun kalanı\ntek dokunuşla",
+      "out": "02-grup-sustur.png"
+    },
+    {
+      "shot": "store/screenshots/ham/watch/03-uyanma.png",
+      "caption": "Erken uyandıysan\nsorar",
+      "out": "03-uyanma.png"
+    }
+  ]
+}

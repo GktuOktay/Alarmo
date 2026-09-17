@@ -10,7 +10,7 @@ iPhone ve Apple Watch için, verini cihazdan çıkarmayan bir alarm uygulaması
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
 ![Platform](https://img.shields.io/badge/platform-iOS%2017%2B%20%7C%20watchOS%2010%2B-lightgrey)
 ![Swift](https://img.shields.io/badge/Swift-5.9-orange)
-![Sürüm](https://img.shields.io/badge/s%C3%BCr%C3%BCm-1.0.2-blue)
+![Sürüm](https://img.shields.io/badge/s%C3%BCr%C3%BCm-1.1.0-blue)
 
 **Türkçe** · [English](README.en.md)
 

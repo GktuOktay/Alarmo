@@ -2,6 +2,7 @@ import SwiftUI
 import SwiftData
 import AlarmoCore
 
+// swiftlint:disable type_body_length
 struct AlarmDetailView: View {
     @Environment(\.modelContext) private var modelContext
     @Bindable var alarm: Alarm
@@ -11,8 +12,10 @@ struct AlarmDetailView: View {
     @State private var bypassStart = Date()
     @State private var bypassEnd = Date()
     @State private var showBypassConfirm = false
+    @State private var showDeleteConfirm = false
     @State private var toastMessage: String?
     @State private var errorMessage: String?
+    @Environment(\.dismiss) private var dismiss
 
     @State private var title = ""
     @State private var timeDate = Date()
@@ -28,6 +31,8 @@ struct AlarmDetailView: View {
     @State private var didLoadEditableFields = false
     @State private var showSavedIndicator = false
     @State private var savedIndicatorTask: Task<Void, Never>?
+    @State private var saveTask: Task<Void, Never>?
+    @State private var isBusy = false
     @FocusState private var isNameFieldFocused: Bool
 
     private var calendar: Calendar { .autoupdatingCurrent }
@@ -179,7 +184,11 @@ struct AlarmDetailView: View {
                             alarm.snoozeEnabled = newValue
                         }
                         alarm.updatedAt = Date()
-                        try? modelContext.save()
+                        do {
+                            try modelContext.save()
+                        } catch {
+                            AppLog.error(.swiftdata, "snooze toggle save failed", error: error)
+                        }
                     }
                 ))
                 .tint(AlarmColors.success)
@@ -190,7 +199,11 @@ struct AlarmDetailView: View {
                         set: { newValue in
                             alarm.snoozeMinutes = SnoozePolicy.clampMinutes(newValue)
                             alarm.updatedAt = Date()
-                            try? modelContext.save()
+                            do {
+                                try modelContext.save()
+                            } catch {
+                                AppLog.error(.swiftdata, "snooze minutes save failed", error: error)
+                            }
                         }
                     )) {
                         ForEach(SnoozePolicy.minMinutes...SnoozePolicy.maxMinutes, id: \.self) { minutes in
@@ -216,13 +229,11 @@ struct AlarmDetailView: View {
                         alarm.updatedAt = Date()
                         Task {
                             do {
-                                let repo = SwiftDataAlarmRepository(modelContainer: modelContext.container)
-                                try await repo.setWakeScheduleAlarm(alarmId: newValue ? alarm.id : nil)
+                                let actions = AlarmActions(container: modelContext.container)
+                                try await actions.setWakeScheduleAlarm(alarmId: newValue ? alarm.id : nil)
                             } catch {
-                                await MainActor.run {
-                                    alarm.isWakeSchedule = previous
-                                    errorMessage = String(localized: "error.wake_schedule")
-                                }
+                                alarm.isWakeSchedule = previous
+                                errorMessage = String(localized: "error.wake_schedule")
                             }
                         }
                     }
@@ -250,6 +261,12 @@ struct AlarmDetailView: View {
                 }
                 Button("bypass.skip_alarm") {
                     showBypassConfirm = true
+                }
+            }
+
+            Section {
+                Button("action.delete_alarm", role: .destructive) {
+                    showDeleteConfirm = true
                 }
             }
 
@@ -292,6 +309,18 @@ struct AlarmDetailView: View {
             }
             Button("action.cancel", role: .cancel) {}
         }
+        .confirmationDialog(
+            "action.delete_alarm_confirm_title",
+            isPresented: $showDeleteConfirm,
+            titleVisibility: .visible
+        ) {
+            Button("action.delete", role: .destructive) {
+                Task { await performDelete() }
+            }
+            Button("action.cancel", role: .cancel) {}
+        } message: {
+            Text("action.delete_alarm_confirm_message")
+        }
         .toast($toastMessage, duration: 3)
         .alert("error.generic_title", isPresented: Binding(
             get: { errorMessage != nil },
@@ -301,7 +330,10 @@ struct AlarmDetailView: View {
         } message: {
             Text(errorMessage ?? "")
         }
-        .onAppear { loadEditableFields() }
+        .onAppear {
+            AnalyticsService.logScreen("AlarmDetail", class: "AlarmDetailView")
+            loadEditableFields()
+        }
         .onDisappear {
             soundPreview.stop()
             scheduleSave()
@@ -326,15 +358,23 @@ struct AlarmDetailView: View {
 
     private func scheduleSave() {
         guard didLoadEditableFields else { return }
-        Task { await saveScheduleChanges() }
+        saveTask?.cancel()
+        saveTask = Task {
+            try? await Task.sleep(for: .milliseconds(300))
+            guard !Task.isCancelled else { return }
+            await saveScheduleChanges()
+        }
     }
 
     private func saveScheduleChanges() async {
+        guard !isBusy else { return }
+        isBusy = true
+        defer { isBusy = false }
         let trimmedTitle = title.trimmingCharacters(in: .whitespacesAndNewlines)
         guard !repeats || !selectedDays.isEmpty else { return }
 
         do {
-            let repo = SwiftDataAlarmRepository(modelContainer: modelContext.container)
+            let actions = AlarmActions(container: modelContext.container)
             var groupId: UUID?
             switch groupSelection {
             case .none:
@@ -344,17 +384,16 @@ struct AlarmDetailView: View {
             case .createNew:
                 let trimmedGroupName = newGroupName.trimmingCharacters(in: .whitespacesAndNewlines)
                 guard !trimmedGroupName.isEmpty else { return }
-                groupId = try await repo.createGroup(name: trimmedGroupName)
-                await MainActor.run { groupSelection = .existing(groupId!) }
+                groupId = try await actions.createGroup(name: trimmedGroupName)
+                groupSelection = .existing(groupId!)
             }
 
-            let staleInstanceIds = alarm.instances.filter { $0.status == .pending }.map(\.id)
             let time = clockTime(from: timeDate)
             let todayWeekday = Weekday.from(calendarWeekday: calendar.component(.weekday, from: Date())) ?? .monday
             let days = repeats ? Array(selectedDays) : [todayWeekday]
             let endsOn: Date? = repeats ? (hasEndDate ? endDate : nil) : calendar.startOfDay(for: Date())
 
-            let result = try await repo.updateAlarmPattern(
+            try await actions.updateAlarm(
                 alarmId: alarm.id,
                 title: trimmedTitle,
                 time: time,
@@ -364,47 +403,10 @@ struct AlarmDetailView: View {
                 soundVolume: soundVolumePercent / 100.0,
                 groupId: groupId
             )
-
-            await HybridAlarmScheduler().cancelPending(instanceIds: staleInstanceIds)
-
-            let scheduler = HybridAlarmScheduler()
-            let authorized = try await scheduler.requestAuthorization()
-            if authorized {
-                let now = Date()
-                for schedule in result.schedules where schedule.fireDate > now {
-                    let timeText = String(
-                        format: "%02d:%02d",
-                        Calendar.autoupdatingCurrent.component(.hour, from: schedule.fireDate),
-                        Calendar.autoupdatingCurrent.component(.minute, from: schedule.fireDate)
-                    )
-                    if schedule.isReminderEnabled {
-                        try await scheduler.schedule(
-                            instanceId: schedule.instanceId,
-                            alarmId: schedule.alarmId,
-                            fireDate: schedule.fireDate,
-                            title: result.title,
-                            body: String(format: String(localized: "notif.alarm_body"), timeText),
-                            soundId: schedule.soundId,
-                            soundVolume: schedule.soundVolume
-                        )
-                    } else {
-                        try await scheduler.scheduleQuietReminder(
-                            instanceId: schedule.instanceId,
-                            alarmId: schedule.alarmId,
-                            fireDate: schedule.fireDate,
-                            title: result.title,
-                            body: String(format: String(localized: "notif.alarm_body"), timeText)
-                        )
-                    }
-                }
-            }
-            await WatchSyncBootstrap.shared.pushTodayContext()
-            await MainActor.run { flashSavedIndicator() }
+            flashSavedIndicator()
         } catch {
-            AppLog.error(.swiftdata, "updateAlarmPattern save failed", error: error)
-            await MainActor.run {
-                errorMessage = String(localized: "create.save_failed")
-            }
+            AppLog.error(.swiftdata, "saveScheduleChanges failed", error: error)
+            errorMessage = String(localized: "create.save_failed")
         }
     }
 
@@ -418,20 +420,30 @@ struct AlarmDetailView: View {
         }
     }
 
-    private func performBypass() async {
+    private func performDelete() async {
+        guard !isBusy else { return }
+        isBusy = true
+        defer { isBusy = false }
+        saveTask?.cancel()
         do {
-            let repo = SwiftDataAlarmRepository(modelContainer: modelContext.container)
-            let cancelled = try await repo.bypassDays(
-                alarmId: alarm.id,
-                from: bypassStart,
-                to: bypassEnd
-            )
-            await HybridAlarmScheduler().cancelPending(instanceIds: cancelled)
-            await MainActor.run {
-                toastMessage = String(localized: "bypass.done")
-            }
+            let actions = AlarmActions(container: modelContext.container)
+            try await actions.deleteAlarm(id: alarm.id)
+            dismiss()
         } catch {
-            await MainActor.run { errorMessage = String(localized: "bypass.failed") }
+            errorMessage = String(localized: "error.delete_alarm")
+        }
+    }
+
+    private func performBypass() async {
+        guard !isBusy else { return }
+        isBusy = true
+        defer { isBusy = false }
+        do {
+            let actions = AlarmActions(container: modelContext.container)
+            try await actions.bypassDays(alarmId: alarm.id, from: bypassStart, to: bypassEnd)
+            toastMessage = String(localized: "bypass.done")
+        } catch {
+            errorMessage = String(localized: "bypass.failed")
         }
     }
 
@@ -448,3 +460,4 @@ struct AlarmDetailView: View {
         date.formatted(.dateTime.weekday(.abbreviated).day().month(.abbreviated))
     }
 }
+// swiftlint:enable type_body_length

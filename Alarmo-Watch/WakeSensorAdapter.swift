@@ -55,11 +55,13 @@ final class WakeSensorAdapter: ObservableObject {
         isHealthKitAuthorized = true
     }
 
+    #if DEBUG
     /// Injects signals for simulator / previews / tests without real sensors.
     func applyStub(sleepBecameAwake: Bool? = nil, motionAboveThreshold: Bool? = nil) {
         if let sleepBecameAwake { self.sleepBecameAwake = sleepBecameAwake }
         if let motionAboveThreshold { self.motionAboveThreshold = motionAboveThreshold }
     }
+    #endif
 
     private func startMotionUpdatesIfAvailable() {
         guard CMMotionActivityManager.isActivityAvailable() else { return }

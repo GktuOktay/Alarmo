@@ -116,6 +116,58 @@
 
 ---
 
+## Açık Hatalar (Öncelikli)
+
+| ID | Başlık | Etki |
+|---|---|---|
+| BUG-001 | **Yarım kalan alarm güncellenmez** | Yüksek — alarm çalacak gibi görünür, çalmaz |
+
+**BUG-001 detay:** Alarm çalmış ama kullanıcı süreci tamamlamamış (kapat/ertele yok). Sonraki düzenlemede saat ileriye alındığında: (a) "çalacaklar" listesinde görünmüyor, (b) çalmıyor. Domain sorusu: "çalmış ama tamamlanmamış" instance'ın durumu nedir? Yeniden kullanılmalı mı, yoksa taze instance üretilmeli mi? Alarm soyutlaması bu durumu kapsamamakta — **model tasarımı gözden geçirilmeli** (v1.0 öncesinde çözülmeli).
+
+---
+
+## Backlog — Öncelik Sıralı Yapılacaklar
+
+### Öncelik 1 — Hızlı Düzeltmeler (v1.1 öncesi, 1-2 gün)
+
+| ID | Başlık | Efor | Notlar |
+|---|---|---|---|
+| BUG-002-FIX | **Süresi dolmuş alarmları listeden düşür** | XS | `otherAlarms` filtresine `endsOn` kontrolü ekle |
+| FEAT-002 | **Alarm silme** | S | Protokol + repo + UI (swipe-to-delete + detay butonu) |
+
+**BUG-002-FIX:** `AlarmListView.otherAlarms` içinde `endsOn == nil || endsOn! >= Calendar.current.startOfDay(for: Date())` filtresi. 1 satır değişiklik.
+
+**FEAT-002 — Alarm silme:**
+- `AlarmRepository` protokolüne `deleteAlarm(id: UUID) async throws` ekle
+- `SwiftDataAlarmRepository`'de: bekleyen bildirimleri iptal → `modelContext.delete(alarm)` → Watch sync
+- `AlarmListView` trailing swipe'a kırmızı "Sil" butonu (confirmationDialog ile)
+- `AlarmDetailView` altına "Alarmı Sil" destructive button
+
+---
+
+### Öncelik 2 — UX İyileştirmesi (v1.1)
+
+| ID | Başlık | Efor | Notlar |
+|---|---|---|---|
+| BUG-001-FIX | **Yarım kalan alarm güncellenmez** | M | Domain model revizyonu gerekiyor — "çalmış ama tamamlanmamış" state eklenmeli |
+| FEAT-003 | **SkipWeek UI** | S | Backend hazır (`skipWeek` protokolde var), sadece UI eksik |
+
+**BUG-001 — Alan sorusu (karar bekleniyor):** Alarm çalmış ama kullanıcı kapat/ertele yapmamış. Saat ileriye alındığında: eski instance silinip yeni mi üretilmeli, yoksa instance durumu "interrupted" olarak mı işaretlenmeli? Bu kararı ürün sahibi vermeli.
+
+---
+
+### Öncelik 3 — Yeni Özellikler (v1.2)
+
+| ID | Başlık | Efor | Notlar |
+|---|---|---|---|
+| FEAT-001 | **Günlük alarm geçmişi / log ekranı** | L | `AlarmEventLog` SwiftData modeli + yeni ekran |
+
+**FEAT-001 detay:** Her alarm instance'ı için olay logu: fire / snooze (kaç dakika) / dismiss / missed / skipped. `AppLog` altyapısı mevcut. Gereksinimler:
+- SwiftData: `AlarmEventLog` (instanceId, timestamp, eventType, metadata)
+- S-? "Geçmiş" ekranı — günlük gruplu, kronolojik zaman çizelgesi
+
+---
+
 ## Faz 3 — v1.1: App Store Hazırlığı (Sprint 8-9, 2 hafta — değişmedi)
 
 | Görev | SP |

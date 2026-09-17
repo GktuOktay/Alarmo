@@ -22,6 +22,17 @@ public enum SharedTodayContextStore {
         defaults.set(data, forKey: key)
     }
 
+    /// Writes only when content differs from the stored snapshot.
+    /// Returns `true` if the widget needs to be reloaded.
+    @discardableResult
+    public static func writeIfChanged(_ context: TodayContext, appGroupId: String) -> Bool {
+        guard let defaults = UserDefaults(suiteName: appGroupId),
+              let newData = try? JSONEncoder().encode(context) else { return false }
+        if let existing = defaults.data(forKey: key), existing == newData { return false }
+        defaults.set(newData, forKey: key)
+        return true
+    }
+
     public static func read(appGroupId: String) -> TodayContext? {
         guard let defaults = UserDefaults(suiteName: appGroupId) else { return nil }
         guard let data = defaults.data(forKey: key) else { return nil }

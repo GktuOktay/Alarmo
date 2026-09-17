@@ -229,6 +229,7 @@ public final class WCSessionWatchConnectivityService: WatchConnectivityService, 
 
 #endif
 
+#if DEBUG
 /// In-memory fake for unit tests and simulator-safe previews.
 public final class FakeWatchConnectivityService: WatchConnectivityService, @unchecked Sendable {
     public private(set) var sent: [WatchMessage] = []
@@ -270,3 +271,4 @@ public final class FakeWatchConnectivityService: WatchConnectivityService, @unch
         continuation?.yield(message)
     }
 }
+#endif

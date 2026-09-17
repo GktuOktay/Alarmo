@@ -23,8 +23,10 @@ final class AlarmSoundPreview {
             return
         }
         do {
+            #if os(iOS) && !targetEnvironment(macCatalyst)
             try AVAudioSession.sharedInstance().setCategory(.playback, mode: .default)
             try AVAudioSession.sharedInstance().setActive(true)
+            #endif
             player = try AVAudioPlayer(contentsOf: url)
             player?.volume = Float(AlarmSoundCatalog.clampVolume(volume))
             player?.play()
@@ -33,6 +35,28 @@ final class AlarmSoundPreview {
             return
         }
 
+        stopTask = Task { [weak self] in
+            try? await Task.sleep(for: .seconds(Self.maxPreviewDuration))
+            guard !Task.isCancelled else { return }
+            self?.stop()
+        }
+    }
+
+    func play(url: URL, volume: Double) {
+        player?.stop()
+        stopTask?.cancel()
+        do {
+            #if os(iOS) && !targetEnvironment(macCatalyst)
+            try AVAudioSession.sharedInstance().setCategory(.playback, mode: .default)
+            try AVAudioSession.sharedInstance().setActive(true)
+            #endif
+            player = try AVAudioPlayer(contentsOf: url)
+            player?.volume = Float(AlarmSoundCatalog.clampVolume(volume))
+            player?.play()
+        } catch {
+            player = nil
+            return
+        }
         stopTask = Task { [weak self] in
             try? await Task.sleep(for: .seconds(Self.maxPreviewDuration))
             guard !Task.isCancelled else { return }

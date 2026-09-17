@@ -14,15 +14,13 @@ extension SwiftDataAlarmRepository {
         let groups = try modelContext.fetch(FetchDescriptor<AlarmGroup>())
         var summaries: [ActiveGroupSummary] = []
         for group in groups where group.isActive {
-            let remaining = group.alarms
-                .flatMap(\.instances)
-                .filter {
-                    $0.status == .pending
-                        && $0.scheduledDate >= today
-                        && $0.scheduledDate < tomorrow
-                }
+            let allInstances: [AlarmInstance] = (group.alarms ?? []).flatMap { $0.instances ?? [] }
+            let todayInstances = allInstances.filter {
+                $0.status == .pending && $0.scheduledDate >= today && $0.scheduledDate < tomorrow
+            }
+            let remaining: [InstanceSummary] = todayInstances
                 .sorted { $0.scheduledTime < $1.scheduledTime }
-                .compactMap { instance -> InstanceSummary? in
+                .compactMap { instance in
                     guard let alarmId = instance.alarm?.id else { return nil }
                     return InstanceSummary(
                         id: instance.id,
@@ -79,7 +77,7 @@ extension SwiftDataAlarmRepository {
                 id: $0.id,
                 name: $0.name,
                 isActive: $0.isActive,
-                alarmCount: $0.alarms.count
+                alarmCount: $0.alarms?.count ?? 0
             )
         }
     }
@@ -149,7 +147,7 @@ extension SwiftDataAlarmRepository {
 
         for alarm in alarms where alarm.isActive {
             let snapshot = Self.snapshot(from: alarm)
-            let existingDays = Set(alarm.instances.map { cal.startOfDay(for: $0.scheduledDate) })
+            let existingDays = Set((alarm.instances ?? []).map { cal.startOfDay(for: $0.scheduledDate) })
             let occurrences = AlarmOccurrenceExpander.expand(
                 alarms: [snapshot],
                 exceptions: exceptions,
